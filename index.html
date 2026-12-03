@@ -298,7 +298,7 @@ const SECTIONS = {
 };
 const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
 const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
-let STORIES = (window.STORIES || []).filter(s => !s.day || s.day <= TODAY_ISO).map(norm);
+let STORIES = (window.STORIES || []).map(norm);
 const QUOTES = window.QUOTES || [];
 const DOGS = window.DOGS || [];
 const $ = s => document.querySelector(s);
@@ -393,6 +393,9 @@ const hello = () => { const h = now.getHours(); return h < 5 ? "Up late" : h < 1
 const mins = s => !s.p.length ? (s.by ? "By " + s.by : "") : Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200)) + " min read";
 const secOf = s => s.wiki ? { n: "Wikipedia", g: "W" } : SECTIONS[s.s];
 const hash = s => "#" + secOf(s).n.replace(/\s*&\s*/g, " & ");
+// Good News: today's pick first, then everything else newest first
+const goodOrder = () => { const g = STORIES.filter(s => s.s === "good"); const today = g.filter(s => s.day && s.day <= TODAY_ISO).sort((a, b) => b.day.localeCompare(a.day))[0];
+  return (today ? [today] : []).concat(g.filter(s => s !== today).sort((a, b) => (b.date || "").localeCompare(a.date || ""))); };
 const unreadIn = k => STORIES.filter(s => s.s === k && !read[s.id]).length;
 const withImg = list => list.find(s => s && (s.wi ? IMG[s.wi] : IMG[s.w])) || list[0];
 const isWide = () => innerWidth > innerHeight;
@@ -459,8 +462,8 @@ function homeTiles(){
   tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(cover("today") || tl, tl.s) +
     '<div class="tt"><b>Today\'s Edition</b><small>' + esc(hello()) + ', ' + READER + '</small></div>' +
     '<div class="from"><em>From</em>' + fromNames.map(esc).join("<br>") + '<br>&amp; more</div></button>' });
-  const goods = STORIES.filter(s => s.s === "good").sort((a, b) => (b.day || "").localeCompare(a.day || ""));
-  if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(goods[0].id) + '">' + photo(goods[0], "good") + '<div class="tt"><b>Good News Today</b><small>' + esc(goods[0].t) + '</small></div></button>' });
+  const goods = goodOrder();
+  if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-go="section:good">' + photo(goods[0], "good") + '<div class="tt"><b>#Good News</b><small>' + esc(goods[0].t) + '</small></div>' + (unreadIn("good") ? '<span class="cnt">' + unreadIn("good") + ' new</span>' : "") + '</button>' });
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
@@ -548,7 +551,7 @@ function routeInfo(){
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
-    const list = STORIES.filter(s => s.s === r.id);
+    const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
     const ordered = list.filter(s => !old(s)).concat(list.filter(s => old(s)));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
@@ -831,7 +834,7 @@ function loadDaily(){
   fetch("daily.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(extra => {
     if (!Array.isArray(extra) || !extra.length) return;
     const have = new Set(STORIES.map(s => s.id)); let added = 0;
-    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && typeof s.url === "string" && /^https:\/\//.test(s.url) && s.t && !have.has(s.id) && (!s.day || s.day <= TODAY_ISO)) { STORIES.push(norm(s)); added++; } });
+    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && typeof s.url === "string" && /^https:\/\//.test(s.url) && s.t && !have.has(s.id)) { STORIES.push(norm(s)); added++; } });
     if (added) { show(); loadImages(); }
   }).catch(() => {});
 }
