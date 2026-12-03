@@ -273,19 +273,7 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h1 id="rtitle"></h1><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
-<script src="data/human.js"></script>
-<script src="data/philosophy.js"></script>
-<script src="data/history.js"></script>
-<script src="data/film.js"></script>
-<script src="data/ads.js"></script>
-<script src="data/broadway.js"></script>
-<script src="data/nature.js"></script>
-<script src="data/design.js"></script>
-<script src="data/architecture.js"></script>
-<script src="data/inventions.js"></script>
-<script src="data/more-inventions.js"></script>
-<script src="data/sci.js"></script>
-<script src="data/good.js"></script>
+<script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
 <script>
 {
@@ -304,7 +292,8 @@ const SECTIONS = {
   good:{n:"Good News",g:"Joy"}
 };
 const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
-let STORIES = (window.STORIES || []).filter(s => !s.day || s.day <= TODAY_ISO);
+const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
+let STORIES = (window.STORIES || []).filter(s => !s.day || s.day <= TODAY_ISO).map(norm);
 const QUOTES = window.QUOTES || [];
 const DOGS = window.DOGS || [];
 const $ = s => document.querySelector(s);
@@ -394,7 +383,7 @@ function seeded(list, seed){
   return a;
 }
 const hello = () => { const h = now.getHours(); return h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
-const mins = s => Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200)) + " min read";
+const mins = s => !s.p.length ? (s.by ? "By " + s.by : "") : Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200)) + " min read";
 const secOf = s => s.wiki ? { n: "Wikipedia", g: "W" } : SECTIONS[s.s];
 const hash = s => "#" + secOf(s).n.replace(/\s*&\s*/g, " & ");
 const unreadIn = k => STORIES.filter(s => s.s === k && !read[s.id]).length;
@@ -449,10 +438,10 @@ function photo(o, key){
 }
 function att(s, light){
   return '<div class="att"><span class="a" style="background:var(--' + s.s + ')">' + esc(secOf(s).g.slice(0, 2)) + '</span>' +
-    '<span><b>' + APP + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + (s.date ? esc(new Date(s.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) + " · " : "") + mins(s) + (read[s.id] ? ' · <span class="readmark">READ</span>' : "") + '</span></span>' +
+    '<span><b>' + esc(s.src || APP) + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + [s.date ? esc(new Date(s.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) : "", esc(mins(s)), read[s.id] ? '<span class="readmark">READ</span>' : ""].filter(Boolean).join(" · ") + '</span></span>' +
     (s.wiki ? "" : '<button class="plus' + (saved[s.id] ? " on" : "") + '" data-save="' + esc(s.id) + '" aria-label="Save to Read Later">' + (saved[s.id] ? I.check : I.plus) + '</button>') + '</div>';
 }
-const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.p[0]) + '</p>';
+const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
 
 // ---------- home (magazine grid) ----------
 function homeTiles(){
@@ -575,7 +564,7 @@ function routeInfo(){
   if (r.name === "search") {
     const q = r.q.toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);
-    const list = STORIES.filter(s => { const hay = (s.t + " " + s.d + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
+    const list = STORIES.filter(s => { const hay = (s.t + " " + s.d + " " + (s.src || "") + " " + (s.by || "") + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
     const wk = WIKI[q];
     if (!wk) searchWiki(q);
     const all = list.concat(wk || []);
@@ -787,6 +776,7 @@ let current = null;
 function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
+  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
   if (s.wiki) delete read[id], store.set("read", read);
@@ -831,7 +821,7 @@ function loadDaily(){
   fetch("daily.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(extra => {
     if (!Array.isArray(extra) || !extra.length) return;
     const have = new Set(STORIES.map(s => s.id)); let added = 0;
-    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && Array.isArray(s.p) && !have.has(s.id) && (!s.day || s.day <= TODAY_ISO)) { STORIES.push(s); added++; } });
+    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && typeof s.url === "string" && /^https:\/\//.test(s.url) && s.t && !have.has(s.id) && (!s.day || s.day <= TODAY_ISO)) { STORIES.push(norm(s)); added++; } });
     if (added) { show(); loadImages(); }
   }).catch(() => {});
 }
