@@ -31,10 +31,10 @@ COLOUR and TYPE: white ground, bright mustard-leaning pea green accent, condense
 LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories open full screen.
 */
 :root{color-scheme:light dark;
---g:#1e6bff;--gd:#1550c8;--gink:#ffffff;
+--g:#3a24d6;--gd:#2a1aa8;--gink:#ffffff;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
---film:#b4282e;--ads:#d9581c;--broadway:#7a2f8f;--nature:#2f7d4a;--design:#2b2b2b;--architecture:#3f5f7a;--inventions:#d9a21c;--sci:#0e7c86;--good:#e0812b;--etymology:#6a48c9;--dogs:#c88a12;--misc:#5b5b5b;--wiki:#3d3d3d;
+--human:#c2410c;--philosophy:#4b5563;--history:#8a5a2b;--screen:#b4282e;--film:#b4282e;--ads:#d9581c;--broadway:#7a2f8f;--nature:#2f7d4a;--design:#2b2b2b;--architecture:#3f5f7a;--inventions:#d9a21c;--sci:#0e7c86;--good:#e0812b;--etymology:#6a48c9;--dogs:#c88a12;--misc:#5b5b5b;--wiki:#3d3d3d;
 --topH:calc(64px + env(safe-area-inset-top));--botH:calc(50px + env(safe-area-inset-bottom));
 --sans:"Nunito Sans",system-ui,sans-serif;--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;
 --rs:20px}
@@ -88,7 +88,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt .tt b{display:block;font:700 clamp(22px,2.9vw,34px)/1.08 var(--sans);text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .mt .tt small{display:block;font:700 clamp(15px,1.7vw,19px)/1.25 var(--sans);margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .mt .from{position:absolute;left:16px;bottom:16px;font:700 clamp(15px,1.8vw,21px)/1.25 var(--sans);text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-.mt .from em{display:block;font-style:normal;color:#9cc2ff}
+.mt .from em{display:block;font-style:normal;color:#b9adff}
 .mt .glyph{place-items:end start;padding:0 0 14px 16px;font-size:clamp(34px,4.5vw,56px);color:rgba(255,255,255,.5)}
 .mt.story .tt b{font:700 clamp(19px,2.2vw,26px)/1.12 var(--cond)}
 .mt.blank{background:var(--soft)}
@@ -97,9 +97,18 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt .qt small{font:800 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .mt .qt b{font:400 clamp(17px,2vw,22px)/1.35 var(--serif);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .mt .qt em{font:700 14px/1.2 var(--sans);font-style:normal;opacity:.9}
-.quotepg{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(24px,7vw,90px);background:var(--g);color:#fff;text-align:left}
+.quotepg{position:absolute;inset:0;overflow-y:auto;padding:clamp(24px,6vw,80px);background:var(--g);color:#fff;text-align:left;touch-action:pan-y}
+.quotepg .qin{max-width:720px;margin:auto}
+.quotepg h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:26px 0 8px}
+.quotepg p{font:400 19px/1.55 var(--serif)}.quotepg .who{font:400 18px/1.4 var(--sans)}
+.quotecard{background:var(--g);color:#fff;padding:clamp(22px,4vw,40px);margin:22px 0 10px}
+.quotecard small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.quotecard blockquote{margin:16px 0;font:400 clamp(28px,4.2vw,44px)/1.25 var(--serif)}
+.quotecard .who{font:400 17px/1.4 var(--sans);margin:0}
+.qh{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}
+.mt .qt i{font:400 13px/1.2 var(--sans);opacity:.8}
 .quotepg small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.quotepg blockquote{margin:18px 0 22px;font:400 clamp(30px,4.6vw,54px)/1.25 var(--serif)}
+.quotepg blockquote{margin:18px 0 18px;font:400 clamp(28px,4.2vw,48px)/1.25 var(--serif)}
 .quotepg p{font-size:18px;margin:0 0 24px}.quotepg .btn{background:#fff;color:var(--gd)}
 .mt.green{background:var(--g)}.mt.green .tt{background:none}.mt.green .tt b,.mt.green .tt small{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
@@ -264,6 +273,9 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h1 id="rtitle"></h1><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
+<script src="data/human.js"></script>
+<script src="data/philosophy.js"></script>
+<script src="data/history.js"></script>
 <script src="data/film.js"></script>
 <script src="data/ads.js"></script>
 <script src="data/broadway.js"></script>
@@ -279,15 +291,17 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 {
 const APP = "DeanFlip", READER = "Dean";
 const SECTIONS = {
-  film:{n:"Film & TV",g:"Take 1"},
-  ads:{n:"Advertising & Promos",g:"Ad"},
-  broadway:{n:"Broadway",g:"Act I"},
+  human:{n:"Human Interest",g:"Kind"},
+  philosophy:{n:"Philosophy",g:"Why?"},
+  history:{n:"History in a Minute",g:"1066"},
   nature:{n:"Nature & Animals",g:"Wild"},
-  design:{n:"Design & Typography",g:"Aa"},
   inventions:{n:"Inventions",g:"Pat."},
+  design:{n:"Design & Typography",g:"Aa"},
+  architecture:{n:"Architecture",g:"Arch"},
+  broadway:{n:"Broadway",g:"Act I"},
+  screen:{n:"Screen & Ads",g:"Take 1"},
   sci:{n:"Science & Tech News",g:"New"},
-  good:{n:"Good News",g:"Joy"},
-  architecture:{n:"Architecture",g:"Arch"}
+  good:{n:"Good News",g:"Joy"}
 };
 const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
 let STORIES = (window.STORIES || []).filter(s => !s.day || s.day <= TODAY_ISO);
@@ -330,7 +344,7 @@ function logo(){
   const n = Math.max(LOGO_ROWS.length, LOGO_ROWS[0].length);
   const cell = 40 * .68 / n;
   const x0 = (40 - LOGO_ROWS[0].length * cell) / 2, y0 = (40 - LOGO_ROWS.length * cell) / 2;
-  let out = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1e6bff"/>';
+  let out = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#3a24d6"/>';
   LOGO_ROWS.forEach((row, r) => [...row].forEach((ch, k) => { if (ch === "X") { const g = cell * LOGO_GAP; out += '<rect x="' + (x0 + k*cell + g/2).toFixed(2) + '" y="' + (y0 + r*cell + g/2).toFixed(2) + '" width="' + (cell - g).toFixed(2) + '" height="' + (cell - g).toFixed(2) + '" fill="#fff"/>'; } }));
   return out + '</svg>';
 }
@@ -343,16 +357,18 @@ STORIES.forEach(s => { if (IMAGE_FOR[s.id] && !s.wi) s.wi = IMAGE_FOR[s.id]; });
 // Cover art for each magazine tile: Wikipedia articles whose lead photos fit Dean's taste
 // (brass gears, Victorian machines, Jules Verne). The first one that has a photo is used.
 const COVERS = {
-  today: ["Grand Central Terminal", "Chrysler Building", "Hollywood Sign"],
-  film: ["Hollywood Sign", "Movie projector", "Grauman's Chinese Theatre"],
-  ads: ["Times Square", "Neon sign", "Piccadilly Circus"],
+  today: ["Grand Central Terminal", "Pantheon, Rome", "Sagrada Família"],
+  human: ["Hachikō", "Christmas truce", "Nicholas Winton"],
+  philosophy: ["The School of Athens", "Equestrian Statue of Marcus Aurelius", "Socrates"],
+  history: ["Great Pyramid of Giza", "Pantheon, Rome", "Bayeux Tapestry"],
+  screen: ["Hollywood Sign", "Movie projector", "Times Square"],
   broadway: ["Broadway theatre", "Majestic Theatre (Broadway)", "Shubert Alley"],
   nature: ["Red fox", "Monarch butterfly", "Octopus"],
   design: ["Bauhaus Dessau", "Movable type", "Letterpress printing"],
-  sci: ["Large Hadron Collider", "Hubble Space Telescope", "Very Large Array"],
-  good: ["Sunflower", "Sunrise", "Rainbow"],
+  architecture: ["Chrysler Building", "Fallingwater", "Sagrada Família"],
   inventions: ["Astrolabe", "Phonograph", "Orrery", "Printing press"],
-  architecture: ["Chrysler Building", "Fallingwater", "Sagrada Família"]
+  sci: ["Large Hadron Collider", "Hubble Space Telescope", "Very Large Array"],
+  good: ["Sunflower", "Sunrise", "Rainbow"]
 };
 function cover(key){
   let list = COVERS[key] || [];
@@ -450,7 +466,7 @@ function homeTiles(){
   const goods = STORIES.filter(s => s.s === "good").sort((a, b) => (b.day || "").localeCompare(a.day || ""));
   if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(goods[0].id) + '">' + photo(goods[0], "good") + '<div class="tt"><b>Good News Today</b><small>' + esc(goods[0].t) + '</small></div></button>' });
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
-  if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-go="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em></div></button>' });
+  if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
@@ -543,7 +559,9 @@ function routeInfo(){
   if (r.name === "quote") {
     const q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length];
     const wq = "https://en.wikipedia.org/wiki/" + encodeURIComponent(q.w.replace(/ /g, "_"));
-    return { title: "Quote of the Day", pages: ['<div class="quotepg"><div><small>Quote of the Day</small><blockquote>“' + esc(q.q.replace(/^“|”$/g, "")) + '”</blockquote><p><b>' + esc(q.a) + '</b><br>' + esc(q.b) + '</p><a class="btn" href="' + esc(wq) + '" target="_blank" rel="noopener">About this work ›</a></div></div>'] };
+    return { title: "Quote of the Day", pages: ['<div class="quotepg"><div class="qin"><small>Quote of the Day</small><blockquote>“' + esc(q.q.replace(/^“|”$/g, "")) + '”</blockquote><p class="who"><b>' + esc(q.a) + '</b><br>' + esc(q.b) + '</p>' +
+      (q.ctx ? '<h4>The story behind it</h4><p>' + esc(q.ctx) + '</p>' : "") + (q.why ? '<h4>Why it endures</h4><p>' + esc(q.why) + '</p>' : "") +
+      '<a class="btn" href="' + esc(wq) + '" target="_blank" rel="noopener">More about ' + esc(q.b.replace(/ \(.*\)$/, "")) + ' ›</a></div></div>'] };
   }
   if (r.name === "dog") return { title: "#Dog of the Day", pages: [dogPage()] };
   if (r.name === "saved") {
@@ -676,6 +694,7 @@ function act(a){
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
   else if (a === "settings") toggleSettings();
+  else if (a === "quote") openQuote();
   else if (a === "search") { stack.length = 0; route = { name: "home" }; page = 0; show(); setTimeout(() => $("#q") && $("#q").focus(), 50); }
   else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
 }
@@ -765,7 +784,7 @@ function autoRelated(s, n){
 
 // ---------- reader ----------
 let current = null;
-function setSaveBtn(){ $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
+function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
@@ -781,6 +800,17 @@ function openStory(id){
     (s.url ? '<a class="deeper" href="' + esc(s.url) + '" target="_blank" rel="noopener"><small>Read the original</small><b>' + esc(s.src || "Source") + '</b><span>The full news story ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wiki) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(s.w) + '</b><span>The full story on Wikipedia ›</span></a>';
   setSaveBtn(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
+  $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
+}
+function openQuote(){
+  const q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length]; if (!q) return;
+  current = null;
+  const wq = "https://en.wikipedia.org/wiki/" + encodeURIComponent(q.w.replace(/ /g, "_"));
+  $("#rtitle").textContent = "Quote of the Day";
+  $("#rsave").style.visibility = "hidden";
+  $("#article").innerHTML = '<div class="quotecard"><small>Quote of the Day</small><blockquote>“' + esc(q.q.replace(/^“|”$/g, "")) + '”</blockquote><p class="who"><b>' + esc(q.a) + '</b><br>' + esc(q.b) + '</p></div>' +
+    '<div class="body">' + (q.ctx ? '<h3 class="qh">The story behind it</h3><p>' + esc(q.ctx) + '</p>' : "") + (q.why ? '<h3 class="qh">Why it endures</h3><p>' + esc(q.why) + '</p>' : "") + '</div>' +
+    '<a class="deeper" href="' + esc(wq) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(q.w.replace(/"/g, "")) + '</b><span>On Wikipedia ›</span></a>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){ $("#reader").classList.remove("open"); current = null; show(); }
