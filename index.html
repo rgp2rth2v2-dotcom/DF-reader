@@ -259,6 +259,11 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 .next button{text-align:left;font:600 28px/1.15 var(--cond)}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#reader,#menu,#scrim,#settings{transition:none}}
+.passage .setting{font-style:italic;color:var(--mute,#666);margin:0 0 14px}
+.passage .ptext{white-space:pre-line;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6}
+.passage .ptext.verse{white-space:pre-wrap}
+.passage mark{background:rgba(58,36,214,.14);color:inherit;box-shadow:inset 0 -2px 0 var(--g);padding:1px 2px;border-radius:2px;font-weight:600}
+.passage .srcnote{font-size:13px;color:var(--mute,#777);margin-top:16px}
 </style>
 </head>
 <body>
@@ -306,6 +311,8 @@ let read = store.get("read", {}), saved = store.get("saved", {}), quiz = store.g
 let prefs = Object.assign({ flip: "book", size: "m" }, store.get("prefs", {}));
 if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date();
+const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+const old = s => read[s.id] && read[s.id] < todayStart; // opened before today
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
@@ -466,7 +473,7 @@ function homeTiles(){
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (hist[0] ? "" : " green") + '" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : "") + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
-  const sur = seeded(STORIES.filter(s => !read[s.id]), dayKey + "sur")[0] || STORIES[0];
+  const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + photo(sur, sur.s) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
 }
@@ -478,7 +485,7 @@ function homePages(){
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
-  const extra = seeded(STORIES.filter(s => !read[s.id]), dayKey + "fill");
+  const extra = seeded(STORIES.filter(s => !old(s)), dayKey + "fill");
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
@@ -527,8 +534,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !read[s.id]) || pool[0]; if (p) picks.push(p); });
-  const extra = seeded(STORIES.filter(s => !read[s.id] && !picks.includes(s)), dayKey + "x")[0];
+  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extra = seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x")[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
 }
@@ -537,12 +544,12 @@ function routeInfo(){
   if (r.name === "home") return { title: APP, pages: homePages() };
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
-    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !read[s.id]), dayKey + "more").slice(0, 7);
+    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more").slice(0, 7);
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
     const list = STORIES.filter(s => s.s === r.id);
-    const ordered = list.filter(s => !read[s.id]).concat(list.filter(s => read[s.id]));
+    const ordered = list.filter(s => !old(s)).concat(list.filter(s => old(s)));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "quote") {
@@ -555,7 +562,7 @@ function routeInfo(){
   if (r.name === "dog") return { title: "#Dog of the Day", pages: [dogPage()] };
   if (r.name === "saved") {
     const list = STORIES.filter(s => saved[s.id]).sort((a, b) => saved[b.id] - saved[a.id]);
-    return { title: "Read Later", pages: list.length ? storyPages(list).concat([endPage("That's your Read Later list")]) : [endPage("Nothing saved yet", "Tap + on any story to save it for later.")] };
+    return { title: "Read Later", pages: list.length ? storyPages(list).concat([endPage("That's your Read Later list", "Tap the check on an article when you are done with it.")]) : [endPage("Nothing saved yet", "Articles you open land here automatically, and you can tap + to save others. Tap the check when you are done with one.")] };
   }
   if (r.name === "history") {
     const list = STORIES.filter(s => read[s.id]).sort((a, b) => read[b.id] - read[a.id]);
@@ -776,7 +783,7 @@ let current = null;
 function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
-  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
+  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
   if (s.wiki) delete read[id], store.set("read", read);
@@ -799,7 +806,10 @@ function openQuote(){
   $("#rtitle").textContent = "Quote of the Day";
   $("#rsave").style.visibility = "hidden";
   $("#article").innerHTML = '<div class="quotecard"><small>Quote of the Day</small><blockquote>“' + esc(q.q.replace(/^“|”$/g, "")) + '”</blockquote><p class="who"><b>' + esc(q.a) + '</b><br>' + esc(q.b) + '</p></div>' +
-    '<div class="body">' + (q.ctx ? '<h3 class="qh">The story behind it</h3><p>' + esc(q.ctx) + '</p>' : "") + (q.why ? '<h3 class="qh">Why it endures</h3><p>' + esc(q.why) + '</p>' : "") + '</div>' +
+    (q.x ? '<div class="body passage"><h3 class="qh">In context</h3><p class="setting">' + esc(q.x.set) + '</p>' +
+      '<div class="ptext' + (q.x.v ? ' verse' : '') + '">' + esc(q.x.pre) + '<mark>' + esc(q.x.hl) + '</mark>' + esc(q.x.post) + '</div>' +
+      '<p class="srcnote">Text from the public-domain Project Gutenberg edition.</p></div>' : "") +
+    (q.x ? '<a class="deeper" href="https://www.gutenberg.org/ebooks/' + q.x.g + '" target="_blank" rel="noopener"><small>Read the whole work</small><b>' + esc(q.b.replace(/ \(.*\)$/, "")) + '</b><span>Free at Project Gutenberg ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wq) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(q.w.replace(/"/g, "")) + '</b><span>On Wikipedia ›</span></a>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
