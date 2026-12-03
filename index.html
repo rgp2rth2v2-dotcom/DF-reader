@@ -264,6 +264,25 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 .passage .ptext.verse{white-space:pre-wrap}
 .passage mark{background:rgba(58,36,214,.14);color:inherit;box-shadow:inset 0 -2px 0 var(--g);padding:1px 2px;border-radius:2px;font-weight:600}
 .passage .srcnote{font-size:13px;color:var(--mute,#777);margin-top:16px}
+#rate{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35)}
+#rate.on{display:flex}
+#rate .sh{background:var(--bg);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#rate h3{font:700 22px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 4px}
+#rate .sub{color:var(--mute);font-size:15px;margin:0 0 16px}
+#rate .rb{display:flex;gap:8px;margin-bottom:14px}
+#rate .rb button,#rate .chips button{flex:1;border:1.5px solid var(--g);background:none;color:var(--ink);border-radius:10px;padding:12px 6px;font:600 16px "Nunito Sans",sans-serif}
+#rate .rb button[aria-pressed=true],#rate .chips button[aria-pressed=true]{background:var(--g);color:#fff}
+#rate .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#rate .chips button{flex:0 0 auto;padding:7px 12px;font-size:14px;border-width:1px;border-radius:20px}
+#rate textarea{width:100%;box-sizing:border-box;min-height:96px;border:1px solid var(--line,#ccc);border-radius:10px;padding:12px;font:16px/1.4 "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink)}
+#rate .act{display:flex;gap:10px;margin-top:14px}
+#rate .act button{flex:1;border:0;border-radius:10px;padding:14px;font:700 16px "Nunito Sans",sans-serif;background:var(--soft);color:var(--ink)}
+#rate .act button.pri{background:var(--g);color:#fff}
+#rate .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ratebtn{border:1px solid var(--line,#ccc);background:none;color:var(--mute);border-radius:14px;padding:3px 10px;font:600 13px "Nunito Sans",sans-serif;margin-right:6px}
+.ratebtn.done{border-color:var(--g);color:var(--g)}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font:600 15px "Nunito Sans",sans-serif;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -272,6 +291,7 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 <nav class="bot" id="bot"></nav>
 <div class="hint" id="hint" style="opacity:0"></div>
 <div id="scrim"></div>
+<div id="rate" aria-modal="true" role="dialog"><div class="sh" id="ratesh"></div></div><div id="toast"></div>
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
@@ -308,6 +328,11 @@ const store = {
   set(k, v){ try { localStorage.setItem("df-" + k, JSON.stringify(v)); } catch(e){} }
 };
 let read = store.get("read", {}), saved = store.get("saved", {}), quiz = store.get("quiz", {});
+let fb = store.get("fb", {}), fbNote = store.get("fbnote", ""), fbSent = store.get("fbsent", 0), pendingRate = null;
+const RLAB = { 3: "Loved it", 2: "Fine", 1: "Not for me" };
+const RTAGS = { 3: ["More like this", "Great writing", "Learned something", "Love this source"],
+  2: ["Too long", "Already knew this", "Just OK topic"],
+  1: ["Boring topic", "Too long", "Paywall", "Too sad", "Already knew this", "Too similar to others", "Didn't load"] };
 let prefs = Object.assign({ flip: "book", size: "m" }, store.get("prefs", {}));
 if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date();
@@ -449,6 +474,7 @@ function photo(o, key){
 function att(s, light){
   return '<div class="att"><span class="a" style="background:var(--' + s.s + ')">' + esc(secOf(s).g.slice(0, 2)) + '</span>' +
     '<span><b>' + esc(s.src || APP) + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + [s.date ? esc(new Date(s.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) : "", esc(mins(s)), read[s.id] ? '<span class="readmark">READ</span>' : ""].filter(Boolean).join(" · ") + '</span></span>' +
+    (read[s.id] && !s.wiki ? '<button class="ratebtn' + (fb[s.id] ? ' done' : '') + '" data-rate="' + esc(s.id) + '">' + (fb[s.id] ? RLAB[fb[s.id].r] : 'Rate') + '</button>' : "") +
     (s.wiki ? "" : '<button class="plus' + (saved[s.id] ? " on" : "") + '" data-save="' + esc(s.id) + '" aria-label="Save to Read Later">' + (saved[s.id] ? I.check : I.plus) + '</button>') + '</div>';
 }
 const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
@@ -694,12 +720,15 @@ function act(a){
   else if (a === "dog") { dogOffset++; show(); }
   else if (a === "settings") toggleSettings();
   else if (a === "quote") openQuote();
+  else if (a === "feedback") openFeedback();
   else if (a === "search") { stack.length = 0; route = { name: "home" }; page = 0; show(); setTimeout(() => $("#q") && $("#q").focus(), 50); }
   else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
 }
 function handleClick(e){
+  const rt = e.target.closest("[data-rate]");
+  if (rt) { e.stopPropagation(); openRate(rt.dataset.rate); return true; }
   const sv = e.target.closest("[data-save]");
-  if (sv) { e.stopPropagation(); toggleSave(sv.dataset.save); return true; }
+  if (sv) { e.stopPropagation(); const id = sv.dataset.save, was = saved[id]; toggleSave(id); if (was && read[id] && !fb[id]) openRate(id, "Done with this one?"); return true; }
   const a = e.target.closest("[data-act]"); if (a) { act(a.dataset.act); return true; }
   const g = e.target.closest("[data-go]");
   if (g) { const [n, id] = g.dataset.go.split(":"); navigate(id ? { name: n, id } : { name: n }); return true; }
@@ -713,8 +742,9 @@ $("#top").addEventListener("keydown", e => {
   if (e.target.id === "q" && e.key === "Enter") { const q = e.target.value.trim(); searchQ = q; if (q) navigate({ name: "search", q }); e.target.blur(); }
 });
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
   if ($("#reader").classList.contains("open")) { if (e.key === "Escape") closeStory(); return; }
+  if ($("#rate").classList.contains("on")) { if (e.key === "Escape") closeRate(); return; }
   if ($("#menu").classList.contains("on")) { if (e.key === "Escape") closeMenu(); return; }
   if (["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)) { e.preventDefault(); go(1); }
   if (["ArrowLeft","ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
@@ -727,11 +757,77 @@ function toggleSave(id){
   if (!flipping) show();
 }
 
+// ---------- ratings and feedback ----------
+function toast(msg){ const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+function closeRate(){ $("#rate").classList.remove("on"); if (!flipping) show(); }
+function openRate(id, heading){
+  const s = STORIES.find(x => x.id === id); if (!s) return;
+  const f = Object.assign({ r: 0, tags: [], note: "" }, fb[id] || {});
+  const draw = () => {
+    $("#ratesh").innerHTML = '<h3>' + esc(heading || "How was it?") + '</h3><p class="sub">' + esc(s.t) + ' · ' + esc(s.src || "") + '</p>' +
+      '<div class="rb">' + [3, 2, 1].map(r => '<button data-r="' + r + '" aria-pressed="' + (f.r === r) + '">' + RLAB[r] + '</button>').join("") + '</div>' +
+      (f.r ? '<div class="chips">' + RTAGS[f.r].map(g => '<button data-tag="' + esc(g) + '" aria-pressed="' + f.tags.includes(g) + '">' + esc(g) + '</button>').join("") + '</div>' : "") +
+      '<textarea id="rnote" placeholder="Anything else? Why you liked it or didn\'t, what you\'d want more or less of...">' + esc(f.note) + '</textarea>' +
+      '<div class="act"><button data-x="skip">Skip</button><button class="pri" data-x="save">Save</button></div>';
+  };
+  draw();
+  $("#ratesh").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    f.note = $("#rnote").value;
+    if (b.dataset.r) { const r = +b.dataset.r; if (r !== f.r) f.tags = []; f.r = r; draw(); }
+    else if (b.dataset.tag) { const g = b.dataset.tag; f.tags = f.tags.includes(g) ? f.tags.filter(x => x !== g) : f.tags.concat(g); draw(); }
+    else if (b.dataset.x === "skip") closeRate();
+    else if (b.dataset.x === "save") {
+      if (!f.r && !f.note.trim()) { closeRate(); return; }
+      fb[id] = { r: f.r, tags: f.tags, note: f.note.trim(), ts: Date.now() }; store.set("fb", fb); closeRate(); toast("Thanks, saved");
+    }
+  };
+  $("#rate").classList.add("on");
+}
+$("#rate").addEventListener("click", e => { if (e.target.id === "rate") closeRate(); });
+// ask for a rating when he comes back from an article (skip if he was gone under 20 seconds)
+function backFromArticle(){
+  if (!pendingRate || document.visibilityState !== "visible") return;
+  const p = pendingRate; pendingRate = null;
+  if (Date.now() - p.at > 20000 && !fb[p.id]) setTimeout(() => openRate(p.id), 350);
+}
+document.addEventListener("visibilitychange", backFromArticle);
+addEventListener("focus", backFromArticle);
+function feedbackText(all){
+  const items = Object.entries(fb).filter(([, f]) => all || f.ts > fbSent).sort((a, b) => a[1].ts - b[1].ts);
+  const lines = ["DeanFlip feedback (" + new Date().toLocaleString() + ")", ""];
+  if (fbNote.trim()) lines.push("General notes:", fbNote.trim(), "");
+  items.forEach(([id, f]) => { const s = STORIES.find(x => x.id === id) || { t: id, s: "?" };
+    lines.push("[" + (RLAB[f.r] || "No rating") + "] " + s.t + " (" + (s.src || "") + ", " + ((SECTIONS[s.s] || {}).n || s.s) + ", id " + id + ")" +
+      (f.tags.length ? "\n  Tags: " + f.tags.join(", ") : "") + (f.note ? "\n  Note: " + f.note : "")); });
+  return { text: lines.join("\n"), n: items.length };
+}
+function openFeedback(){
+  closeMenu();
+  const fresh = feedbackText(false).n, total = Object.keys(fb).length;
+  $("#ratesh").innerHTML = '<h3>Feedback for Claude</h3><p class="sub">' + fresh + ' new rating' + (fresh === 1 ? "" : "s") + ' since you last sent, ' + total + ' in all.</p>' +
+    '<textarea id="gnote" placeholder="General notes about the app: sections, mix of stories, look, anything.">' + esc(fbNote) + '</textarea>' +
+    '<div class="act"><button data-x="all">Send everything</button><button class="pri" data-x="send">Send new</button></div>' +
+    '<p class="note">This opens the share sheet. Choose Claude, or Copy and paste it into your chat with Claude.</p>' +
+    '<div class="act"><button data-x="close">Close</button></div>';
+  $("#ratesh").onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    fbNote = $("#gnote").value; store.set("fbnote", fbNote);
+    if (b.dataset.x === "close") { closeRate(); return; }
+    const { text } = feedbackText(b.dataset.x === "all");
+    let ok = false;
+    try { if (navigator.share) { await navigator.share({ title: "DeanFlip feedback", text }); ok = true; } } catch (err) { if (err && err.name === "AbortError") return; }
+    if (!ok) { try { await navigator.clipboard.writeText(text); ok = true; toast("Copied. Paste it into your chat with Claude."); } catch (err) {} }
+    if (ok) { fbSent = Date.now(); store.set("fbsent", fbSent); fbNote = ""; store.set("fbnote", ""); closeRate(); }
+  };
+  $("#rate").classList.add("on");
+}
+
 // ---------- menu ----------
 function openMenu(){
   const cur = route.name === "section" ? "section:" + route.id : route.name;
   const btn = (go, label) => '<button data-go="' + go + '" aria-current="' + (cur === go) + '">' + esc(label) + '</button>';
-  $("#mleft").innerHTML = '<h4>' + READER.toUpperCase() + '</h4>' + btn("home", "Home") + btn("saved", "Read Later") + btn("history", "History") +
+  $("#mleft").innerHTML = '<h4>' + READER.toUpperCase() + '</h4>' + btn("home", "Home") + btn("saved", "Read Later") + btn("history", "History") + '<button data-act="feedback">Send Feedback</button>' +
     '<h4>DISCOVER MORE</h4>' + btn("today", "Today's Edition") + Object.keys(SECTIONS).map(k => btn("section:" + k, SECTIONS[k].n)).join("") + "";
   const tiles = [["today", "Today's Edition", withImg(todays())]].concat(Object.keys(SECTIONS).map(k => ["section:" + k, "#" + SECTIONS[k].n, withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k))]));
   $("#mright").innerHTML = '<h2>Following<button data-act="home">Done</button></h2><div class="tabs"><button aria-pressed="true">ALL</button></div><div class="fgrid">' +
@@ -786,7 +882,7 @@ let current = null;
 function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
-  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
+  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } pendingRate = { id, at: Date.now() }; window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
   if (s.wiki) delete read[id], store.set("read", read);
