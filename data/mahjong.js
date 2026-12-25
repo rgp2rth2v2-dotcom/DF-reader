@@ -1,25 +1,26 @@
-// Mahjong Tip of the Day (hosted by Dean's mom). General advice that holds in most styles of mahjong; written by Claude, not quoted from anyone.
+// Mahjong Tip of the Day, hosted by Dean's mom, who plays American mahjong with the yearly card (Dean, 2026-12-25).
+// Written by Claude, not quoted from anyone. Never print hands from the card (it changes every year and is copyrighted); tips must hold for any year's card.
 // t = the tip, why = one or two plain sentences.
 window.MAHJONG = [
-  { t: "Keep your options open early.", why: "Don't marry one hand in the first few turns. Hold tiles that could still go two or three ways, and let the draws decide." },
-  { t: "Play the tiles you have, not the hand you wish you had.", why: "If your tiles lean one way at the start, lean with them. Chasing a pretty hand from scratch usually costs the game." },
-  { t: "Let the lonely tiles go first.", why: "A tile with no friends in your hand is the easiest one to part with, and early in the game it's the least likely to help someone else." },
-  { t: "Count before you hope.", why: "There are four of each numbered tile, wind and dragon. If you can already see three of the one you need, change the plan." },
-  { t: "Look at the table before you discard.", why: "A quick glance at what's already been thrown tells you which tiles nobody seems to want." },
-  { t: "You don't have to call every tile you can use.", why: "Each set you show gives your hand away and leaves you with fewer choices. Call when it really moves you closer." },
-  { t: "Watch what people show.", why: "If someone's exposed sets are all one kind of tile, be careful about throwing them another." },
-  { t: "Notice what isn't being thrown.", why: "When a suit stops showing up in the discards, somebody is probably collecting it." },
+  { t: "Play the tiles you have, not the hand you wish you had.", why: "Sort your rack first, then look at the card. If your tiles lean toward one section, lean with them." },
+  { t: "Go into the Charleston with two or three hands in mind.", why: "Pick a section of the card, not one hand. Let the passes tell you which way to go." },
+  { t: "Never pass a joker.", why: "The rules don't allow it in the Charleston, and you wouldn't want to anyway." },
+  { t: "No jokers in pairs.", why: "Jokers only stand in for groups of three or more. Singles and pairs have to be the real thing, so hold on to the pairs you get." },
+  { t: "Start with the pairs.", why: "Pairs are the hardest part of many hands, because no joker can help. Two hands look equal? Choose the one whose pairs you already have." },
+  { t: "Check the racks for jokers on every turn.", why: "If someone has shown a group with a joker in it and you hold the matching tile, you can trade for that joker on your turn. Your own exposures count too." },
+  { t: "Look for the X or the C.", why: "The card marks each hand. X means you may call tiles and show them. C means the hand stays concealed, and the only discard you can call is the one that wins." },
+  { t: "Don't rush to call.", why: "Every group you show narrows your hand and gives the others a clue. Call when it really moves you closer." },
+  { t: "One exposure is a hint. Two is almost a confession.", why: "After someone's second exposure, check your card. Often only a few hands still fit." },
+  { t: "Count before you hope.", why: "There are four of each numbered tile, wind and dragon. If three of yours are already on the table, you'll need jokers or a new plan." },
+  { t: "Break up pairs last in the Charleston.", why: "Pass the loners first. A pair is hard to get back, and it might be just what the next player wants." },
+  { t: "Passing? Mix it up.", why: "Try not to hand over a pair, or three tiles that clearly belong together. You may be building someone else's hand." },
+  { t: "Remember what you passed.", why: "If the player on your right starts showing the suit you gave away, you know what not to throw." },
+  { t: "Watch the flowers.", why: "There are eight of them, and many hands want them. If you don't need yours, early is usually the safer time to let them go." },
+  { t: "Soap has two jobs.", why: "The white dragon also plays zero in the year hands. If someone is collecting twos and soaps, you can guess why." },
   { t: "The later it gets, the safer you play.", why: "Early discards are cheap. Near the end of the wall, a careless one can hand someone the win." },
-  { t: "Just thrown is usually safer.", why: "If a tile went by a moment ago and nobody wanted it, throwing the same one is often a safer choice. Not a guarantee, though." },
-  { t: "Wait for two tiles, not one.", why: "If you can arrange your hand so two different tiles would finish it, do. You've just doubled your ways to win, give or take." },
-  { t: "Halfway through, ask yourself: am I close?", why: "If yes, keep going. If you're still miles away, start playing it safe and stop someone else from winning." },
-  { t: "Count your tiles at the start.", why: "One too many or one too few can cost you the hand. It takes three seconds." },
+  { t: "A discarded joker is a safe discard.", why: "Nobody can call it. It hurts, but if your hand is hopeless late in the game, a joker can save you from feeding the winner." },
+  { t: "Halfway through the wall, ask yourself: am I close?", why: "If yes, keep going. If you're miles away, start playing safe and stop someone else from winning." },
+  { t: "Have a neighbor hand.", why: "Know which hand on the card you could slide into if yours dries up. The best plans share most of the same tiles." },
   { t: "Mind the gaps in your rack.", why: "Neat little groups with spaces between them tell a sharp-eyed neighbor exactly what you're holding." },
-  { t: "Say your discard out loud, clearly.", why: "It's good manners at many tables, and it keeps the game moving for everyone." },
-  { t: "Give everyone a beat.", why: "Wait for the player before you to finish before you reach for the wall. Someone may want that tile." },
-  { t: "Be willing to change your mind.", why: "A good player drops a plan when the tiles say so. Stubborn is expensive." },
-  { t: "Break up a hopeless hand gently.", why: "When you give up on winning, throw the tiles that look safest first and hold the risky ones back." },
-  { t: "Keep a poker face.", why: "A happy little gasp when you draw is worth more to the table than any discard." },
-  { t: "Pick one thing to practice.", why: "Tonight, just watch one opponent's discards. Next time, watch two. That's how the table starts to make sense." },
-  { t: "Losing slowly is a skill.", why: "Most hands won't win. Not being the one who feeds the winner is what good players do the rest of the time." }
+  { t: "New card? Pick three favorites.", why: "Each year's card is a lot to take in. Learn a few hands you like first, and add more as you play." }
 ];
