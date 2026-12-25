@@ -387,6 +387,9 @@ const webOnly = s => !!(s.url && ((window.WEB_ONLY && WEB_ONLY.has(s.id)) || (wi
 const inAppFirst = list => list.filter(s => !webOnly(s)).concat(list.filter(webOnly));
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+// Stories read before the current list was opened sink to the end of it; the order never shifts under his finger.
+let listAt = Date.now();
+const sink = list => { const done = s => read[s.id] && read[s.id] < listAt; return list.filter(s => !done(s)).concat(list.filter(done)); };
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
 const stack = [];
 
@@ -538,6 +541,7 @@ function homeTiles(){
     '<div class="tt"><b>Today\'s Edition</b><small>' + esc(hello()) + ', ' + READER + '</small></div>' +
     '<div class="from"><em>From</em>' + fromNames.map(esc).join("<br>") + '<br>&amp; more</div></button>' });
   const goods = goodOrder();
+  if (goods.length) goods.unshift(sink(goods)[0]);
   if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-go="section:good">' + photo(goods[0], "good") + '<div class="tt"><b>#Good News</b><small>' + esc(goods[0].t) + '</small></div>' + (unreadIn("good") ? '<span class="cnt">' + unreadIn("good") + ' new</span>' : "") + '</button>' });
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
@@ -638,11 +642,11 @@ function routeInfo(){
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
     const more = inAppFirst(seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more")).slice(0, 7);
-    return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
+    return { title: "Today's Edition", pages: storyPages(sink(t.concat(more))).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
     const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
-    const ordered = inAppFirst(list.filter(s => !old(s))).concat(list.filter(s => old(s)));
+    const ordered = sink(inAppFirst(list));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "quote") {
@@ -654,7 +658,7 @@ function routeInfo(){
   }
   if (r.name === "dog") return { title: "#Dog of the Day", pages: [dogPage()] };
   if (r.name === "saved") {
-    const list = STORIES.filter(s => saved[s.id]).sort((a, b) => saved[b.id] - saved[a.id]);
+    const list = sink(STORIES.filter(s => saved[s.id]).sort((a, b) => saved[b.id] - saved[a.id]));
     return { title: "Read Later", pages: list.length ? storyPages(list).concat([endPage("That's your Read Later list", "Tap the check on an article when you are done with it.")]) : [endPage("Nothing saved yet", "Articles you open land here automatically, and you can tap + to save others. Tap the check when you are done with one.")] };
   }
   if (r.name === "history") {
@@ -667,7 +671,7 @@ function routeInfo(){
     const list = STORIES.filter(s => { const hay = (s.t + " " + s.d + " " + (s.src || "") + " " + (s.by || "") + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
     const wk = WIKI[q];
     if (!wk) searchWiki(q);
-    const all = list.concat(wk || []);
+    const all = sink(list).concat(wk || []);
     const note = wk ? (list.length + " from DeanFlip, " + wk.length + " from Wikipedia") : "Looking on Wikipedia too...";
     return { title: "Search: " + r.q, pages: all.length ? storyPages(all).concat([endPage("End of results", note)]) : [endPage(wk ? "No stories found" : "Searching...", wk ? "Nothing matches “" + r.q + "”." : note)] };
   }
@@ -705,7 +709,7 @@ function show(){
   store.set("pos", { day: dayKey, route, page });
 }
 function navigate(r){
-  stack.push({ route, page }); route = r; page = 0; closeMenu(); show();
+  stack.push({ route, page }); route = r; page = 0; listAt = Date.now(); closeMenu(); show();
 }
 function goBack(){
   const prev = stack.pop();
