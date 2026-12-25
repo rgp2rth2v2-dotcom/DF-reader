@@ -169,7 +169,7 @@ window.STORIES = (window.STORIES || []).concat([
 
 // ---------- Broadway with Michael: theater history and old musicals (added 2026-12-25) ----------
 { id: "b-riggs", s: "broadway", src: "Smithsonian", by: "Jennie Rothenberg Gritz", date: "2023-03-30", t: "Behind 'Oklahoma!' Lies the Remarkable Story of a Gay Cherokee Playwright",
-  d: "The playwright whose work became Oklahoma! has a story of his own.", wi: "Lynn Riggs",
+  d: "The playwright whose work became Oklahoma! has a story of his own.", wi: "Broadway theatre",
   url: "https://www.smithsonianmag.com/history/behind-oklahoma-lies-remarkable-story-gay-cherokee-playwright-lynn-riggs-180981895/" },
 { id: "b-flops", s: "broadway", src: "Smithsonian", by: "Jesse Rhodes", date: "2011-05-10", t: "Broadway’s Top Ten Musical Flops",
   d: "Ten big musicals that closed fast, and why they still fascinate.", wi: "Shubert Alley",
