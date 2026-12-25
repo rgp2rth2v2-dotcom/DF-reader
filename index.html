@@ -132,7 +132,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ex b{font-family:var(--serif)}
 .mt .pav{position:absolute;left:14px;bottom:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px dashed rgba(255,255,255,.85);color:#fff;font:800 21px/1 var(--sans)}
 .mt.host,.mt.story{container-type:size}
-@container (max-height:165px){.mt .pav{display:none}}
+@container (max-height:165px){.mt.host .pav{display:none}.mt.quote.song .pl{width:36px;height:36px;right:8px;top:8px}}
+@container (max-height:215px){.mt.quote.mah .pav{display:none}}
 .mt.story .tt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}@container (max-height:195px){.mt.story .tt b{-webkit-line-clamp:4}}
 .mt.host .glyph{visibility:hidden}.mt.host .ph.me img{object-position:50% 25%}
 .mt.mah{background:#17624f}.mt.mah .qt{justify-content:flex-start}.mt.mah .qt b{font:700 clamp(19px,2.2vw,26px)/1.18 var(--sans)!important}.mt.mah .qt small{font-size:13px;opacity:1}
