@@ -728,16 +728,16 @@ function homeTiles(){
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   const song = songOfDay();
-  if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>' + (hostOf("song") ? esc(hostOf("song").name) + "’s " : "") + 'Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
+  if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();
-  if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day' + withHost("spanish") + '</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
+  if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
   const mj = mahjong();
-  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah' + (hostPic("mahjong") ? " pic" : "") + '" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day' + withHost("mahjong") + '</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
+  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah' + (hostPic("mahjong") ? " pic" : "") + '" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
     tiles.push({ w: 1, html: '<button class="mt' + (hostOf(k) ? " host" : "") + (hostPic(k) ? " pic" : "") + '" style="--band:var(--' + k + ')" data-go="section:' + k + '">' + (hostPic(k) || photo(cover(k) || pick, k)) +
-      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b>' + (hostOf(k) ? '<small>with ' + esc(hostOf(k).name) + '</small>' : "") + '</div>' + hostAv(k) + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
+      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + hostAv(k) + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
