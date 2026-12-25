@@ -221,6 +221,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .seg button{flex:1;min-height:40px;border-radius:6px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--g);color:var(--gink)}
 .danger{margin-top:16px;color:#b3261e;font-weight:700;min-height:40px}
+.credit{margin:10px 0 0;font-size:15px;color:var(--mute)}
 /* reader */
 #reader{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .3s ease;visibility:hidden}
 #reader.open{transform:none;visibility:visible}
@@ -343,6 +344,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
 <script src="data/webonly.js"></script>
+<script src="data/photos.js"></script>
 <script>
 {
 const APP = "DeanFlip", READER = "Dean";
@@ -498,10 +500,13 @@ async function searchWiki(q){
 }
 
 // ---------- images ----------
-let IMG = (store.get("img", { m: {} }).m) || {};
+// Saved photos (data/photos.js, files in img/story/) come first; Wikipedia is only asked about photos not saved yet.
+const PHOTOS = window.PHOTOS || {};
+let IMG = Object.assign({}, store.get("img", { m: {} }).m, PHOTOS);
 async function loadImages(force){
   const cache = store.get("img", null);
-  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(Boolean))];
+  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(x => x && !PHOTOS[x]))];
+  if (!titles.length) return;
   if (!force && cache && Date.now() - cache.t < 14 * 864e5 && titles.every(t => t in cache.m)) return;
   const map = {};
   for (let i = 0; i < titles.length; i += 45) {
@@ -514,7 +519,7 @@ async function loadImages(force){
       chunk.forEach(t => { let k = t, n = 0; while (alias[k] && n++ < 4) k = alias[k]; map[t] = by[k] || ""; });
     } catch(e) {}
   }
-  if (Object.keys(map).length) { IMG = map; store.set("img", { t: Date.now(), m: map }); show(); }
+  if (Object.keys(map).length) { IMG = Object.assign(map, PHOTOS); store.set("img", { t: Date.now(), m: map }); if (!$("#reader").classList.contains("open") && !flipping) show(); }
 }
 function photo(o, key){
   const c = "var(--" + (key || "misc") + ")";
@@ -921,7 +926,7 @@ function renderSettings(){
   const seg = (key, opts) => '<div class="seg">' + opts.map(([v, l]) => '<button data-pref="' + key + ':' + v + '" aria-pressed="' + (prefs[key] === v) + '">' + l + '</button>').join("") + '</div>';
   $("#settings").innerHTML = '<h3>Settings</h3><label>Text size</label>' + seg("size", [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) +
     '<label>Page flip</label>' + seg("flip", [["book", "Left to right"], ["updown", "Up and down"]]) +
-    '<button class="danger" data-reset="1">' + (window._confirmReset ? "Tap again to clear reading history" : "Clear reading history") + '</button>';
+    '<button class="danger" data-reset="1">' + (window._confirmReset ? "Tap again to clear reading history" : "Clear reading history") + '</button><p class="credit"><a href="credits.html">Photo credits</a></p>';
 }
 function toggleSettings(){ const on = !$("#settings").classList.contains("on"); window._confirmReset = false; renderSettings(); $("#settings").classList.toggle("on", on); $("#scrim").classList.toggle("on", on); }
 function closeSettings(){ $("#settings").classList.remove("on"); }
