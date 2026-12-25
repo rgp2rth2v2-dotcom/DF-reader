@@ -136,7 +136,18 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @container (max-height:215px){.mt.quote.mah .pav{display:none}}
 .mt.story .tt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}@container (max-height:195px){.mt.story .tt b{-webkit-line-clamp:4}}
 .mt.host .glyph{visibility:hidden}.mt.host .ph.me img{object-position:50% 25%}
-.mt.quote .ph.me img{object-position:50% 60%} /* host photos on Song, Spanish, Mahjong: keep the face above the text on wide phone tiles */
+/* tiles with a friend's photo: photo on top, words in their own band underneath, so no face is ever covered */
+.mt.pic{display:flex;flex-direction:column}
+.mt.pic>.ph.me{position:relative;inset:auto;flex:1 1 0;min-height:0}
+.mt.pic .ph.me img{object-position:50% 35%}
+.mt.pic>.qt,.mt.pic>.tt{position:static;inset:auto;flex:none;background:var(--band,#333)!important;padding:9px 12px 11px;gap:3px;justify-content:flex-start;text-shadow:none}
+.mt.pic.song{--band:#3b1468}.mt.pic.es{--band:#8a2c14}.mt.pic.mah{--band:#13543f}
+.mt.pic .tt b{font-size:clamp(17px,2vw,24px);line-height:1.12}.mt.pic .tt small{font-size:clamp(13px,1.4vw,16px);margin-top:2px}
+.mt.pic .qt small{font-size:12px;line-height:1.15}
+.mt.pic .qt b{font-size:clamp(16px,1.8vw,21px)!important;line-height:1.15!important;-webkit-line-clamp:2}
+.mt.pic .qt em{font-size:14px;-webkit-line-clamp:1}
+.mt.pic .cnt{top:10px;bottom:auto}
+@container (max-height:170px){.mt.pic .qt em{display:none}}
 .mt.mah{background:#17624f}.mt.mah .qt{justify-content:flex-start}.mt.mah .qt b{font:700 clamp(19px,2.2vw,26px)/1.18 var(--sans)!important}.mt.mah .qt small{font-size:13px;opacity:1}
 .mt.mah .ph+.qt{background:linear-gradient(180deg,rgba(10,50,40,0) 0%,rgba(10,50,40,0) 46%,rgba(10,50,40,.88) 74%,rgba(10,50,40,.97) 100%);justify-content:flex-end}.mt.song .ph.me+.qt{background:linear-gradient(180deg,rgba(40,10,70,0) 0%,rgba(40,10,70,0) 46%,rgba(40,10,70,.88) 74%,rgba(40,10,70,.97) 100%)}.mt.es .ph.me+.qt{background:linear-gradient(180deg,rgba(122,36,16,0) 0%,rgba(122,36,16,0) 46%,rgba(122,36,16,.86) 74%,rgba(122,36,16,.97) 100%)}.mt.es .qt small,.mt.song .qt small,.mt.mah .qt small{line-height:1.2}
 .dnote{display:flex;align-items:center;gap:16px;margin:12px 0 12px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--g) 18%,var(--bg));border-left:6px solid var(--g);cursor:zoom-in}
@@ -715,15 +726,15 @@ function homeTiles(){
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   const song = songOfDay();
-  if (song) tiles.push({ w: 1, html: '<button class="mt quote song" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>' + (hostOf("song") ? esc(hostOf("song").name) + "’s " : "") + 'Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
+  if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>' + (hostOf("song") ? esc(hostOf("song").name) + "’s " : "") + 'Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();
-  if (es) tiles.push({ w: 1, html: '<button class="mt quote es" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day' + withHost("spanish") + '</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
+  if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day' + withHost("spanish") + '</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
   const mj = mahjong();
-  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day' + withHost("mahjong") + '</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
+  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah' + (hostPic("mahjong") ? " pic" : "") + '" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day' + withHost("mahjong") + '</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
-    tiles.push({ w: 1, html: '<button class="mt' + (hostOf(k) ? " host" : "") + '" data-go="section:' + k + '">' + (hostPic(k) || photo(cover(k) || pick, k)) +
+    tiles.push({ w: 1, html: '<button class="mt' + (hostOf(k) ? " host" : "") + (hostPic(k) ? " pic" : "") + '" style="--band:var(--' + k + ')" data-go="section:' + k + '">' + (hostPic(k) || photo(cover(k) || pick, k)) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b>' + (hostOf(k) ? '<small>with ' + esc(hostOf(k).name) + '</small>' : "") + '</div>' + hostAv(k) + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
   const sv = STORIES.filter(s => saved[s.id]);
