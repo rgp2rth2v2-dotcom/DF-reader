@@ -7,7 +7,7 @@ window.PEOPLE = [
   { name: "Emily",    host: "spanish",    photos: ["img/people/emily-1.jpg", "img/people/emily-3.jpg", "img/people/emily-2.jpg"] },
   { name: "Mom",      host: "mahjong",    photos: ["img/people/mom-1.jpg", "img/people/mom-4.jpg", "img/people/mom-2.jpg"] },
   { name: "Joey",     host: "inventions", photos: ["img/people/joey-3.jpg", "img/people/joey-2.jpg", "img/people/joey-1.jpg"] },
-  { name: "Charles",  host: "history",    photos: ["img/people/charles-2.jpg", "img/people/charles-1.jpg"] },
+  { name: "Charles",  host: "history",    photos: ["img/people/charles-1.jpg", "img/people/charles-2.jpg"] },
   { name: "Liz",      host: "lit",        photos: ["img/people/liz-1.jpg", "img/people/liz-2.jpg"] },
   { name: "Danielle", host: "fashion",    photos: ["img/people/danielle-2.jpg", "img/people/danielle-1.jpg"] },
   { name: "Tori",     host: "south",      photos: ["img/people/tori-1.jpg", "img/people/tori-3.jpg"] },
