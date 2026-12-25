@@ -125,6 +125,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt.es .qt b{font:700 clamp(22px,2.8vw,32px)/1.1 var(--cond);-webkit-line-clamp:2}.mt.es .qt em{font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
 .frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);font-size:19px;margin:0 0 6px}.frcard .mean{font-size:23px;font-weight:700;margin:0}
+.hear{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:10px 0 16px;padding:0 26px;border:0;border-radius:26px;background:#3a24d6;color:#fff;font:700 20px/1 var(--sans);cursor:pointer}
+.hear svg{width:24px;height:24px;fill:currentColor}.hear.on{opacity:.7}
 .ex b{font-family:var(--serif)}
 .mt.pal{background:var(--g)}.mt.pal .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .mt.pal .qt{justify-content:flex-end}.mt.pal .pimg+.qt{background:linear-gradient(180deg,rgba(20,10,60,0) 30%,rgba(20,10,60,.88) 82%)}
@@ -1145,18 +1147,44 @@ function openPal(id){
     '<div class="frcard">' + (p.label ? '<small>' + esc(p.label) + '</small>' : "") + '<h2>' + esc(p.name) + '</h2>' + (daily(p.lines) ? '<p class="mean">' + esc(daily(p.lines)) + '</p>' : "") + '</div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
+// Spoken Spanish: uses the device's own voices, so it's free and needs no audio files. Mexican voice first, then US, then Spain.
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const hearBtn = () => canSpeak ? '<button class="hear" type="button" data-hear aria-label="Hear it in Spanish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Hear it</button>' : "";
+let utter = null;
+if (canSpeak) speechSynthesis.getVoices(); // some browsers load the list on first ask
+function esVoice(){
+  const novelty = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const score = v => {
+    const l = v.lang.replace("_", "-").toLowerCase();
+    return (l === "es-mx" ? 30 : l === "es-us" ? 20 : 10) + (/premium|enhanced|natural/i.test(v.name + v.voiceURI) ? 5 : 0) + (v.localService ? 1 : 0) - (novelty.test(v.name) ? 8 : 0);
+  };
+  return speechSynthesis.getVoices().filter(v => /^es\b/i.test(v.lang.replace("_", "-"))).sort((a, b) => score(b) - score(a))[0] || null;
+}
+function hush(){ utter = null; if (canSpeak) speechSynthesis.cancel(); }
+function sayIt(btn){
+  const f = spanish(); if (!f || !canSpeak) return;
+  hush();
+  const u = utter = new SpeechSynthesisUtterance(f.p), v = esVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang.replace("_", "-") : "es-MX"; u.rate = .85;
+  btn.classList.add("on");
+  u.onend = () => btn.classList.remove("on");
+  u.onerror = e => { btn.classList.remove("on"); if (e.error !== "canceled" && e.error !== "interrupted") toast("Couldn't play the Spanish voice on this device."); };
+  speechSynthesis.speak(u);
+}
 function openSpanish(){
   const f = spanish(); if (!f) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "Spanish Phrase of the Day";
   $("#rsave").style.visibility = "hidden";
   $("#article").innerHTML = '<div class="pbox">' + photo(f, "human") + '</div>' +
-    '<div class="frcard"><small>Spanish Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
+    '<div class="frcard"><small>Spanish Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn() + '<p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b lang="es">' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
     '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
+  hush();
   const r = rvOpen; rvOpen = null;
   $("#reader").classList.remove("open", "rv-on"); current = null; show();
   // ask for a rating after a real read in Reader View (same rule as coming back from Safari)
@@ -1165,6 +1193,7 @@ function closeStory(){
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
+  const h = e.target.closest("[data-hear]"); if (h) { sayIt(h); return; }
   if (rvOpen && e.target.closest(".rvopen,.deeper")) { rvOpen.mode = "web"; if (!fb[rvOpen.s.id]) pendingRate = { id: rvOpen.s.id, at: Date.now() }; return; }
   const ra = e.target.closest(".rv a[href]"); if (ra) { e.preventDefault(); if (ytId(ra.href)) { openVid({ v: ytId(ra.href), t: rvOpen ? rvOpen.s.t : "" }); return; } if (/^https?:/.test(ra.href)) window.open(ra.href, "_blank", "noopener"); return; }
   const n = e.target.closest("[data-next]"); if (n) { openStory(n.dataset.next); return; }
