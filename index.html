@@ -627,7 +627,7 @@ const esMinBack = () => esMaxBack() - (SPANISH.length - 1);
 let esBack = 0;
 
 // ---------- the people on the tiles (data/people.js) ----------
-const daily = a => a && a.length ? a[((dayNum % a.length) + a.length) % a.length] : "";
+const daily = a => { const d = dayNum - Date.UTC(2026, 11, 25) / 864e5; return a && a.length ? a[((d % a.length) + a.length) % a.length] : ""; }; // first photo on Dec 25, 2026, then one a day in turn
 const hostOf = key => (window.PEOPLE || []).find(p => p.host === key) || null;
 const withHost = key => hostOf(key) ? ' <span class="wh">with ' + esc(hostOf(key).name) + '</span>' : "";
 const hostPic = key => { const p = hostOf(key), f = p && daily(p.photos); return f ? '<div class="ph me"><img alt="" class="main" src="' + esc(f) + '" onerror="this.remove()"></div>' : ""; };
