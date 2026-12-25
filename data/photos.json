@@ -17,6 +17,18 @@
 "lic": "CeCILL",
 "url": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg"
 },
+"Agatha Christie": {
+"f": "img/story/agatha-christie.jpg",
+"by": "Joop van Bilsen for Anefo",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg"
+},
+"Alexander Calder": {
+"f": "img/story/alexander-calder.jpg",
+"by": "Carl Van Vechten",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Alexander_Calder_1947_-_Photo_by_Carl_Van_Vechten.jpg"
+},
 "Alhambra": {
 "f": "img/story/alhambra.jpg",
 "by": "Diego Delso",
@@ -34,6 +46,18 @@
 "by": "Ajay Suresh from New York, NY, USA",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Theatre_-_Chicago_(48296059772).jpg"
+},
+"American flamingo": {
+"f": "img/story/american-flamingo.jpg",
+"by": "JeffreyGammon",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg"
+},
+"Apollo and Daphne (Bernini)": {
+"f": "img/story/apollo-and-daphne-bernini.jpg",
+"by": "Architas",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg"
 },
 "Architecture": {
 "f": "img/story/architecture.jpg",
@@ -89,11 +113,29 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Odo_bayeux_tapestry.png"
 },
+"Beau Brummell": {
+"f": "img/story/beau-brummell.jpg",
+"by": "",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:BrummellEngrvFrmMiniature.jpg"
+},
 "Bhutan": {
 "f": "img/story/bhutan.jpg",
 "by": "See File history below for details.",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg"
+},
+"Black Rock City": {
+"f": "img/story/black-rock-city.jpg",
+"by": "RawWriter",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Temple_du_Burning_Man_2016.jpg"
+},
+"Black Rock Desert": {
+"f": "img/story/black-rock-desert.jpg",
+"by": "BLM",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:BLM-Winnemucca-NCA-Map.gif"
 },
 "Black-footed ferret": {
 "f": "img/story/black-footed-ferret.jpg",
@@ -113,6 +155,12 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Apeldoorn_Apenheul_zoo_Bonobo.jpg"
 },
+"Bookselling": {
+"f": "img/story/bookselling.jpg",
+"by": "Mihai Petre",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Libraria_Carturesti_Carusel_-_Interior_ziua.jpg"
+},
 "Boston Tea Party": {
 "f": "img/story/boston-tea-party.jpg",
 "by": "Original uploader was Cornischong at lb.wikipedia",
@@ -131,6 +179,12 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Korb_mit_Br%C3%B6tchen.JPG"
 },
+"Breeches": {
+"f": "img/story/breeches.jpg",
+"by": "Ralph Earl",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Elijah_Boardman_MET_DT60.jpg"
+},
 "Brine pool": {
 "f": "img/story/brine-pool.jpg",
 "by": "Lophelia II 2010 Expedition, NOAA-OER/BOEMRE National Oceanic and Atmospheric Administration - Ocean Exploration and Res",
@@ -143,6 +197,18 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Various_Pictures_from_New_York_City_-_September,_2025.jpg"
 },
+"Brooklyn Bridge": {
+"f": "img/story/brooklyn-bridge.jpg",
+"by": "Christian David",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach,_New_York.jpg"
+},
+"Burning Man": {
+"f": "img/story/burning-man.jpg",
+"by": "RawWriter",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Temple_du_Burning_Man_2016.jpg"
+},
 "California poppy": {
 "f": "img/story/california-poppy.jpg",
 "by": "Kaldari",
@@ -154,6 +220,12 @@
 "by": "Jonathan Chen",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Camelops_hesternus_Page.jpg"
+},
+"Campbell's Soup Cans": {
+"f": "img/story/campbell-s-soup-cans.jpg",
+"by": "Brandon Fick",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Campbell%27s_Soup_Cans_by_Andy_Warhol.jpg"
 },
 "Caracol": {
 "f": "img/story/caracol.jpg",
@@ -178,6 +250,12 @@
 "by": "Dave Bunnell / Under Earth Images",
 "lic": "CC BY-SA 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Lechuguilla_Cave_Pearlsian_Gulf.jpg"
+},
+"Central Park": {
+"f": "img/story/central-park.jpg",
+"by": "Anthony Quintano from Hillsborough, NJ, United States",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Global_Citizen_Festival_Central_Park_New_York_City_from_NYonAir_(15351915006).jpg"
 },
 "Chionea": {
 "f": "img/story/chionea.jpg",
@@ -208,6 +286,12 @@
 "by": "Wikideas1",
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Corn_combine_harvest_with_grain_cart-4.jpg"
+},
+"Commissioners' Plan of 1811": {
+"f": "img/story/commissioners-plan-of-1811.jpg",
+"by": "Fred the Oyster i The source code of this SVG is valid . This vector image was created with Adobe Illustrator by v.",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Savannah_Portland_NewYork_City_Blocks.svg"
 },
 "Commonplace book": {
 "f": "img/story/commonplace-book.jpg",
@@ -245,11 +329,29 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Spencerian_example.jpg"
 },
+"David (Michelangelo)": {
+"f": "img/story/david-michelangelo.jpg",
+"by": "Commonists",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_-_right_view_2.jpg"
+},
+"David Bowie": {
+"f": "img/story/david-bowie.jpg",
+"by": "Adam Bielawski",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg"
+},
 "Deep sea": {
 "f": "img/story/deep-sea.jpg",
 "by": "Deepdisco",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Schematic_representation_of_pelagic_and_benthic_zones.jpg"
+},
+"Disco ball": {
+"f": "img/story/disco-ball.jpg",
+"by": "Esteban Ultimanet",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Rendu_3D_d%27une_boule_%C3%A0_facette_en_mouvement.gif"
 },
 "Dixie Cup": {
 "f": "img/story/dixie-cup.jpg",
@@ -262,6 +364,12 @@
 "by": "Crkuberan",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Lengthy_body_Kanni.jpg"
+},
+"Drag queen": {
+"f": "img/story/drag-queen.jpg",
+"by": "S Pakhrin from DC, USA",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:DC_High_Heel_Drag_Queen_Race_2014_(15567688849).jpg"
 },
 "Ecological restoration": {
 "f": "img/story/ecological-restoration.jpg",
@@ -305,6 +413,18 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Ernst_Mach_01.jpg"
 },
+"F. Scott Fitzgerald": {
+"f": "img/story/f-scott-fitzgerald.jpg",
+"by": "Photographer unknown. The publicity photo was distributed by Fitzgerald's publisher, Scribner's (source: Curtis, William",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:F._Scott_Fitzgerald_(1921_portrait_-_crop)_Retouched.jpg"
+},
+"FAME Studios": {
+"f": "img/story/fame-studios.jpg",
+"by": "Carol M. Highsmith",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:FAME_Recording_Studios_Muscle_Shoals.jpg"
+},
 "Fallingwater": {
 "f": "img/story/fallingwater.jpg",
 "by": "lachrimae72",
@@ -329,6 +449,24 @@
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Loxodontacyclotis.jpg"
 },
+"Fountain (Duchamp)": {
+"f": "img/story/fountain-duchamp.jpg",
+"by": "Marcel Duchamp / Alfred Stieglitz",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Marcel_Duchamp,_1917,_Fountain,_photograph_by_Alfred_Stieglitz.jpg"
+},
+"Fountain pen": {
+"f": "img/story/fountain-pen.jpg",
+"by": "Petar Milošević",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fountain_pen_writing_(literacy).jpg"
+},
+"Frida Kahlo": {
+"f": "img/story/frida-kahlo.jpg",
+"by": "Guillermo Kahlo",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+},
 "Futura (typeface)": {
 "f": "img/story/futura-typeface.jpg",
 "by": "Sherbyte",
@@ -346,6 +484,12 @@
 "by": "",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Snail1web.jpg"
+},
+"Girl with a Pearl Earring": {
+"f": "img/story/girl-with-a-pearl-earring.jpg",
+"by": "Johannes Vermeer",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
 },
 "Grand Central Terminal": {
 "f": "img/story/grand-central-terminal.jpg",
@@ -491,17 +635,47 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:W_45_St_Oct_2021_100.jpg"
 },
+"Jackson Pollock": {
+"f": "img/story/jackson-pollock.jpg",
+"by": "Hans Namuth",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Jackson_Pollock_by_Hans_Namuth_(cropped).jpg"
+},
 "James Webb Space Telescope": {
 "f": "img/story/james-webb-space-telescope.jpg",
 "by": "NASA",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_3.png"
 },
+"Jane Austen": {
+"f": "img/story/jane-austen.jpg",
+"by": "Cassandra Austen",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg"
+},
+"Jeans": {
+"f": "img/story/jeans.jpg",
+"by": "uploaded by Juanmak",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Jeans.jpg"
+},
+"John Logan (writer)": {
+"f": "img/story/john-logan-writer.jpg",
+"by": "John Logan",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:John_Logan_headshot_color_2009.jpg"
+},
 "John Manjirō": {
 "f": "img/story/john-manjiro.jpg",
 "by": "Photographer uncredited",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Manjiro_Nakahama_circa_1880,_Millicent_Library_collection.jpg"
+},
+"Judy Garland": {
+"f": "img/story/judy-garland.jpg",
+"by": "Eric Carpenter for en:Metro-Goldwyn-Mayer",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Judy_Garland_publicity_photo.png"
 },
 "Katharine Burr Blodgett": {
 "f": "img/story/katharine-burr-blodgett.jpg",
@@ -563,17 +737,35 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Electrodynamic-loudspeaker.png"
 },
+"Mae West": {
+"f": "img/story/mae-west.jpg",
+"by": "Unknown journalist photographer",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mae_West_LAT.jpg"
+},
 "Magic lantern": {
 "f": "img/story/magic-lantern.jpg",
 "by": "Andrei Niemimäki",
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Magic_Lantern.jpg"
 },
+"Magnolia grandiflora": {
+"f": "img/story/magnolia-grandiflora.jpg",
+"by": "Josep Renalias Lohen11",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Magn%C3%B2lia_a_Verbania.JPG"
+},
 "Majestic Theatre (Broadway)": {
 "f": "img/story/majestic-theatre-broadway.jpg",
 "by": "ajay_suresh",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Majestic_Theatre_-_NYC_(52302522949).jpg"
+},
+"Maman (sculpture)": {
+"f": "img/story/maman-sculpture.jpg",
+"by": "John Talbot",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Giant_spider_strikes_again!.jpg"
 },
 "Manganese nodule": {
 "f": "img/story/manganese-nodule.jpg",
@@ -599,11 +791,29 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Global_Marine_Protected_Areas_as_of_Nov_2022.png"
 },
+"Mark Rothko": {
+"f": "img/story/mark-rothko.jpg",
+"by": "Consuelo Kanaga",
+"lic": "No restrictions",
+"url": "https://commons.wikimedia.org/wiki/File:Consuelo_Kanaga,_Mark_Rothko,_Yorktown_Heights,_ca._1949.jpg"
+},
+"Mary Shelley": {
+"f": "img/story/mary-shelley.jpg",
+"by": "Richard Rothwell",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif"
+},
 "Marília": {
 "f": "img/story/marilia.jpg",
 "by": "Filipe Mesquita de Oliveira -- Filipux 15:33, 3 June 2006 (UTC)filipux",
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Prefeitura_marilia.jpg"
+},
+"Metropolitan Museum of Art": {
+"f": "img/story/metropolitan-museum-of-art.jpg",
+"by": "Hugo Schneider",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_(The_Met)_-_Central_Park,_NYC.jpg"
 },
 "Mexico City": {
 "f": "img/story/mexico-city.jpg",
@@ -635,6 +845,12 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:ChickRedMole.JPG"
 },
+"Mona Lisa": {
+"f": "img/story/mona-lisa.jpg",
+"by": "Leonardo da Vinci",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+},
 "Monarch butterfly": {
 "f": "img/story/monarch-butterfly.jpg",
 "by": "Photo by and (c)2007 Derek Ramsey ( Ram-Man )",
@@ -646,6 +862,12 @@
 "by": "Saucy",
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Proportional-vs-monospace-v5.svg"
+},
+"Moon pie": {
+"f": "img/story/moon-pie.jpg",
+"by": "Evan-Amos",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Moon-Pie-Single.jpg"
 },
 "Movable type": {
 "f": "img/story/movable-type.jpg",
@@ -671,17 +893,41 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Nancy_Grace_Roman_Space_Telescope_Illustrations_(Roman_Space_Telescope_Animation1_Still)_(flatter_cropped).jpg"
 },
+"Necktie": {
+"f": "img/story/necktie.jpg",
+"by": "Affärside",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Memphis_tie_1A.JPG"
+},
 "New Caledonian crow": {
 "f": "img/story/new-caledonian-crow.jpg",
 "by": "Donald Davesne",
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Corvus_moneduloides_718440887.jpg"
 },
+"New York Public Library Main Branch": {
+"f": "img/story/new-york-public-library-main-branch.jpg",
+"by": "ajay_suresh",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library_-_Main_Branch_(51396225599).jpg"
+},
+"New York-style pizza": {
+"f": "img/story/new-york-style-pizza.jpg",
+"by": "Hungrydudes",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:NYPizzaPie.jpg"
+},
 "Nicholas Winton": {
 "f": "img/story/nicholas-winton.jpg",
 "by": "cs:User:Li-sung",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Nicholas_Winton_in_Prague.jpg"
+},
+"Nighthawks (Hopper)": {
+"f": "img/story/nighthawks-hopper.jpg",
+"by": "Edward Hopper",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Nighthawks_by_Edward_Hopper_1942.jpg"
 },
 "Octopus": {
 "f": "img/story/octopus.jpg",
@@ -700,6 +946,12 @@
 "by": "Evansella",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Orchard_Lanes.jpg"
+},
+"Orient Express": {
+"f": "img/story/orient-express.jpg",
+"by": "Tman11S",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Orient_Express_Spoorwegmuseum.jpg"
 },
 "Orinoco crocodile": {
 "f": "img/story/orinoco-crocodile.jpg",
@@ -821,6 +1073,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
 },
+"Pride and Prejudice": {
+"f": "img/story/pride-and-prejudice.jpg",
+"by": "Jane Austen (1775-1817)",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:PrideAndPrejudiceTitlePage.jpg"
+},
 "Printing press": {
 "f": "img/story/printing-press.jpg",
 "by": "International Printing Museum",
@@ -838,6 +1096,12 @@
 "by": "Microstar",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Collage_Puerto_Vallarta.jpg"
+},
+"Pumpkin pie": {
+"f": "img/story/pumpkin-pie.jpg",
+"by": "Evan-Amos",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pumpkin-Pie-Whole-Slice.jpg"
 },
 "Punched card": {
 "f": "img/story/punched-card.jpg",
@@ -857,11 +1121,29 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg"
 },
+"Quercus virginiana": {
+"f": "img/story/quercus-virginiana.jpg",
+"by": "Ebyabe",
+"lic": "CC BY 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:FL_Volusia_Oak03.jpg"
+},
+"Quilts of Gee's Bend": {
+"f": "img/story/quilts-of-gee-s-bend.jpg",
+"by": "Lucy Mingo",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Pieced_Quilt,_c._1979_by_Lucy_Mingo,_Gee%27s_Bend,_Alabama.JPG"
+},
 "Rainbow": {
 "f": "img/story/rainbow.jpg",
 "by": "Eric Rolph at English Wikipedia",
 "lic": "CC BY-SA 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg"
+},
+"Rainbow flag (LGBTQ)": {
+"f": "img/story/rainbow-flag-lgbtq.jpg",
+"by": "Guanaco and subsequent editors",
+"lic": "Copyrighted free use",
+"url": "https://commons.wikimedia.org/wiki/File:Gay_Pride_Flag.svg"
 },
 "Red fox": {
 "f": "img/story/red-fox.jpg",
@@ -905,6 +1187,12 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Rotterdam,_taken_from_the_roof_of_the_Maassilo,_Rotterdam,_The_Netherlands.jpg"
 },
+"Ruby Bridges": {
+"f": "img/story/ruby-bridges.jpg",
+"by": "Texas A&M University-Commerce Marketing Communications Photography",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ruby_Bridges_(16264182739).jpg"
+},
 "Running": {
 "f": "img/story/running.jpg",
 "by": "JULIAN MASON from London, UK",
@@ -922,6 +1210,18 @@
 "by": "Evan Swigart from Chicago, USA",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Red_Wine_Sangria_with_lemon,_lime,_apple,_and_orange_served_in_a_glass_-_Evan_Swigart.jpg"
+},
+"Savannah, Georgia": {
+"f": "img/story/savannah-georgia.jpg",
+"by": "Bigdaverhuberg",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Savannah.tif"
+},
+"Savile Row": {
+"f": "img/story/savile-row.jpg",
+"by": "Dave Fergusson",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Savile_Row_from_Burlington_Gardens.jpg"
 },
 "Scotoplanes": {
 "f": "img/story/scotoplanes.jpg",
@@ -971,6 +1271,18 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Silent_film_theater_in_Sherlock_Jr.,_1924_(cropped).jpg"
 },
+"Sistine Chapel ceiling": {
+"f": "img/story/sistine-chapel-ceiling.jpg",
+"by": "Antoine Taveneaux",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling_02_(brightened).jpg"
+},
+"Sneakers": {
+"f": "img/story/sneakers.jpg",
+"by": "HI 622",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Air_Jordan_1_Banned.jpg"
+},
 "Snow globe": {
 "f": "img/story/snow-globe.jpg",
 "by": "Michael Nutt",
@@ -995,11 +1307,35 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Solomon_R._Guggenheim_Museum_(48059131351).jpg"
 },
+"Soul food": {
+"f": "img/story/soul-food.jpg",
+"by": "Scott Bauer, USDA ARS",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Motherhood_and_apple_pie.jpg"
+},
 "Special effect": {
 "f": "img/story/special-effect.jpg",
 "by": "Unknown author Unknown author",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:No%C3%ABl-No%C3%ABl_Pigrizia.jpg"
+},
+"Statue of Liberty": {
+"f": "img/story/statue-of-liberty.jpg",
+"by": "AskALotl",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+},
+"Storytelling": {
+"f": "img/story/storytelling.jpg",
+"by": "John Everett Millais",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_(1829-1896)_-_The_Boyhood_of_Raleigh_-_N01691_-_National_Gallery.jpg"
+},
+"Suit": {
+"f": "img/story/suit.jpg",
+"by": "Cliff Donaldson from Belfast, Northern Ireland",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Matt_Smith_on_%22Christopher_And_His_Kind%22_set.jpg"
 },
 "Sulphur-crested cockatoo": {
 "f": "img/story/sulphur-crested-cockatoo.jpg",
@@ -1043,17 +1379,47 @@
 "lic": "CC BY 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:TapasenBarcelona.JPG"
 },
+"Teacher": {
+"f": "img/story/teacher.jpg",
+"by": "Harrison Keely",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:A_public_high_school_teacher_in_a_classroom_in_the_United_States_08.jpg"
+},
 "Teatro Real": {
 "f": "img/story/teatro-real.jpg",
 "by": "Fernando",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Teatro_Real_de_Madrid_2025.jpg"
 },
+"The Great Wave off Kanagawa": {
+"f": "img/story/the-great-wave-off-kanagawa.jpg",
+"by": "Katsushika Hokusai",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+},
+"The Night Watch": {
+"f": "img/story/the-night-watch.jpg",
+"by": "Rembrandt",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg"
+},
 "The School of Athens": {
 "f": "img/story/the-school-of-athens.jpg",
 "by": "Raphael",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"
+},
+"The Starry Night": {
+"f": "img/story/the-starry-night.jpg",
+"by": "Vincent van Gogh",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg"
+},
+"The Wizard of Oz (1939 film)": {
+"f": "img/story/the-wizard-of-oz-1939-film.jpg",
+"by": "MGM",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Wizard_of_oz_movie_poster.jpg"
 },
 "Times Square": {
 "f": "img/story/times-square.jpg",
@@ -1067,11 +1433,35 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Bois_d%27Arc_Bash_2016_43_(parade).jpg"
 },
+"Trench coat": {
+"f": "img/story/trench-coat.jpg",
+"by": "Hephaestos",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:WWITrenchcoat.jpeg"
+},
+"Trinity College Library": {
+"f": "img/story/trinity-college-library.jpg",
+"by": "Diliff",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg"
+},
+"Typewriter": {
+"f": "img/story/typewriter.jpg",
+"by": "GodeNehler",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:MEK_II-371.jpg"
+},
 "Vending machine": {
 "f": "img/story/vending-machine.jpg",
 "by": "Minnesota Historical Society",
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:CandiesVendingMachine1952.jpg"
+},
+"Venus de Milo": {
+"f": "img/story/venus-de-milo.jpg",
+"by": "Livioandronico2013",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Front_views_of_the_Venus_de_Milo.jpg"
 },
 "Very Large Array": {
 "f": "img/story/very-large-array.jpg",
@@ -1091,6 +1481,24 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Washington_Dulles_International_Airport_at_Dusk.jpg"
 },
+"Water Lilies (Monet series)": {
+"f": "img/story/water-lilies-monet-series.jpg",
+"by": "Claude Monet",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg"
+},
+"William Faulkner": {
+"f": "img/story/william-faulkner.jpg",
+"by": "Carl Van Vechten",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Carl_Van_Vechten_-_William_Faulkner_(greyscale_and_cropped).jpg"
+},
+"William Goldman": {
+"f": "img/story/william-goldman.jpg",
+"by": "Gotfryd, Bernard, photographer",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:William_Goldman_in_1987.jpg"
+},
 "William Howard Taft": {
 "f": "img/story/william-howard-taft.jpg",
 "by": "Pach Brothers, restored by Adam Cuerden",
@@ -1109,6 +1517,12 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Hood_river_windsurfers_20060701_0759.jpeg"
 },
+"Yayoi Kusama": {
+"f": "img/story/yayoi-kusama.jpg",
+"by": "Muriel Guingand",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Yayoi_Kusama_in_2005.jpg"
+},
 "Yi Hwang": {
 "f": "img/story/yi-hwang.jpg",
 "by": "Integral",
@@ -1120,5 +1534,11 @@
 "by": "Lu Zhi",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg"
+},
+"Zoot suit": {
+"f": "img/story/zoot-suit.jpg",
+"by": "Maria Mariscal",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pachuco.jpg"
 }
 }
