@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Save every DeanFlip story photo into img/story/ so the app never waits on a live Wikipedia lookup.
-Reads the "wi" titles in data/links.js, daily.json and the COVERS list in index.html, downloads only what is missing,
+Reads the photo titles in data/links.js, daily.json, data/spanish.js and the COVERS list in index.html, downloads only what is missing,
 drops photos no story uses any more, and writes data/photos.js (title -> file) and credits.html.
 Only freely licensed Wikimedia Commons files are saved; anything else keeps the live lookup.
 Run: python3 tools/save_photos.py   (needs Pillow)"""
@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 UA = {"User-Agent": "DeanFlip-photo-saver/1.0 (static reading app)"}
 API = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&"
+STOP = time.time() + 40 * 60  # save what we have after this long; the next run picks up the rest
 OUT = "img/story"; os.makedirs(OUT, exist_ok=True)
 
 def get(url):
@@ -24,6 +25,7 @@ def text(v): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", v 
 
 titles = re.findall(r'\bwi:\s*"((?:[^"\\]|\\.)*)"', open("data/links.js", encoding="utf8").read())
 titles = [json.loads('"%s"' % t) for t in titles] + [s.get("wi", "") for s in json.load(open("daily.json", encoding="utf8"))]
+titles += [json.loads('"%s"' % t) for t in re.findall(r'\bw:\s*"((?:[^"\\]|\\.)*)"', open("data/spanish.js", encoding="utf8").read())]
 page = open("index.html", encoding="utf8").read()
 titles += re.findall(r'"([^"]+)"', page[page.index("const COVERS = {"):page.index("function cover(key)")])
 titles = list(dict.fromkeys(t for t in titles if t))
@@ -54,6 +56,7 @@ try:
         for p in q["pages"]:
             if p.get("imageinfo"): info[back.get(p["title"], p["title"])[5:].replace(" ", "_")] = p["imageinfo"][0]
     for t, (name, src) in files.items():
+        if time.time() > STOP: print("out of time, the rest next run"); break
         slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()).strip("-")[:60]
         path = f"{OUT}/{slug}.jpg"
         try:

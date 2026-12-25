@@ -117,6 +117,15 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt.song .qt b{font:700 clamp(20px,2.4vw,27px)/1.15 var(--sans);-webkit-line-clamp:2}.mt.song .qt small,.mt.es .qt small{font-size:13px;opacity:1}
 .mt.song .qt em{font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .mt.song .pl{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff}
+.mt.quote{container-type:size}.mt.es .glyph{display:none}
+@container (max-height:195px){.mt .qt{gap:5px;padding:14px}.mt.quote:not(.song):not(.es) .qt b{font-size:16px;line-height:1.25;-webkit-line-clamp:4}}
+@container (max-height:165px){.mt.quote:not(.song):not(.es) .qt b{-webkit-line-clamp:3}}
+@container (max-height:145px){.mt.quote:not(.song):not(.es) .qt b{-webkit-line-clamp:2}}
+.mt.es{background:#a33a1e}.mt.es .qt{background:linear-gradient(180deg,rgba(122,36,16,0) 0%,rgba(122,36,16,0) 26%,rgba(122,36,16,.86) 56%,rgba(122,36,16,.97) 100%)}
+.mt.es .qt b{font:700 clamp(22px,2.8vw,32px)/1.1 var(--cond);-webkit-line-clamp:2}.mt.es .qt em{font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
+.frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);font-size:19px;margin:0 0 6px}.frcard .mean{font-size:23px;font-weight:700;margin:0}
+.ex b{font-family:var(--serif)}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
 /* section pages */
 .spg{position:absolute;inset:0;background:var(--bg);display:grid;gap:0;padding:14px 22px 0}
@@ -362,6 +371,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
 <script src="data/songs.js"></script>
+<script src="data/spanish.js"></script>
 <script src="data/webonly.js"></script>
 <script src="data/photos.js"></script>
 <script>
@@ -524,7 +534,7 @@ const PHOTOS = window.PHOTOS || {};
 let IMG = Object.assign({}, store.get("img", { m: {} }).m, PHOTOS);
 async function loadImages(force){
   const cache = store.get("img", null);
-  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(x => x && !PHOTOS[x]))];
+  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), SPANISH.map(d => d.w), Object.values(COVERS).flat()).filter(x => x && !PHOTOS[x]))];
   if (!titles.length) return;
   if (!force && cache && Date.now() - cache.t < 14 * 864e5 && titles.every(t => t in cache.m)) return;
   const map = {};
@@ -555,6 +565,9 @@ function att(s, light){
 }
 const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
 
+const SPANISH = window.SPANISH || [];
+const spanish = () => SPANISH.length ? SPANISH[((dayNum % SPANISH.length) + SPANISH.length) % SPANISH.length] : null;
+
 // ---------- song of the day ----------
 // Each day gets the newest video this device hasn't shown yet; once all have been shown, the one seen longest ago returns.
 const SONGS = (window.SONGS || []).filter(x => x && /^[\w-]{11}$/.test(x.v || ""));
@@ -584,6 +597,8 @@ function homeTiles(){
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   const song = songOfDay();
   if (song) tiles.push({ w: 1, html: '<button class="mt quote song" data-act="song">' + thumb(song.v) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
+  const es = spanish();
+  if (es) tiles.push({ w: 1, html: '<button class="mt quote es" data-act="spanish">' + photo(es, "human") + '<div class="qt"><small>Spanish Phrase of the Day</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
@@ -844,6 +859,7 @@ function act(a){
   if (a === "menu") openMenu();
   else if (a === "play") openVid(dog());
   else if (a === "song") openVid(songOfDay());
+  else if (a === "spanish") openSpanish();
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
@@ -1102,6 +1118,17 @@ function openQuote(){
       '<p class="srcnote">Text from the public-domain Project Gutenberg edition.</p></div>' : "") +
     (q.x ? '<a class="deeper" href="https://www.gutenberg.org/ebooks/' + q.x.g + '" target="_blank" rel="noopener"><small>Read the whole work</small><b>' + esc(q.b.replace(/ \(.*\)$/, "")) + '</b><span>Free at Project Gutenberg ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wq) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(q.w.replace(/"/g, "")) + '</b><span>On Wikipedia ›</span></a>';
+  $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
+}
+function openSpanish(){
+  const f = spanish(); if (!f) return;
+  current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
+  $("#rtitle").textContent = "Spanish Phrase of the Day";
+  $("#rsave").style.visibility = "hidden";
+  $("#article").innerHTML = '<div class="pbox">' + photo(f, "human") + '</div>' +
+    '<div class="frcard"><small>Spanish Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
+    '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b lang="es">' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
+    '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){

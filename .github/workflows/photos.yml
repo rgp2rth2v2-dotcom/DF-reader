@@ -3,7 +3,7 @@ name: Save story photos
 on:
   push:
     branches: [main]
-    paths: ["daily.json", "data/links.js", "tools/save_photos.py", ".github/workflows/photos.yml"]
+    paths: ["daily.json", "data/links.js", "data/spanish.js", "tools/save_photos.py", ".github/workflows/photos.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +12,7 @@ concurrency: photos
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow || pip install --quiet --break-system-packages pillow
