@@ -136,18 +136,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @container (max-height:215px){.mt.quote.mah .pav{display:none}}
 .mt.story .tt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}@container (max-height:195px){.mt.story .tt b{-webkit-line-clamp:4}}
 .mt.host .glyph{visibility:hidden}.mt.host .ph.me img{object-position:50% 25%}
-/* tiles with a friend's photo: photo on top, words in their own band underneath, so no face is ever covered */
-.mt.pic{display:flex;flex-direction:column}
-.mt.pic>.ph.me{position:relative;inset:auto;flex:1 1 0;min-height:0}
-.mt.pic .ph.me img{object-position:50% 35%}
-.mt.pic>.qt,.mt.pic>.tt{position:static;inset:auto;flex:none;background:var(--band,#333)!important;padding:9px 12px 11px;gap:3px;justify-content:flex-start;text-shadow:none}
-.mt.pic.song{--band:#3b1468}.mt.pic.es{--band:#8a2c14}.mt.pic.mah{--band:#13543f}
-.mt.pic .tt b{font-size:clamp(17px,2vw,24px);line-height:1.12}.mt.pic .tt small{font-size:clamp(13px,1.4vw,16px);margin-top:2px}
-.mt.pic .qt small{font-size:12px;line-height:1.15}
-.mt.pic .qt b{font-size:clamp(16px,1.8vw,21px)!important;line-height:1.15!important;-webkit-line-clamp:2}
-.mt.pic .qt em{font-size:14px;-webkit-line-clamp:1}
-.mt.pic .cnt{top:10px;bottom:auto}
-@container (max-height:170px){.mt.pic .qt em{display:none}}
+
 .mt.mah{background:#17624f}.mt.mah .qt{justify-content:flex-start}.mt.mah .qt b{font:700 clamp(19px,2.2vw,26px)/1.18 var(--sans)!important}.mt.mah .qt small{font-size:13px;opacity:1}
 .mt.mah .ph+.qt{background:linear-gradient(180deg,rgba(10,50,40,0) 0%,rgba(10,50,40,0) 46%,rgba(10,50,40,.88) 74%,rgba(10,50,40,.97) 100%);justify-content:flex-end}.mt.song .ph.me+.qt{background:linear-gradient(180deg,rgba(40,10,70,0) 0%,rgba(40,10,70,0) 46%,rgba(40,10,70,.88) 74%,rgba(40,10,70,.97) 100%)}.mt.es .ph.me+.qt{background:linear-gradient(180deg,rgba(122,36,16,0) 0%,rgba(122,36,16,0) 46%,rgba(122,36,16,.86) 74%,rgba(122,36,16,.97) 100%)}.mt.es .qt small,.mt.song .qt small,.mt.mah .qt small{line-height:1.2}
 .dnote{display:flex;align-items:center;gap:16px;margin:12px 0 12px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--g) 18%,var(--bg));border-left:6px solid var(--g);cursor:zoom-in}
@@ -399,6 +388,19 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 .cover h1.long{font-size:clamp(26px,4.7vw,48px)}
 body.covermode #top,body.covermode #bot{display:none}
 body.covermode #deck{top:0;bottom:0}
+/* tiles with a friend's photo: photo on top, words in their own band underneath, so no face is ever covered */
+.mt.pic{display:flex;flex-direction:column}
+.mt.pic>.ph.me{position:relative;inset:auto;flex:1 1 0;min-height:0}
+.mt.pic .ph.me img{object-position:50% 35%}
+.mt.pic>.qt,.mt.pic>.tt{position:static;inset:auto;flex:none;background:var(--band,#333)!important;padding:9px 12px 11px;gap:3px;justify-content:flex-start;text-shadow:none}
+.mt.pic.song{--band:#3b1468}.mt.pic.es{--band:#8a2c14}.mt.pic.mah{--band:#13543f}
+.mt.pic .tt b{font-size:clamp(17px,2vw,24px);line-height:1.12}.mt.pic .tt small{font-size:clamp(13px,1.4vw,16px);margin-top:2px}
+.mt.pic .qt small{font-size:12px;line-height:1.15}
+.mt.pic .qt b{font-size:clamp(16px,1.8vw,21px)!important;line-height:1.15!important;-webkit-line-clamp:2}
+.mt.pic .qt em{font-size:14px;-webkit-line-clamp:1}
+.mt.pic .cnt{top:10px;bottom:auto}
+@container (max-height:170px){.mt.pic .qt em{display:none}}
+.mt.quote.pic.mah .qt b,.mt.quote.pic.song .qt b,.mt.quote.pic.es .qt b{font-size:clamp(16px,1.8vw,21px)!important;line-height:1.15!important;-webkit-line-clamp:2}
 </style>
 </head>
 <body>
