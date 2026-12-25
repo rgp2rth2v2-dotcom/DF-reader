@@ -34,5 +34,13 @@ Never pick video pages, photo galleries, interactive pages or teasers; the artic
 ("day" only on good items.)
 Verify every entry: WebSearch for candidates, WebFetch each URL to confirm it is a single article page that loads and that the headline matches exactly. Never reuse a URL or id already in daily.json or data/links.js.
 
+## 2. Song of the Day (data/songs.js): add 1 to 3 songs
+- One official music video plays inside DeanFlip each day. Add this week's best new releases: current pop in the zeitgeist (Olivia Rodrigo, Sabrina Carpenter, Taylor Swift, Ariana Grande, Harry Styles, Chappell Roan, Tate McRae and whoever is hot now).
+- Pop only. No EDM or dance-club tracks; avoid hip hop, rap and R&B, including pop songs with a rap feature. Clean, watchable videos; no graphic content.
+- Official music videos on the artist's own (or label's) channel only. No lyric videos, live clips, visualizers, fan uploads or AI-made videos. YouTube only, no Apple Music.
+- Check the video plays embedded: python3 tools/check_video.py VIDEO_ID must print OK. If YouTube can't be reached from the session, WebFetch https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID instead: it must return the title and the artist's channel (an error means it can't be embedded). If neither works, add no song and say so.
+- Add at the top of the list: { id: "unique-slug", v: "11-character YouTube id", t: "Song", a: "Artist", rel: "YYYY-MM-DD video release" }. Never repeat a song or an id. Keep at most 40; drop the oldest. If nothing good came out, add nothing.
+- Check the file: node -e 'window={};require("./data/songs.js");console.log(window.SONGS.length)'
+
 ## Finish
 Check daily.json with python3 -m json.tool. Commit with message "Weekly DeanFlip links" and push to main.

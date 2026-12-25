@@ -111,6 +111,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .quotepg blockquote{margin:18px 0 18px;font:400 clamp(28px,4.2vw,48px)/1.25 var(--serif)}
 .quotepg p{font-size:18px;margin:0 0 24px}.quotepg .btn{background:#fff;color:var(--gd)}
 .mt.green{background:var(--g)}.mt.green .tt{background:none}.mt.green .tt b,.mt.green .tt small{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.mt.song{background:#7a1fd1}.mt.song>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mt.song .qt,.mt.es .qt{justify-content:flex-end;gap:6px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mt.song .qt{background:linear-gradient(180deg,rgba(40,10,70,0) 0%,rgba(40,10,70,0) 30%,rgba(40,10,70,.88) 58%,rgba(40,10,70,.97) 100%)}
+.mt.song .qt b{font:700 clamp(20px,2.4vw,27px)/1.15 var(--sans);-webkit-line-clamp:2}.mt.song .qt small,.mt.es .qt small{font-size:13px;opacity:1}
+.mt.song .qt em{font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mt.song .pl{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
 /* section pages */
 .spg{position:absolute;inset:0;background:var(--bg);display:grid;gap:0;padding:14px 22px 0}
@@ -355,6 +361,7 @@ body.covermode #deck{top:0;bottom:0}
 </div>
 <script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
+<script src="data/songs.js"></script>
 <script src="data/webonly.js"></script>
 <script src="data/photos.js"></script>
 <script>
@@ -548,6 +555,19 @@ function att(s, light){
 }
 const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
 
+// ---------- song of the day ----------
+// Each day gets the newest video this device hasn't shown yet; once all have been shown, the one seen longest ago returns.
+const SONGS = (window.SONGS || []).filter(x => x && /^[\w-]{11}$/.test(x.v || ""));
+function songOfDay(){
+  if (!SONGS.length) return null;
+  const plays = store.get("songs", {}), today = SONGS.find(x => x.id === plays[TODAY_ISO]);
+  if (today) return today;
+  const last = {}; Object.keys(plays).sort().forEach(d => { last[plays[d]] = d; });
+  const pick = SONGS.slice().sort((a, b) => (last[a.id] || "").localeCompare(last[b.id] || "") || (b.rel || "").localeCompare(a.rel || ""))[0];
+  plays[TODAY_ISO] = pick.id; store.set("songs", plays);
+  return pick;
+}
+
 // ---------- home (magazine grid) ----------
 function homeTiles(){
   const t = todays();
@@ -562,6 +582,8 @@ function homeTiles(){
   if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-go="section:good">' + photo(goods[0], "good") + '<div class="tt"><b>#Good News</b><small>' + esc(goods[0].t) + '</small></div>' + (unreadIn("good") ? '<span class="cnt">' + unreadIn("good") + ' new</span>' : "") + '</button>' });
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
+  const song = songOfDay();
+  if (song) tiles.push({ w: 1, html: '<button class="mt quote song" data-act="song">' + thumb(song.v) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
@@ -821,6 +843,7 @@ $("#vid").addEventListener("click", e => { if (e.target.id === "vid") closeVid()
 function act(a){
   if (a === "menu") openMenu();
   else if (a === "play") openVid(dog());
+  else if (a === "song") openVid(songOfDay());
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
