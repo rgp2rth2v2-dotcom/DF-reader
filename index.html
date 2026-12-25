@@ -845,7 +845,7 @@ function openRate(id, heading){
     else if (b.dataset.x === "skip") closeRate();
     else if (b.dataset.x === "save") {
       if (!f.r && !f.note.trim()) { closeRate(); return; }
-      fb[id] = { r: f.r, tags: f.tags, note: f.note.trim(), ts: Date.now() }; store.set("fb", fb); closeRate(); toast("Thanks, saved");
+      fb[id] = { r: f.r, tags: f.tags, note: f.note.trim(), ts: Date.now() }; store.set("fb", fb); closeRate(); toast("Thanks, saved"); nudgeSend();
     }
   };
   $("#rate").classList.add("on");
@@ -861,17 +861,24 @@ document.addEventListener("visibilitychange", backFromArticle);
 addEventListener("focus", backFromArticle);
 function feedbackText(all){
   const items = Object.entries(fb).filter(([, f]) => all || f.ts > fbSent).sort((a, b) => a[1].ts - b[1].ts);
-  const lines = ["DeanFlip feedback (" + new Date().toLocaleString() + ")", ""];
+  const lines = ["DeanFlip feedback (" + new Date().toLocaleString() + ")", "Claude: please add this to feedback.md in the DF-reader repo (newest first) so the Saturday picks follow it.", ""];
   if (fbNote.trim()) lines.push("General notes:", fbNote.trim(), "");
   items.forEach(([id, f]) => { const s = STORIES.find(x => x.id === id) || { t: id, s: "?" };
     lines.push("[" + (RLAB[f.r] || "No rating") + "] " + s.t + " (" + (s.src || "") + ", " + ((SECTIONS[s.s] || {}).n || s.s) + ", id " + id + ")" +
       (f.tags.length ? "\n  Tags: " + f.tags.join(", ") : "") + (f.note ? "\n  Note: " + f.note : "")); });
   return { text: lines.join("\n"), n: items.length };
 }
-function openFeedback(){
+// The app is a plain web page, so it can't write to the weekly task by itself: every few ratings, offer to send them.
+const NUDGE_AT = 5;
+function nudgeSend(){
+  const n = feedbackText(false).n; if (n < NUDGE_AT || n - store.get("nudged", 0) < NUDGE_AT && store.get("nudged", 0) <= n) return;
+  store.set("nudged", n);
+  setTimeout(() => { if (!$("#rate").classList.contains("on") && !$("#reader").classList.contains("open")) openFeedback(n + " ratings ready for next Saturday's picks"); }, 900);
+}
+function openFeedback(title){
   closeMenu();
   const fresh = feedbackText(false).n, total = Object.keys(fb).length;
-  $("#ratesh").innerHTML = '<h3>Feedback for Claude</h3><p class="sub">' + fresh + ' new rating' + (fresh === 1 ? "" : "s") + ' since you last sent, ' + total + ' in all.</p>' +
+  $("#ratesh").innerHTML = '<h3>' + esc(typeof title === "string" ? title : "Feedback for Claude") + '</h3><p class="sub">' + fresh + ' new rating' + (fresh === 1 ? "" : "s") + ' since you last sent, ' + total + ' in all.</p>' +
     '<textarea id="gnote" placeholder="General notes about the app: sections, mix of stories, look, anything.">' + esc(fbNote) + '</textarea>' +
     '<div class="act"><button data-x="all">Send everything</button><button class="pri" data-x="send">Send new</button></div>' +
     '<p class="note">This opens the share sheet. Choose Claude, or Copy and paste it into your chat with Claude.</p>' +
@@ -884,7 +891,7 @@ function openFeedback(){
     let ok = false;
     try { if (navigator.share) { await navigator.share({ title: "DeanFlip feedback", text }); ok = true; } } catch (err) { if (err && err.name === "AbortError") return; }
     if (!ok) { try { await navigator.clipboard.writeText(text); ok = true; toast("Copied. Paste it into your chat with Claude."); } catch (err) {} }
-    if (ok) { fbSent = Date.now(); store.set("fbsent", fbSent); fbNote = ""; store.set("fbnote", ""); closeRate(); }
+    if (ok) { fbSent = Date.now(); store.set("fbsent", fbSent); store.set("nudged", 0); fbNote = ""; store.set("fbnote", ""); closeRate(); }
   };
   $("#rate").classList.add("on");
 }
