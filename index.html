@@ -342,6 +342,7 @@ body.covermode #deck{top:0;bottom:0}
 </div>
 <script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
+<script src="data/webonly.js"></script>
 <script>
 {
 const APP = "DeanFlip", READER = "Dean";
@@ -380,6 +381,10 @@ if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date();
 const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 const old = s => read[s.id] && read[s.id] < todayStart; // opened before today
+// articles that only open on the publisher's site go to the back of every list (data/webonly.js)
+const siteOf = s => { try { return new URL(s.url).hostname.replace(/^www\./, ""); } catch(e) { return ""; } };
+const webOnly = s => !!(s.url && ((window.WEB_ONLY && WEB_ONLY.has(s.id)) || (window.WEB_ONLY_SITES || []).includes(siteOf(s))));
+const inAppFirst = list => list.filter(s => !webOnly(s)).concat(list.filter(webOnly));
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
@@ -463,7 +468,7 @@ const mins = s => !s.p.length ? (s.by ? "By " + s.by : "") : Math.max(1, Math.ro
 const secOf = s => s.wiki ? { n: "Wikipedia", g: "W" } : SECTIONS[s.s];
 const hash = s => "#" + secOf(s).n.replace(/\s*&\s*/g, " & ");
 // Good News: today's pick first, then everything else newest first
-const goodOrder = () => { const g = STORIES.filter(s => s.s === "good"); const today = g.filter(s => s.day && s.day <= TODAY_ISO).sort((a, b) => b.day.localeCompare(a.day))[0];
+const goodOrder = () => { const g = STORIES.filter(s => s.s === "good"); const today = inAppFirst(g.filter(s => s.day && s.day <= TODAY_ISO).sort((a, b) => b.day.localeCompare(a.day)))[0];
   return (today ? [today] : []).concat(g.filter(s => s !== today).sort((a, b) => (b.date || "").localeCompare(a.date || ""))); };
 const unreadIn = k => STORIES.filter(s => s.s === k && !read[s.id]).length;
 const withImg = list => list.find(s => s && (s.wi ? IMG[s.wi] : IMG[s.w])) || list[0];
@@ -546,13 +551,13 @@ function homeTiles(){
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (hist[0] ? "" : " green") + '" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : "") + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
-  const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
+  const sur = inAppFirst(seeded(STORIES.filter(s => !old(s)), dayKey + "sur"))[0] || STORIES[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + photo(sur, sur.s) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
 }
 const coverSeed = Date.now();
 function coverPage(){
-  const pool = STORIES.filter(s => s.url && !old(s));
+  const pool = STORIES.filter(s => s.url && !old(s) && !webOnly(s));
   const withPic = pool.filter(s => IMG[s.wi || s.w]);
   const pickFrom = withPic.length ? withPic : pool.length ? pool : STORIES;
   const s = pickFrom[Math.floor((coverSeed / 1000) % pickFrom.length)];
@@ -573,7 +578,7 @@ function homePages(){
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
-  const extra = seeded(STORIES.filter(s => !old(s)), dayKey + "fill");
+  const extra = inAppFirst(seeded(STORIES.filter(s => !old(s)), dayKey + "fill"));
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
@@ -622,8 +627,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
-  const extra = seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x")[0];
+  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extra = inAppFirst(seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x"))[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
 }
@@ -632,12 +637,12 @@ function routeInfo(){
   if (r.name === "home") return { title: APP, pages: homePages() };
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
-    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more").slice(0, 7);
+    const more = inAppFirst(seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more")).slice(0, 7);
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
     const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
-    const ordered = list.filter(s => !old(s)).concat(list.filter(s => old(s)));
+    const ordered = inAppFirst(list.filter(s => !old(s))).concat(list.filter(s => old(s)));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "quote") {
@@ -934,7 +939,7 @@ function autoRelated(s, n){
   const mine = WORDS[s.id] || words(s);
   return STORIES.filter(x => x.id !== s.id).map(x => {
     let shared = 0; WORDS[x.id].forEach(w => { if (mine.has(w)) shared++; });
-    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) };
+    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) - (webOnly(x) ? .05 : 0) };
   }).sort((a, b) => b.score - a.score).slice(0, n).map(r => r.x);
 }
 
