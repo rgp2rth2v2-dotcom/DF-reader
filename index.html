@@ -126,6 +126,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
 .frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);font-size:19px;margin:0 0 6px}.frcard .mean{font-size:23px;font-weight:700;margin:0}
 .ex b{font-family:var(--serif)}
+.mt.pal{background:var(--g)}.mt.pal .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.mt.pal .qt{justify-content:flex-end}.mt.pal .pimg+.qt{background:linear-gradient(180deg,rgba(20,10,60,0) 30%,rgba(20,10,60,.88) 82%)}
+.mt.pal .qt small{font-size:13px;opacity:1}.mt.pal .qt b{font:700 clamp(20px,2.4vw,27px)/1.15 var(--sans)!important;-webkit-line-clamp:2!important}.mt.pal .qt em{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mt.pal.empty{background:var(--soft);color:var(--mute);text-shadow:none}.mt.pal.empty .qt{align-items:center;justify-content:center;text-align:center;margin:10px;border:2px dashed currentColor;border-radius:10px}
+.palpic{display:block;width:100%;max-height:70vh;object-fit:contain;background:var(--soft)}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
 /* section pages */
 .spg{position:absolute;inset:0;background:var(--bg);display:grid;gap:0;padding:14px 22px 0}
@@ -372,6 +377,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/quotes.js"></script>
 <script src="data/songs.js"></script>
 <script src="data/spanish.js"></script>
+<script src="data/people.js"></script>
 <script src="data/webonly.js"></script>
 <script src="data/photos.js"></script>
 <script>
@@ -568,6 +574,14 @@ const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(se
 const SPANISH = window.SPANISH || [];
 const spanish = () => SPANISH.length ? SPANISH[((dayNum % SPANISH.length) + SPANISH.length) % SPANISH.length] : null;
 
+// ---------- personal tiles (data/people.js) ----------
+const PEOPLE = window.PEOPLE || [];
+const daily = a => a && a.length ? a[((dayNum % a.length) + a.length) % a.length] : "";
+const palTile = p => p.name
+  ? '<button class="mt quote pal" data-act="pal:' + esc(p.id) + '">' + (daily(p.photos) ? '<img class="pimg" alt="" src="' + esc(daily(p.photos)) + '" onerror="this.remove()">' : "") +
+    '<div class="qt">' + (p.label ? '<small>' + esc(p.label) + '</small>' : "") + '<b>' + esc(p.name) + '</b>' + (daily(p.lines) ? '<em>' + esc(daily(p.lines)) + '</em>' : "") + '</div></button>'
+  : '<button class="mt quote pal empty" data-act="pal:' + esc(p.id) + '"><div class="qt"><b>Someone you love</b><em>Photo goes here</em></div></button>';
+
 // ---------- song of the day ----------
 // Each day gets the newest video this device hasn't shown yet; once all have been shown, the one seen longest ago returns.
 const SONGS = (window.SONGS || []).filter(x => x && /^[\w-]{11}$/.test(x.v || ""));
@@ -605,6 +619,7 @@ function homeTiles(){
     tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
+  PEOPLE.forEach(p => tiles.push({ w: 1, html: palTile(p) }));
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
@@ -860,6 +875,7 @@ function act(a){
   else if (a === "play") openVid(dog());
   else if (a === "song") openVid(songOfDay());
   else if (a === "spanish") openSpanish();
+  else if (a.startsWith("pal:")) openPal(a.slice(4));
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
@@ -1118,6 +1134,15 @@ function openQuote(){
       '<p class="srcnote">Text from the public-domain Project Gutenberg edition.</p></div>' : "") +
     (q.x ? '<a class="deeper" href="https://www.gutenberg.org/ebooks/' + q.x.g + '" target="_blank" rel="noopener"><small>Read the whole work</small><b>' + esc(q.b.replace(/ \(.*\)$/, "")) + '</b><span>Free at Project Gutenberg ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wq) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(q.w.replace(/"/g, "")) + '</b><span>On Wikipedia ›</span></a>';
+  $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
+}
+function openPal(id){
+  const p = PEOPLE.find(x => x.id === id); if (!p) return;
+  if (!p.name) return toast("This spot is saved. Tell Claude who goes here and share a photo.");
+  current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
+  $("#rtitle").textContent = p.name; $("#rsave").style.visibility = "hidden";
+  $("#article").innerHTML = (daily(p.photos) ? '<img class="palpic" alt="' + esc(p.name) + '" src="' + esc(daily(p.photos)) + '">' : "") +
+    '<div class="frcard">' + (p.label ? '<small>' + esc(p.label) + '</small>' : "") + '<h2>' + esc(p.name) + '</h2>' + (daily(p.lines) ? '<p class="mean">' + esc(daily(p.lines)) + '</p>' : "") + '</div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function openSpanish(){
