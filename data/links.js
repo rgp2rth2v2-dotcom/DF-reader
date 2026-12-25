@@ -244,49 +244,49 @@ window.STORIES = (window.STORIES || []).concat([
   d: "Hope for the rainforest and a promising skin cancer vaccine.", wi: "Amazon rainforest",
   url: "https://www.positive.news/society/good-news-stories-from-week-44-of-2026/" }
 ]);
-// being checked, not shown in the app:
-// "https://www.smithsonianmag.com/history/jane-austens-pride-and-prejudice-was-initially-rejected-by-a-publisher-it-later-became-one-of-the-worlds-most-beloved-novels-180987807/"
-// "https://www.smithsonianmag.com/history/what-was-inspiration-murder-orient-express-180967305/"
-// "https://daily.jstor.org/agatha-christie-pharmacist/"
-// "https://www.smithsonianmag.com/arts-culture/reading-original-frankenstein-200-years-180968473/"
-// "https://www.smithsonianmag.com/arts-culture/will-the-real-great-gatsby-please-stand-up-53360554/"
-// "https://daily.jstor.org/jane-austens-mock-history-book/"
-// "https://www.smithsonianmag.com/arts-culture/take-trip-through-300-years-mens-fashion-180958430/"
-// "https://www.smithsonianmag.com/history/trench-coat-made-its-mark-world-war-i-180955397/"
-// "https://www.smithsonianmag.com/arts-culture/brief-history-zoot-suit-180958507/"
-// "https://www.smithsonianmag.com/innovation/brief-history-americas-obsession-sneakers-180969116/"
-// "https://daily.jstor.org/a-brief-history-of-men-showing-leg/"
-// "https://daily.jstor.org/bowie-fin-de-siecle-dandies/"
-// "https://aeon.co/ideas/why-the-dandy-is-a-subversive-work-of-public-art"
-// "https://www.smithsonianmag.com/history/cache-of-19th-century-blue-jeans-discovered-in-abandoned-arizona-mineshaft-180981014/"
-// "https://www.smithsonianmag.com/smart-news/first-time-you-can-purchase-gees-bend-quilt-online-180976911/"
-// "https://www.smithsonianmag.com/history/how-enslaved-chefs-helped-shape-american-cuisine-180969697/"
-// "https://www.smithsonianmag.com/travel/american-south-180971576/"
-// "https://www.atlasobscura.com/articles/thanksgiving-pumpkin-pie-culture-war"
-// "https://www.atlasobscura.com/foods/rc-cola-moonpie-festival"
-// "https://www.atlasobscura.com/places/fame-studios"
-// "https://www.atlasobscura.com/places/moonpie-general-store"
-// "https://daily.jstor.org/william-goldman-and-the-mystery-of-screenwriting/"
-// "https://www.smithsonianmag.com/smart-news/1919-manual-guides-screenwriters-through-37-basic-plots-180957140/"
-// "https://aeon.co/essays/why-does-every-film-and-tv-series-seem-to-have-the-same-plot"
-// "https://daily.jstor.org/william-faulkner-goes-to-hollywood/"
-// "https://psyche.co/guides/how-to-tell-a-better-story-with-tips-from-a-pro-storyteller"
-// "https://daily.jstor.org/7-pieces-of-expert-writing-advice-for-nanowrimo-and-beyond/"
-// "https://www.smithsonianmag.com/arts-culture/a-precise-beautiful-machine-john-logan-on-writing-the-screenplay-for-hugo-107504379/"
-// "https://daily.jstor.org/did-a-star-is-born-make-judy-garland-a-gay-icon/"
-// "https://www.smithsonianmag.com/smart-news/zine-that-documented-drag-campy-coming-of-age-180980211/"
-// "https://daily.jstor.org/mae-west-and-camp/"
-// "https://daily.jstor.org/unspeakable-linguistics-camp/"
-// "https://www.smithsonianmag.com/blogs/smithsonian-center-folklife-cultural-heritage/2021/06/29/are-you-friend-dorothy-folk-speech-lgbtq-community/"
-// "https://www.smithsonianmag.com/smart-news/how-well-did-2019-met-gala-exemplify-camp-180972121/"
-// "https://www.smithsonianmag.com/blogs/national-museum-american-history/2021/06/08/rainbow-flag/"
-// "https://www.smithsonianmag.com/travel/12-secrets-new-yorks-central-park-180957937/"
-// "https://www.smithsonianmag.com/smart-news/statue-liberty-arrived-350-pieces-180955920/"
-// "https://www.atlasobscura.com/articles/the-hidden-bolts-that-drive-manhattans-infrastructure-nerds-nuts"
-// "https://www.atlasobscura.com/articles/when-did-new-york-times-first-mention-pizza"
-// "https://www.goodnewsnetwork.org/41-years-students-return-surprise-beloved-teacher-last-day/"
-// "https://www.goodnewsnetwork.org/civil-rights-symbol-ruby-bridges-writes-love-letter-to-teacher-that-helped-her-through-tumultuous-first-grade/"
-// "https://www.goodnewsnetwork.org/when-strangers-on-a-plane-hear-teacher-talk-about-her-students-everyone-opens-their-wallets/"
-// "https://www.smithsonianmag.com/smithsonian-institution/how-one-museum-curator-bringing-burning-man-out-desert-180968614/"
-// "https://www.smithsonianmag.com/blogs/smithsonian-american-art-museum/2019/10/02/burning-man-through-fire/"
-// "https://www.nationalgeographic.com/travel/article/the_greening_of_burning_man"
+
+// ---------- The people's topics (Dean, 2026-12-25): headlines and links checked that day; all open in Reader View ----------
+window.STORIES = window.STORIES.concat([
+{ id: "lit-austen", s: "lit", src: "Smithsonian", by: "Kayla Randall", t: "Jane Austen's 'Pride and Prejudice' Was Initially Rejected by a Publisher. It Later Became One of the World's Most Beloved Novels", d: "The first publisher sent it straight back. The world had other ideas.", wi: "Pride and Prejudice", url: "https://www.smithsonianmag.com/history/jane-austens-pride-and-prejudice-was-initially-rejected-by-a-publisher-it-later-became-one-of-the-worlds-most-beloved-novels-180987807/" },
+{ id: "lit-orient", s: "lit", src: "Smithsonian", by: "Natalie Escobar", t: "What Was the Inspiration for 'Murder on the Orient Express'?", d: "The famous whodunit has a real and very famous crime behind it.", wi: "Orient Express", url: "https://www.smithsonianmag.com/history/what-was-inspiration-murder-orient-express-180967305/" },
+{ id: "lit-christie", s: "lit", src: "JSTOR Daily", by: "Erin Blakemore", t: "Agatha Christie, Pharmacist", d: "She knew her poisons, and she came by it honestly.", wi: "Agatha Christie", url: "https://daily.jstor.org/agatha-christie-pharmacist/" },
+{ id: "lit-frankenstein", s: "lit", src: "Smithsonian", by: "Kat Eschner", t: "What Frankenstein Can Still Teach Us 200 Years Later", d: "A two-hundred-year-old monster still has something to say about bright ideas.", wi: "Mary Shelley", url: "https://www.smithsonianmag.com/arts-culture/reading-original-frankenstein-200-years-180968473/" },
+{ id: "lit-gatsby", s: "lit", src: "Smithsonian", by: "Sarah Laskow", t: "Will the Real Great Gatsby Please Stand Up?", d: "How much of Gatsby did Fitzgerald borrow from the people around him?", wi: "F. Scott Fitzgerald", url: "https://www.smithsonianmag.com/arts-culture/will-the-real-great-gatsby-please-stand-up-53360554/" },
+{ id: "lit-austenhistory", s: "lit", src: "JSTOR Daily", by: "Emily Zarevich", t: "Jane Austen’s Mock History Book", d: "Before the novels, a cheeky history of England by a proudly unreliable author.", wi: "Jane Austen", url: "https://daily.jstor.org/jane-austens-mock-history-book/" },
+{ id: "fashion-300", s: "fashion", src: "Smithsonian", by: "Carren Jao", t: "Take A Trip Through 300 Years of Men's Fashion", d: "From military coats to punk jackets, menswear was never as dull as people say.", wi: "Suit", url: "https://www.smithsonianmag.com/arts-culture/take-trip-through-300-years-mens-fashion-180958430/" },
+{ id: "fashion-trench", s: "fashion", src: "Smithsonian", by: "Linda Rodriguez McRobbie", t: "The Classy Rise of the Trench Coat", d: "How a practical wartime coat became a movie star.", wi: "Trench coat", url: "https://www.smithsonianmag.com/history/trench-coat-made-its-mark-world-war-i-180955397/" },
+{ id: "fashion-zoot", s: "fashion", src: "Smithsonian", by: "Alice Gregory", t: "A Brief History of the Zoot Suit", d: "Big shoulders, bigger personality: the jazziest suit ever cut.", wi: "Zoot suit", url: "https://www.smithsonianmag.com/arts-culture/brief-history-zoot-suit-180958507/" },
+{ id: "fashion-sneakers", s: "fashion", src: "Smithsonian", by: "Kate Keller", t: "A Brief History of America’s Obsession With Sneakers", d: "It starts on the track, and at the breakfast table.", wi: "Sneakers", url: "https://www.smithsonianmag.com/innovation/brief-history-americas-obsession-sneakers-180969116/" },
+{ id: "fashion-leg", s: "fashion", src: "JSTOR Daily", by: "Livia Gershon", t: "A Brief History of Men Showing Leg", d: "For a good long while, a handsome calf was the thing to show off.", wi: "Breeches", url: "https://daily.jstor.org/a-brief-history-of-men-showing-leg/" },
+{ id: "fashion-bowie", s: "fashion", src: "JSTOR Daily", by: "Tara Isabella Burton", t: "Bowie, Wilde, and the Fin de Siècle Dandies", d: "Ziggy Stardust had some very well-dressed ancestors.", wi: "David Bowie", url: "https://daily.jstor.org/bowie-fin-de-siecle-dandies/" },
+{ id: "fashion-dandy", s: "fashion", src: "Aeon", by: "Tara Isabella Burton", t: "Why the dandy is a subversive work of public art", d: "Dressing beautifully as an act of quiet rebellion.", wi: "Beau Brummell", url: "https://aeon.co/ideas/why-the-dandy-is-a-subversive-work-of-public-art" },
+{ id: "fashion-jeans", s: "fashion", src: "Smithsonian", by: "Erika Mailman", t: "Cache of 19th-Century Blue Jeans Discovered in Abandoned Arizona Mineshaft", d: "Seven pairs of very old pants tell the story of a mining town.", wi: "Jeans", url: "https://www.smithsonianmag.com/history/cache-of-19th-century-blue-jeans-discovered-in-abandoned-arizona-mineshaft-180981014/" },
+{ id: "south-geesbend", s: "south", src: "Smithsonian", by: "Nora McGreevy", t: "Thanks to Etsy, You Can Now Purchase a Gee's Bend Quilt Online for the First Time", d: "Alabama's celebrated quilters open up shop online.", wi: "Quilts of Gee's Bend", url: "https://www.smithsonianmag.com/smart-news/first-time-you-can-purchase-gees-bend-quilt-online-180976911/" },
+{ id: "south-chefs", s: "south", src: "Smithsonian", by: "Kelley Fanto Deetz", t: "How Enslaved Chefs Helped Shape American Cuisine", d: "The Black cooks behind the South's famous hospitality, finally getting their due.", wi: "Soul food", url: "https://www.smithsonianmag.com/history/how-enslaved-chefs-helped-shape-american-cuisine-180969697/" },
+{ id: "south-pie", s: "south", src: "Atlas Obscura", by: "Ariel Knoebel", t: "For Decades, Southern States Considered Thanksgiving an Act of Northern Aggression", d: "There was a time when a slice of pie could start an argument.", wi: "Pumpkin pie", url: "https://www.atlasobscura.com/articles/thanksgiving-pumpkin-pie-culture-war" },
+{ id: "south-moonpie", s: "south", src: "Atlas Obscura", t: "RC-MoonPie Festival", d: "One Tennessee town, one marshmallow snack, one cold soda, one big party.", wi: "Moon pie", url: "https://www.atlasobscura.com/foods/rc-cola-moonpie-festival" },
+{ id: "south-fame", s: "south", src: "Atlas Obscura", t: "FAME Studios in Muscle Shoals", d: "A modest Alabama studio with an outrageous guest list.", wi: "FAME Studios", url: "https://www.atlasobscura.com/places/fame-studios" },
+{ id: "writing-goldman", s: "writing", src: "JSTOR Daily", by: "Matthew Wills", t: "William Goldman and the Mystery of Screenwriting", d: "Who really writes a movie? It's messier than the credits let on.", wi: "William Goldman", url: "https://daily.jstor.org/william-goldman-and-the-mystery-of-screenwriting/" },
+{ id: "writing-37", s: "writing", src: "Smithsonian", by: "Maris Fessenden", t: "According to This 1919 Writing Guide, There Are Only 37 Possible Stories", d: "Writer's block, solved in 1919 with a handy list.", wi: "Silent film", url: "https://www.smithsonianmag.com/smart-news/1919-manual-guides-screenwriters-through-37-basic-plots-180957140/" },
+{ id: "writing-sameplot", s: "writing", src: "Aeon", by: "Eliane Glaser", t: "Why does every film and TV series seem to have the same plot?", d: "Why so many stories follow the same well-worn map.", wi: "Three-act structure", url: "https://aeon.co/essays/why-does-every-film-and-tv-series-seem-to-have-the-same-plot" },
+{ id: "writing-faulkner", s: "writing", src: "JSTOR Daily", by: "Matthew Wills", t: "William Faulkner Goes to Hollywood", d: "A great novelist, a studio job and a film about de Gaulle.", wi: "William Faulkner", url: "https://daily.jstor.org/william-faulkner-goes-to-hollywood/" },
+{ id: "writing-story", s: "writing", src: "Psyche", by: "Micaela Blei", t: "How to tell a better story", d: "A professional storyteller shares how to hold a room.", wi: "Storytelling", url: "https://psyche.co/guides/how-to-tell-a-better-story-with-tips-from-a-pro-storyteller" },
+{ id: "writing-advice", s: "writing", src: "JSTOR Daily", t: "7 Pieces of Expert Writing Advice", d: "Novelists on how they do it, for anyone avoiding their own manuscript.", wi: "Typewriter", url: "https://daily.jstor.org/7-pieces-of-expert-writing-advice-for-nanowrimo-and-beyond/" },
+{ id: "writing-hugo", s: "writing", src: "Smithsonian", by: "Daniel Eagan", t: "“A Precise, Beautiful Machine”: John Logan on Writing the Screenplay for Hugo", d: "A screenwriter on turning a beloved book into a movie.", wi: "John Logan (writer)", url: "https://www.smithsonianmag.com/arts-culture/a-precise-beautiful-machine-john-logan-on-writing-the-screenplay-for-hugo-107504379/" },
+{ id: "camp-judy", s: "camp", src: "JSTOR Daily", by: "Ellen C. Caldwell", t: "Did A Star is Born Make Judy Garland a Gay Icon?", d: "How one performance, and one voice, won a devoted following.", wi: "Judy Garland", url: "https://daily.jstor.org/did-a-star-is-born-make-judy-garland-a-gay-icon/" },
+{ id: "camp-zine", s: "camp", src: "Smithsonian", by: "Jane Recker", t: "The Zine That Documented Drag’s Campy Coming of Age", d: "A homemade magazine that brought joy when it was needed most.", wi: "Drag queen", url: "https://www.smithsonianmag.com/smart-news/zine-that-documented-drag-campy-coming-of-age-180980211/" },
+{ id: "camp-maewest", s: "camp", src: "JSTOR Daily", t: "Mae West and Camp", d: "Was she in on the joke? She may have written it.", wi: "Mae West", url: "https://daily.jstor.org/mae-west-and-camp/" },
+{ id: "camp-language", s: "camp", src: "JSTOR Daily", by: "Chi Luu", t: "The Unspeakable Linguistics of Camp", d: "A secret language, hidden in plain sight and full of wit.", wi: "Polari", url: "https://daily.jstor.org/unspeakable-linguistics-camp/" },
+{ id: "camp-dorothy", s: "camp", src: "Smithsonian", by: "James Deutsch", t: "Are You a Friend of Dorothy? Folk Speech of the LGBTQ Community", d: "The coded phrases that helped people find each other.", wi: "The Wizard of Oz (1939 film)", url: "https://www.smithsonianmag.com/blogs/smithsonian-center-folklife-cultural-heritage/2021/06/29/are-you-friend-dorothy-folk-speech-lgbtq-community/" },
+{ id: "camp-metgala", s: "camp", src: "Smithsonian", by: "Meilan Solly", t: "How Well Did This Year's Met Gala Exemplify ‘Camp’?", d: "The night the red carpet tried to define camp.", wi: "Metropolitan Museum of Art", url: "https://www.smithsonianmag.com/smart-news/how-well-did-2019-met-gala-exemplify-camp-180972121/" },
+{ id: "camp-flag", s: "camp", src: "Smithsonian", by: "GVGK Tang", t: "Where Did the Rainbow Flag Come From, Anyway?", d: "The story behind the colors everyone knows.", wi: "Rainbow flag (LGBTQ)", url: "https://www.smithsonianmag.com/blogs/national-museum-american-history/2021/06/08/rainbow-flag/" },
+{ id: "nyc-centralpark", s: "nyc", src: "Smithsonian", by: "Alex Van Buren", t: "12 Secrets of New York's Central Park", d: "You've walked through it. You haven't noticed these.", wi: "Central Park", url: "https://www.smithsonianmag.com/travel/12-secrets-new-yorks-central-park-180957937/" },
+{ id: "nyc-liberty", s: "nyc", src: "Smithsonian", by: "Helen Thompson", t: "The Statue of Liberty Arrived in New York in 350 Pieces", d: "The biggest flat-pack delivery New York ever got.", wi: "Statue of Liberty", url: "https://www.smithsonianmag.com/smart-news/statue-liberty-arrived-350-pieces-180955920/" },
+{ id: "nyc-bolts", s: "nyc", src: "Atlas Obscura", by: "Cale Weissman", t: "The Hidden Bolts that Drive Manhattan's Infrastructure Nerds Nuts", d: "A treasure hunt for the tiny marks that made Manhattan's grid.", wi: "Commissioners' Plan of 1811", url: "https://www.atlasobscura.com/articles/the-hidden-bolts-that-drive-manhattans-infrastructure-nerds-nuts" },
+{ id: "nyc-pizza", s: "nyc", src: "Atlas Obscura", by: "Anne Ewbank", t: "Remembering When 'The New York Times' Explained Pizza", d: "In 1944, readers needed pizza explained to them.", wi: "New York-style pizza", url: "https://www.atlasobscura.com/articles/when-did-new-york-times-first-mention-pizza" },
+{ id: "nyc-rubybridges", s: "nyc", src: "Good News Network", by: "Nathan Frederick", t: "Civil Rights Symbol Ruby Bridges Writes Love Letter to Teacher That Helped Her in Tumultuous First Grade", d: "A thank-you, decades later, to the teacher who stood by her.", wi: "Ruby Bridges", url: "https://www.goodnewsnetwork.org/civil-rights-symbol-ruby-bridges-writes-love-letter-to-teacher-that-helped-her-through-tumultuous-first-grade/" },
+{ id: "nyc-plane", s: "nyc", src: "Good News Network", by: "McKinley Corbley", t: "When Strangers on a Plane Hear Teacher Talk About Her Students, Everyone Opens Their Wallets", d: "A teacher chats about her students, and a whole row is listening.", wi: "Teacher", url: "https://www.goodnewsnetwork.org/when-strangers-on-a-plane-hear-teacher-talk-about-her-students-everyone-opens-their-wallets/" },
+{ id: "history-bmrenwick", s: "history", src: "Smithsonian", by: "Sam Spengler", t: "How One Museum Curator Is Bringing Burning Man Out of the Desert", d: "How do you fit the desert's wildest party inside a museum?", wi: "Burning Man", url: "https://www.smithsonianmag.com/smithsonian-institution/how-one-museum-curator-bringing-burning-man-out-desert-180968614/" },
+{ id: "history-bmfire", s: "history", src: "Smithsonian", by: "Elana Hain", t: "Burning Man: Through the Fire", d: "Thousands of handwritten notes make one last trip to the desert.", wi: "Black Rock Desert", url: "https://www.smithsonianmag.com/blogs/smithsonian-american-art-museum/2019/10/02/burning-man-through-fire/" },
+{ id: "history-bmgreen", s: "history", src: "National Geographic", t: "The Greening of Burning Man", d: "A desert party of thousands tries to leave the place spotless.", wi: "Black Rock City", url: "https://www.nationalgeographic.com/travel/article/the_greening_of_burning_man" }
+]);

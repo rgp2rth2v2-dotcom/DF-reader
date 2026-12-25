@@ -23,7 +23,7 @@ def get(url):
 def api(**q): return json.loads(get(API + urllib.parse.urlencode(q)))
 def text(v): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", v or ""))).strip()
 
-titles = re.findall(r'\bwi:\s*"((?:[^"\\]|\\.)*)"', open("data/links.js", encoding="utf8").read())
+titles = re.findall(r'\bwi:\s*"((?:[^"\\]|\\.)*)"', open("data/links.js", encoding="utf8").read() + open("data/art.js", encoding="utf8").read())
 titles = [json.loads('"%s"' % t) for t in titles] + [s.get("wi", "") for s in json.load(open("daily.json", encoding="utf8"))]
 titles += [json.loads('"%s"' % t) for t in re.findall(r'\bw:\s*"((?:[^"\\]|\\.)*)"', open("data/spanish.js", encoding="utf8").read())]
 page = open("index.html", encoding="utf8").read()

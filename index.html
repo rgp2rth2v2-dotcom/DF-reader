@@ -34,7 +34,7 @@ LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories o
 --g:#3a24d6;--gd:#2a1aa8;--gink:#ffffff;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
---human:#c2410c;--philosophy:#4b5563;--history:#8a5a2b;--screen:#b4282e;--film:#b4282e;--ads:#d9581c;--broadway:#7a2f8f;--nature:#2f7d4a;--design:#2b2b2b;--architecture:#3f5f7a;--inventions:#d9a21c;--sci:#0e7c86;--good:#e0812b;--etymology:#6a48c9;--dogs:#c88a12;--misc:#5b5b5b;--wiki:#3d3d3d;
+--human:#c2410c;--philosophy:#4b5563;--history:#8a5a2b;--screen:#b4282e;--film:#b4282e;--ads:#d9581c;--broadway:#7a2f8f;--nature:#2f7d4a;--design:#2b2b2b;--architecture:#3f5f7a;--inventions:#d9a21c;--sci:#0e7c86;--good:#e0812b;--lit:#7a4a21;--fashion:#28456b;--south:#a8483a;--writing:#3f6b5c;--camp:#c2267d;--nyc:#b3810a;--art:#b4452f;--etymology:#6a48c9;--dogs:#c88a12;--misc:#5b5b5b;--wiki:#3d3d3d;
 --topH:calc(64px + env(safe-area-inset-top));--botH:calc(50px + env(safe-area-inset-bottom));
 --sans:"Nunito Sans",system-ui,sans-serif;--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;
 --rs:20px}
@@ -130,11 +130,36 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .esnav button{min-height:48px;padding:0 6px;border:0;background:none;color:var(--gd);font:inherit;cursor:pointer}.esnav button:disabled{visibility:hidden}
 .hear svg{width:24px;height:24px;fill:currentColor}.hear.on{opacity:.7}
 .ex b{font-family:var(--serif)}
-.mt.pal{background:var(--g)}.mt.pal .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.mt.pal .qt{justify-content:flex-end}.mt.pal .pimg+.qt{background:linear-gradient(180deg,rgba(20,10,60,0) 30%,rgba(20,10,60,.88) 82%)}
-.mt.pal .qt small{font-size:13px;opacity:1}.mt.pal .qt b{font:700 clamp(20px,2.4vw,27px)/1.15 var(--sans)!important;-webkit-line-clamp:2!important}.mt.pal .qt em{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.mt.pal.empty{background:var(--soft);color:var(--mute);text-shadow:none}.mt.pal.empty .qt{align-items:center;justify-content:center;text-align:center;margin:10px;border:2px dashed currentColor;border-radius:10px}
-.palpic{display:block;width:100%;max-height:70vh;object-fit:contain;background:var(--soft)}
+.mt .pav{position:absolute;left:14px;bottom:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px dashed rgba(255,255,255,.85);color:#fff;font:800 21px/1 var(--sans)}
+.mt.host,.mt.story{container-type:size}
+@container (max-height:165px){.mt .pav{display:none}}
+.mt.story .tt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}@container (max-height:195px){.mt.story .tt b{-webkit-line-clamp:4}}
+.mt.host .glyph{visibility:hidden}.mt.host .ph.me img{object-position:50% 25%}
+.mt.mah{background:#17624f}.mt.mah .qt{justify-content:flex-start}.mt.mah .qt b{font:700 clamp(19px,2.2vw,26px)/1.18 var(--sans)!important}.mt.mah .qt small{font-size:13px;opacity:1}
+.mt.mah .ph+.qt{background:linear-gradient(180deg,rgba(10,50,40,.35),rgba(10,50,40,.92) 70%);justify-content:flex-end}.mt.es .qt small{line-height:1.2}
+.dnote{display:flex;align-items:center;gap:16px;margin:12px 0 12px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--g) 18%,var(--bg));border-left:6px solid var(--g);cursor:zoom-in}
+.dnote img,.dnote .dav{flex:none;width:112px;height:112px;border-radius:14px;object-fit:cover;border:3px solid var(--g)}
+.dnote .dav{display:grid;place-items:center;background:var(--g);color:var(--gink);font:800 44px/1 var(--cond)}
+.dnote .dtx{min-width:0}
+.dnote small{display:block;font:800 17px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gd);margin:0 0 6px}
+.dnote p{margin:0;font:600 21px/1.3 var(--sans);color:var(--ink)}
+.dnote.light{background:rgba(0,0,0,.5);border-left-color:#d9f28c;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.dnote.light p{color:#fff}.dnote.light small{color:#d9f28c}
+.it.hasnote .exc{margin-bottom:4px}
+.it.hasnote .dnote{flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:10px;margin:10px 0 24px;overflow:hidden}
+.it.hasnote .dnote img,.it.hasnote .dnote .dav{flex:1 1 0;width:100%;height:auto;min-height:0;max-height:240px;object-position:50% 30%}
+.it.hasnote .dnote.compact{flex:none;flex-direction:row;align-items:center}.it.hasnote .dnote.compact .dtx{flex:1 1 auto}.it.hasnote .dnote.compact img,.it.hasnote .dnote.compact .dav{flex:none;width:96px;height:96px;min-height:0}
+.it.hasnote .dnote .dtx{flex:none}
+@media (max-width:640px){.secbar .pill{display:none}.hero .dnote{padding:10px 12px;gap:12px;margin:8px 0}.hero .dnote img{width:64px;height:64px}.hero .dnote small{font-size:14px;margin-bottom:4px}.hero .dnote p{font-size:16px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+@media (max-height:760px){.hero .dnote p{font-size:16px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.hero .dnote img{width:56px;height:56px}}
+.secbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#joke{position:fixed;inset:0;z-index:41;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.97);padding:28px;color:#fff;text-align:center;cursor:zoom-out}
+#joke.on{display:flex}
+#joke{gap:16px;padding:16px}#joke img{flex:0 1 auto;min-height:0;max-width:100%;max-height:calc(100vh - 230px);border-radius:14px;object-fit:contain;border:4px solid var(--g)}
+#joke.photo img{max-height:calc(100vh - 140px)}
+#joke .jav{width:180px;height:180px;border-radius:24px;display:grid;place-items:center;background:var(--g);color:var(--gink);font:800 96px/1 var(--cond)}
+#joke small{font:800 19px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#d9f28c}
+#joke p{margin:0;max-width:760px;font:600 clamp(26px,3.6vw,36px)/1.3 var(--sans)}
+#joke button{border:0;border-radius:24px;padding:12px 28px;background:var(--g);color:#fff;font:700 19px var(--sans)}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
 /* section pages */
 .spg{position:absolute;inset:0;background:var(--bg);display:grid;gap:0;padding:14px 22px 0}
@@ -369,7 +394,8 @@ body.covermode #deck{top:0;bottom:0}
 <nav class="bot" id="bot"></nav>
 <div class="hint" id="hint" style="opacity:0"></div>
 <div id="scrim"></div>
-<div id="rate" aria-modal="true" role="dialog"><div class="sh" id="ratesh"></div></div><div id="toast"></div>
+<div id="rate" aria-modal="true" role="dialog"><div class="sh" id="ratesh"></div></div><div id="joke" role="dialog" aria-modal="true" aria-label="Note"></div>
+<div id="toast"></div>
 <div id="vid" role="dialog" aria-modal="true" aria-label="Video"><div class="vbox" id="vbox"></div><p class="vcap" id="vcap"></p><button class="vdone" id="vclose">Done</button></div>
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
@@ -381,7 +407,10 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/quotes.js"></script>
 <script src="data/songs.js"></script>
 <script src="data/spanish.js"></script>
+<script src="data/art.js"></script>
 <script src="data/people.js"></script>
+<script src="data/mark.js"></script>
+<script src="data/mahjong.js"></script>
 <script src="data/webonly.js"></script>
 <script src="data/photos.js"></script>
 <script>
@@ -392,12 +421,19 @@ const SECTIONS = {
   philosophy:{n:"Philosophy",g:"Why?"},
   history:{n:"History in a Minute",g:"1066"},
   nature:{n:"Nature & Animals",g:"Wild"},
-  inventions:{n:"Inventions",g:"Pat."},
+  inventions:{n:"Tech & Inventions",g:"Pat."},
   design:{n:"Design & Typography",g:"Aa"},
   architecture:{n:"Architecture",g:"Arch"},
   broadway:{n:"Broadway",g:"Act I"},
   screen:{n:"Screen & Ads",g:"Take 1"},
   sci:{n:"Science & Tech News",g:"New"},
+  lit:{n:"Literature",g:"Read"},
+  fashion:{n:"Men's Fashion",g:"Suit"},
+  south:{n:"All Things Southern",g:"Y'all"},
+  writing:{n:"Writing & Screenplays",g:"Draft"},
+  camp:{n:"Camp & Pride",g:"Fab"},
+  nyc:{n:"Teachers & New York",g:"NYC"},
+  art:{n:"Art with Mark",g:"Art"},
   good:{n:"Good News",g:"Joy"}
 };
 const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
@@ -480,9 +516,16 @@ const COVERS = {
   architecture: ["Chrysler Building", "Fallingwater", "Sagrada Família"],
   inventions: ["Astrolabe", "Phonograph", "Orrery", "Printing press"],
   sci: ["Large Hadron Collider", "Hubble Space Telescope", "Very Large Array"],
+  lit: ["Trinity College Library", "Bookselling", "Fountain pen"],
+  fashion: ["Savile Row", "Necktie", "Trench coat"],
+  south: ["Quercus virginiana", "Magnolia grandiflora", "Savannah, Georgia"],
+  writing: ["Typewriter", "Fountain pen", "Movie projector"],
+  camp: ["Rainbow flag (LGBTQ)", "Disco ball", "American flamingo"],
+  nyc: ["Brooklyn Bridge", "New York Public Library Main Branch", "Grand Central Terminal"],
   good: ["Sunflower", "Sunrise", "Rainbow"]
 };
 function cover(key){
+  if (key === "art") return { img: "img/art-cover.jpg" };
   // a different photo every day: the section's own article photos plus a few stock covers, rotated by date
   const own = STORIES.filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
   const list = [...new Set(own.concat(COVERS[key] || []))].filter(x => x && IMG[x]);
@@ -577,17 +620,70 @@ const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(se
 
 const SPANISH = window.SPANISH || [];
 const spanish = (back = 0) => SPANISH.length ? SPANISH[(((dayNum - back) % SPANISH.length) + SPANISH.length) % SPANISH.length] : null;
-// Looking back at earlier phrases: stops at the first day (Dec 24, 2026) and never goes far enough to reach upcoming ones.
+// Flipping through the phrases: back to the first day (Dec 24, 2026), and forward through the ones still to come (Dean asked to see them all).
 const esMaxBack = () => Math.max(0, Math.min(SPANISH.length - 1, dayNum - Date.UTC(2026, 11, 24) / 864e5));
+const esMinBack = () => esMaxBack() - (SPANISH.length - 1);
 let esBack = 0;
 
-// ---------- personal tiles (data/people.js) ----------
-const PEOPLE = window.PEOPLE || [];
+// ---------- the people on the tiles (data/people.js) ----------
 const daily = a => a && a.length ? a[((dayNum % a.length) + a.length) % a.length] : "";
-const palTile = p => p.name
-  ? '<button class="mt quote pal" data-act="pal:' + esc(p.id) + '">' + (daily(p.photos) ? '<img class="pimg" alt="" src="' + esc(daily(p.photos)) + '" onerror="this.remove()">' : "") +
-    '<div class="qt">' + (p.label ? '<small>' + esc(p.label) + '</small>' : "") + '<b>' + esc(p.name) + '</b>' + (daily(p.lines) ? '<em>' + esc(daily(p.lines)) + '</em>' : "") + '</div></button>'
-  : '<button class="mt quote pal empty" data-act="pal:' + esc(p.id) + '"><div class="qt"><b>Someone you love</b><em>Photo goes here</em></div></button>';
+const hostOf = key => (window.PEOPLE || []).find(p => p.host === key) || null;
+const withHost = key => hostOf(key) ? ' <span class="wh">with ' + esc(hostOf(key).name) + '</span>' : "";
+const hostPic = key => { const p = hostOf(key), f = p && daily(p.photos); return f ? '<div class="ph me"><img alt="" class="main" src="' + esc(f) + '" onerror="this.remove()"></div>' : ""; };
+const hostAv = key => { const p = hostOf(key); return p && !p.photos.length ? '<span class="pav" aria-hidden="true">' + esc(p.name[0]) + '</span>' : ""; };
+const MAHJONG = window.MAHJONG || [];
+let mjAt = 0;
+const mahjong = (n = 0) => MAHJONG.length ? MAHJONG[(((dayNum + n) % MAHJONG.length) + MAHJONG.length) % MAHJONG.length] : null;
+
+// ---------- Art with Mark: works the same as in JoeyFlip ----------
+function artOrder(){
+  const list = STORIES.filter(s => s.s === "art");
+  const rot = a => a.length ? a.slice(dayNum % a.length).concat(a.slice(0, dayNum % a.length)) : a;
+  const m = rot(list.filter(s => s.e === "m")), c = rot(list.filter(s => s.e !== "m"));
+  const [a1, a2] = dayNum % 2 ? [m, c] : [c, m]; const out = [];
+  for (let i = 0; i < Math.max(a1.length, a2.length); i++) { if (a1[i]) out.push(a1[i]); if (a2[i]) out.push(a2[i]); }
+  return inAppFirst(out.filter(s => !old(s))).concat(out.filter(s => old(s)));
+}
+function linePool(P){
+  const J = P.lines.map(l => ({ l })), F = (P.facts || []).map(l => ({ l, fact: true }));
+  if (!F.length) return J;
+  const out = [], step = Math.max(1, Math.round(F.length / Math.max(1, J.length)));
+  F.forEach((f, i) => { if (i % step === 0 && J.length) out.push(J.shift()); out.push(f); });
+  return out.concat(J);
+}
+const MARK = window.MARK || null;
+let NOTES = {};
+function assignNotes(){
+  NOTES = {}; if (!MARK) return;
+  const L = linePool(MARK), m = (a, b) => ((a % b) + b) % b, seen = new Set();
+  artOrder().slice(0, 4).forEach((s, n) => {
+    for (let i = 0; i < L.length; i++) { const x = L[m(dayNum * 3 + n + i, L.length)]; if (seen.has(x.l)) continue; seen.add(x.l);
+      NOTES[s.id] = { k: "mark", who: MARK.who, line: x.l, fact: !!x.fact, img: MARK.img[m(dayNum + n, MARK.img.length)] }; break; }
+  });
+}
+const noteLabel = n => n.fact ? "Art with Mark: Fun fact" : "Art with Mark";
+function noteHtml(s, onImg){
+  const n = NOTES[s.id]; if (!n) return "";
+  return '<div class="dnote' + (onImg ? " light" : "") + '" data-joke="' + esc(s.id) + '" role="button" aria-label="Enlarge note from ' + esc(n.who) + '">' +
+    (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="dav">' + esc(n.who[0]) + '</span>') +
+    '<div class="dtx"><small>' + esc(noteLabel(n)) + '</small><p>' + esc(n.line) + '</p></div></div>';
+}
+function openJoke(id){
+  const n = NOTES[id]; if (!n) return;
+  $("#joke").innerHTML = (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="jav">' + esc(n.who[0]) + '</span>') +
+    '<small>' + esc(noteLabel(n)) + '</small><p>' + esc(n.line) + '</p><button type="button">Done</button>';
+  $("#joke").classList.remove("photo"); $("#joke").classList.add("on");
+}
+function fitNotes(){
+  document.querySelectorAll(".it.hasnote .dnote").forEach(d => {
+    d.classList.remove("compact");
+    const im = d.querySelector("img,.dav"), it = d.closest(".it");
+    const over = () => { const t = d.querySelector(".dtx").getBoundingClientRect().bottom, lim = Math.min(d.getBoundingClientRect().bottom, it.getBoundingClientRect().bottom); return t > lim + 1; };
+    d.style.display = "";
+    if ((im && im.getBoundingClientRect().height < 100) || over()) d.classList.add("compact");
+    if (over()) d.style.display = "none"; // still no room (small screen sideways): skip the note on this page
+  });
+}
 
 // ---------- song of the day ----------
 // Each day gets the newest video this device hasn't shown yet; once all have been shown, the one seen longest ago returns.
@@ -619,14 +715,15 @@ function homeTiles(){
   const song = songOfDay();
   if (song) tiles.push({ w: 1, html: '<button class="mt quote song" data-act="song">' + thumb(song.v) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();
-  if (es) tiles.push({ w: 1, html: '<button class="mt quote es" data-act="spanish">' + photo(es, "human") + '<div class="qt"><small>Spanish Phrase of the Day</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
+  if (es) tiles.push({ w: 1, html: '<button class="mt quote es" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day' + withHost("spanish") + '</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
+  const mj = mahjong();
+  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day' + withHost("mahjong") + '</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
-    tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
-      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
+    tiles.push({ w: 1, html: '<button class="mt' + (hostOf(k) ? " host" : "") + '" data-go="section:' + k + '">' + (hostPic(k) || photo(cover(k) || pick, k)) +
+      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b>' + (hostOf(k) ? '<small>with ' + esc(hostOf(k).name) + '</small>' : "") + '</div>' + hostAv(k) + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
-  PEOPLE.forEach(p => tiles.push({ w: 1, html: palTile(p) }));
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
@@ -669,12 +766,12 @@ function homePages(){
 // ---------- story pages ----------
 function heroBlock(s){
   return '<div class="hero' + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' + photo(s, s.s) +
-    '<div class="ov"><span class="tag">' + esc(hash(s)) + '</span><h2>' + esc(s.t) + '</h2>' + att(s) + '</div></div>';
+    '<div class="ov"><span class="tag">' + esc(hash(s)) + '</span><h2>' + esc(s.t) + '</h2>' + noteHtml(s, true) + att(s) + '</div></div>';
 }
 function item(s, txt){
-  return '<div class="it' + (txt ? " txt" : "") + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' +
+  return '<div class="it' + (txt ? " txt" : "") + (NOTES[s.id] ? " hasnote" : "") + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' +
     '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
-    '<h3>' + esc(s.t) + '</h3>' + att(s) + excerpt(s) + '</div>';
+    '<h3>' + esc(s.t) + '</h3>' + att(s) + excerpt(s) + noteHtml(s) + '</div>';
 }
 function storyPages(list){
   const out = []; let i = 0, k = 0;
@@ -707,7 +804,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extraSections = ["lit", "fashion", "south", "writing", "camp", "nyc", "art"], keep = seeded(extraSections, dayKey + "sec").slice(0, 3); // three of these a day keeps the edition short
+  Object.keys(SECTIONS).filter(k => !extraSections.includes(k) || keep.includes(k)).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
   const extra = inAppFirst(seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x"))[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
@@ -721,9 +819,10 @@ function routeInfo(){
     return { title: "Today's Edition", pages: storyPages(sink(t.concat(more))).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
-    const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
-    const ordered = sink(inAppFirst(list));
-    return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
+    if (r.id === "art") assignNotes();
+    const list = r.id === "good" ? goodOrder() : r.id === "art" ? artOrder() : STORIES.filter(s => s.s === r.id);
+    const ordered = r.id === "art" ? list : sink(inAppFirst(list));
+    return { title: "#" + SECTIONS[r.id].n + (hostOf(r.id) ? " with " + hostOf(r.id).name : ""), pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "quote") {
     const q = QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length];
@@ -782,8 +881,12 @@ function show(){
   $("#deck").innerHTML = '<div class="layer">' + PAGES[page] + '</div>';
   document.body.classList.toggle("covermode", route.name === "home" && page === 0);
   renderTop(); renderBot();
+  fitNotes(); document.querySelectorAll(".it.hasnote .dnote img").forEach(i => { if (!i.complete) i.addEventListener("load", fitNotes, { once: true }); });
   store.set("pos", { day: dayKey, route, page });
 }
+$("#joke").addEventListener("click", () => $("#joke").classList.remove("on"));
+window.addEventListener("resize", () => fitNotes());
+if (document.fonts) document.fonts.ready.then(fitNotes);
 function navigate(r){
   stack.push({ route, page }); route = r; page = 0; listAt = Date.now(); closeMenu(); show();
 }
@@ -882,7 +985,7 @@ function act(a){
   else if (a === "play") openVid(dog());
   else if (a === "song") openVid(songOfDay());
   else if (a === "spanish") openSpanish();
-  else if (a.startsWith("pal:")) openPal(a.slice(4));
+  else if (a === "mahjong") openMahjong();
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
@@ -894,6 +997,7 @@ function act(a){
   else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
 }
 function handleClick(e){
+  const jk = e.target.closest("[data-joke]"); if (jk) { e.stopPropagation(); openJoke(jk.dataset.joke); return true; }
   const rt = e.target.closest("[data-rate]");
   if (rt) { e.stopPropagation(); openRate(rt.dataset.rate); return true; }
   const sv = e.target.closest("[data-save]");
@@ -1143,13 +1247,15 @@ function openQuote(){
     '<a class="deeper" href="' + esc(wq) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(q.w.replace(/"/g, "")) + '</b><span>On Wikipedia ›</span></a>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
-function openPal(id){
-  const p = PEOPLE.find(x => x.id === id); if (!p) return;
-  if (!p.name) return toast("This spot is saved. Tell Claude who goes here and share a photo.");
+function openMahjong(n = 0){
+  hush(); mjAt = Math.max(0, Math.min(MAHJONG.length - 1, n));
+  const f = mahjong(mjAt); if (!f) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
-  $("#rtitle").textContent = p.name; $("#rsave").style.visibility = "hidden";
-  $("#article").innerHTML = (daily(p.photos) ? '<img class="palpic" alt="' + esc(p.name) + '" src="' + esc(daily(p.photos)) + '">' : "") +
-    '<div class="frcard">' + (p.label ? '<small>' + esc(p.label) + '</small>' : "") + '<h2>' + esc(p.name) + '</h2>' + (daily(p.lines) ? '<p class="mean">' + esc(daily(p.lines)) + '</p>' : "") + '</div>';
+  $("#rtitle").textContent = "Mahjong Tip of the Day"; $("#rsave").style.visibility = "hidden";
+  const h = hostOf("mahjong"), pic = h && daily(h.photos);
+  $("#article").innerHTML = (pic ? '<div class="pbox">' + hostPic("mahjong") + '</div>' : "") +
+    '<div class="frcard"><small>Mahjong Tip of the Day' + withHost("mahjong") + '</small><h2>' + esc(f.t) + '</h2></div><div class="body"><p>' + esc(f.why) + '</p></div>' +
+    '<div class="esnav">' + '<button type="button" data-mj="' + (mjAt - 1) + '"' + (mjAt === 0 ? " disabled" : "") + '>‹ Previous</button><button type="button" data-mj="' + (mjAt + 1) + '"' + (mjAt >= MAHJONG.length - 1 ? " disabled" : "") + '>Next tip ›</button></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 // Spoken Spanish: uses the device's own voices, so it's free and needs no audio files. Mexican voice first, then US, then Spain.
@@ -1179,18 +1285,18 @@ function sayIt(btn){
 }
 function esNav(){
   const d = new Date((dayNum - esBack) * 864e5);
-  const label = esBack === 0 ? "Today" : esBack === 1 ? "Yesterday" : d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+  const label = esBack === 0 ? "Today" : esBack === 1 ? "Yesterday" : esBack === -1 ? "Tomorrow" : d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
   const b = (n, t, off) => '<button type="button" data-esday="' + n + '"' + (off ? " disabled" : "") + '>' + t + '</button>';
-  return '<div class="esnav">' + b(esBack + 1, "‹ Previous", esBack >= esMaxBack()) + '<b>' + label + '</b>' + b(esBack - 1, "Next ›", esBack === 0) + '</div>';
+  return '<div class="esnav">' + b(esBack + 1, "‹ Previous", esBack >= esMaxBack()) + '<b>' + label + '</b>' + b(esBack - 1, "Next ›", esBack <= esMinBack()) + '</div>';
 }
 function openSpanish(back = 0){
-  hush(); esBack = Math.max(0, Math.min(esMaxBack(), back));
+  hush(); esBack = Math.max(esMinBack(), Math.min(esMaxBack(), back));
   const f = spanish(esBack); if (!f) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "Spanish Phrase of the Day";
   $("#rsave").style.visibility = "hidden";
   $("#article").innerHTML = esNav() + '<div class="pbox">' + photo(f, "human") + '</div>' +
-    '<div class="frcard"><small>Spanish Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
+    '<div class="frcard"><small>Spanish Phrase of the Day' + withHost("spanish") + '</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b lang="es">' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' + hearBtn("ex", "Hear the sentence") +
     '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
@@ -1205,6 +1311,7 @@ function closeStory(){
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
+  const mj = e.target.closest("[data-mj]"); if (mj) { openMahjong(+mj.dataset.mj); return; }
   const ed = e.target.closest("[data-esday]"); if (ed) { openSpanish(+ed.dataset.esday); return; }
   const h = e.target.closest("[data-hear]"); if (h) { sayIt(h); return; }
   if (rvOpen && e.target.closest(".rvopen,.deeper")) { rvOpen.mode = "web"; if (!fb[rvOpen.s.id]) pendingRate = { id: rvOpen.s.id, at: Date.now() }; return; }

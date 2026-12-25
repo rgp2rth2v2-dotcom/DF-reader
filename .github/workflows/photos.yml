@@ -3,7 +3,7 @@ name: Save story photos
 on:
   push:
     branches: [main]
-    paths: ["daily.json", "data/links.js", "data/spanish.js", "tools/save_photos.py", ".github/workflows/photos.yml"]
+    paths: ["daily.json", "data/links.js", "data/art.js", "data/spanish.js", "tools/save_photos.py", ".github/workflows/photos.yml"]
   workflow_dispatch:
 permissions:
   contents: write

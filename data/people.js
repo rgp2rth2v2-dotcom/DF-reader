@@ -1,12 +1,17 @@
-// The personal tiles on Home: one entry per person (or pet). Dean decides who is here; never add anyone Dean did not name.
-//   name:   the big text on the tile. Leave "" for an empty slot.
-//   label:  small line above the name, e.g. "Joke of the Day with"
-//   photos: files in img/, e.g. ["img/people/sam-1.jpg", "img/people/sam-2.jpg"]; one per day, in turn
-//   lines:  short captions, one per day, in turn. Only things Dean said or approved.
-// To add photos: put the files in img/people/, list them here, done.
+// The people on DeanFlip's tiles. Dean picked who hosts what (2026-12-25); never add anyone Dean did not name.
+//   host:   the section key in index.html (SECTIONS), or "spanish" / "mahjong"
+//   photos: files in img/people/, e.g. ["img/people/liz-1.jpg"]; one per day, in turn. Empty = the topic's own photo with the person's initial.
+// Never write captions or quotes for these people; only Dean supplies those. First names only: this site is public.
 window.PEOPLE = [
-  { id: "p1", name: "", label: "", photos: [], lines: [] },
-  { id: "p2", name: "", label: "", photos: [], lines: [] },
-  { id: "p3", name: "", label: "", photos: [], lines: [] },
-  { id: "p4", name: "", label: "", photos: [], lines: [] }
+  { name: "Emily",    host: "spanish",    photos: [] },
+  { name: "Mom",      host: "mahjong",    photos: [] },
+  { name: "Joey",     host: "inventions", photos: [] },
+  { name: "Charles",  host: "history",    photos: [] },
+  { name: "Liz",      host: "lit",        photos: [] },
+  { name: "Danielle", host: "fashion",    photos: [] },
+  { name: "Tori",     host: "south",      photos: [] },
+  { name: "Carrie",   host: "writing",    photos: [] },
+  { name: "BJ",       host: "camp",       photos: [] },
+  { name: "Ari",      host: "nyc",        photos: [] }
 ];
+// Mark's section is copied from JoeyFlip: its own cover photo, and his notes on the first four stories.

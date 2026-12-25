@@ -12,15 +12,19 @@ Keep it light: about 20 articles, then stop. Edit only the files named here. Una
 Append about 20 real articles, published or still relevant this week. Keep existing entries; drop entries older than 60 days. Sections:
 - human (uplifting stories about people; mix late bloomers, communities, unlikely friendships, people building or restoring things, not just kindness of strangers)
 - philosophy (accessible essays: Aeon, Psyche, Philosophy Now)
-- history (short surprising history: Smithsonian, Atlas Obscura, JSTOR Daily, HistoryNet)
+- history (short surprising history: Smithsonian, Atlas Obscura, JSTOR Daily, HistoryNet). Charles hosts it, so a Burning Man story now and then is welcome
 - nature (National Geographic, Smithsonian)
-- inventions (history of inventions and inventors: Smithsonian)
+- inventions (Joey's: history of inventions and inventors, and technology: Smithsonian)
 - design (PRINT, It's Nice That, Smithsonian)
 - architecture (Smithsonian, Atlas Obscura)
 - broadway (3-4 current items, Playbill)
 - screen (at most 1, film/TV history)
 - sci (3 items: ScienceDaily, Quanta, NASA)
 - good (7 recent good news articles: Good News Network, Good Good Good, Reasons to be Cheerful. Give each a "day" field, one per day for the 7 days starting the day after this run, YYYY-MM-DD; it decides which is featured first each day)
+- the people's sections, 4 stories a week in total (not 4 each), so all of them get something new over about two weeks. Give them to the sections with the oldest newest story:
+  lit (Liz: literature), fashion (Danielle: men's fashion), south (Tori: anything Southern), writing (Carrie: writing and screenplays), camp (BJ: campy or gay, fun and proud), nyc (Ari: teachers or New York City), art (Art with Mark: painting and sculpture; add "e":"m" for modern or "e":"c" for classic)
+The 20 a week does not go up: take the 4 from human, sci and broadway.
+Never write captions, jokes or quotes for these people, and leave data/people.js, data/mark.js, data/mahjong.js and data/art.js alone.
 Tone: positive, uplifting, teaches something. Free, not paywalled.
 
 ### Keep Dean in the app
