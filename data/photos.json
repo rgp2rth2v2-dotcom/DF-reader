@@ -17,6 +17,12 @@
 "lic": "CeCILL",
 "url": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg"
 },
+"Alhambra": {
+"f": "img/story/alhambra.jpg",
+"by": "Diego Delso",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg"
+},
 "Amazon rainforest": {
 "f": "img/story/amazon-rainforest.jpg",
 "by": "CIAT",
@@ -119,6 +125,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg"
 },
+"Bread": {
+"f": "img/story/bread.jpg",
+"by": "3268zauber",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Korb_mit_Br%C3%B6tchen.JPG"
+},
 "Brine pool": {
 "f": "img/story/brine-pool.jpg",
 "by": "Lophelia II 2010 Expedition, NOAA-OER/BOEMRE National Oceanic and Atmospheric Administration - Ocean Exploration and Res",
@@ -173,6 +185,12 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Chionea_lutescens,_male,_Pyh%C3%A4ranta,_Finland_(cropped).jpg"
 },
+"Churro": {
+"f": "img/story/churro.jpg",
+"by": "Joy",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+},
 "Claude Garamond": {
 "f": "img/story/claude-garamond.jpg",
 "by": "",
@@ -209,6 +227,12 @@
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Culebra%27s_Ensenada_Honda.jpg"
 },
+"Cumulus cloud": {
+"f": "img/story/cumulus-cloud.jpg",
+"by": "PiccoloNamek",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:GoldenMedows.jpg"
+},
 "Curahuara de Carangas": {
 "f": "img/story/curahuara-de-carangas.jpg",
 "by": "CALEIDOSCOPIC",
@@ -244,6 +268,12 @@
 "by": "Nick carson at English Wikipedia",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Wetland_restoration_in_Australia.jpg"
+},
+"Electric battery": {
+"f": "img/story/electric-battery.jpg",
+"by": "en:User:Brianiac",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Batteries.jpg"
 },
 "Electric car": {
 "f": "img/story/electric-car.jpg",
@@ -311,6 +341,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"
 },
+"Garden snail": {
+"f": "img/story/garden-snail.jpg",
+"by": "",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Snail1web.jpg"
+},
 "Grand Central Terminal": {
 "f": "img/story/grand-central-terminal.jpg",
 "by": "Fcb981 ; Eric Baetscher (attribution required)",
@@ -322,6 +358,18 @@
 "by": "Clara Sipprell, 31 Oct 1885 - 27 Dec 1975",
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:NPG_81.8_Grandma_Moses_Clara_Sipprell_(cropped).jpg"
+},
+"Gray wolf": {
+"f": "img/story/gray-wolf.jpg",
+"by": "User:Mas3cf",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg"
+},
+"Great Mosque of Córdoba": {
+"f": "img/story/great-mosque-of-cordoba.jpg",
+"by": "Toni Castillo Quero",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mezquita_de_C%C3%B3rdoba_desde_el_aire_(C%C3%B3rdoba,_Espa%C3%B1a).jpg"
 },
 "Great Pyramid of Giza": {
 "f": "img/story/great-pyramid-of-giza.jpg",
@@ -352,6 +400,18 @@
 "by": "Adli Wahid",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg"
+},
+"Hammer": {
+"f": "img/story/hammer.jpg",
+"by": "Santeri Viinamäki",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Magnum_25116_claw_hammer_(cropped,_dust_removed).jpg"
+},
+"Hammock": {
+"f": "img/story/hammock.jpg",
+"by": "Wikipediuh",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hammock11.jpg"
 },
 "Hearst Castle": {
 "f": "img/story/hearst-castle.jpg",
@@ -527,6 +587,12 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg"
 },
+"Mariachi": {
+"f": "img/story/mariachi.jpg",
+"by": "Isacdaavid",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:La_Bikina_mariachi.webm"
+},
 "Marine protected area": {
 "f": "img/story/marine-protected-area.jpg",
 "by": "Yo.russmo",
@@ -538,6 +604,12 @@
 "by": "Filipe Mesquita de Oliveira -- Filipux 15:33, 3 June 2006 (UTC)filipux",
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Prefeitura_marilia.jpg"
+},
+"Mexico City": {
+"f": "img/story/mexico-city.jpg",
+"by": "Gobierno CDMX",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A4913_(25514321687)_(cropped).jpg"
 },
 "Mira": {
 "f": "img/story/mira.jpg",
@@ -556,6 +628,12 @@
 "by": "Daniel Mayer (mav)",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Death_Valley_-_Mesquite_Flat_Dunes_-_dune_showing_stoss,_brink_and_slip_surfaces.JPG"
+},
+"Mole (sauce)": {
+"f": "img/story/mole-sauce.jpg",
+"by": "AlejandroLinaresGarcia",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:ChickRedMole.JPG"
 },
 "Monarch butterfly": {
 "f": "img/story/monarch-butterfly.jpg",
@@ -647,11 +725,29 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Padlock_kl%C3%B3dka_ubt.JPG"
 },
+"Paella": {
+"f": "img/story/paella.jpg",
+"by": "Jan Harenburg",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+},
+"Palacio de Bellas Artes": {
+"f": "img/story/palacio-de-bellas-artes.jpg",
+"by": "Xavier Quetzalcoatl Contreras Castillo",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Bellas_Artes_01.jpg"
+},
 "Pantheon, Rome": {
 "f": "img/story/pantheon-rome.jpg",
 "by": "NikonZ7II",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg"
+},
+"Park Güell": {
+"f": "img/story/park-guell.jpg",
+"by": "essetefano",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Parc_guell_-_panoramio.jpg"
 },
 "Passenger car (rail)": {
 "f": "img/story/passenger-car-rail.jpg",
@@ -689,6 +785,24 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Physical_Therapists_at_work.jpg"
 },
+"Picos de Europa": {
+"f": "img/story/picos-de-europa.jpg",
+"by": "Evölah",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Picu_Urriellu.jpg"
+},
+"Piñata": {
+"f": "img/story/pinata.jpg",
+"by": "No machine-readable author provided. JEDIKNIGHT1970 assumed (based on copyright claims).",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:PI%C3%91ATA.jpg"
+},
+"Plaza Mayor, Madrid": {
+"f": "img/story/plaza-mayor-madrid.jpg",
+"by": "Jorge Franganillo",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_(48733706273).jpg"
+},
 "Polymath": {
 "f": "img/story/polymath.jpg",
 "by": "David Martin",
@@ -718,6 +832,12 @@
 "by": "Ajay Suresh from New York, NY, USA",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:The_Public_Theater_(48072652481).jpg"
+},
+"Puerto Vallarta": {
+"f": "img/story/puerto-vallarta.jpg",
+"by": "Microstar",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Collage_Puerto_Vallarta.jpg"
 },
 "Punched card": {
 "f": "img/story/punched-card.jpg",
@@ -797,6 +917,12 @@
 "lic": "CC BY 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg"
 },
+"Sangria": {
+"f": "img/story/sangria.jpg",
+"by": "Evan Swigart from Chicago, USA",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Red_Wine_Sangria_with_lemon,_lime,_apple,_and_orange_served_in_a_glass_-_Evan_Swigart.jpg"
+},
 "Scotoplanes": {
 "f": "img/story/scotoplanes.jpg",
 "by": "Lindberg",
@@ -814,6 +940,12 @@
 "by": "Calidius",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg"
+},
+"Seville": {
+"f": "img/story/seville.jpg",
+"by": "Ingo Mehling",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Sevilla_Cathedral_-_Southeast.jpg"
 },
 "Shrew": {
 "f": "img/story/shrew.jpg",
@@ -887,11 +1019,35 @@
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:Spring_Lake,_New_Jersey_Beach_at_Sunrise.jpg"
 },
+"Surfing": {
+"f": "img/story/surfing.jpg",
+"by": "Shalom Jacobovitz",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mavericks_Surf_Contest_2010b.jpg"
+},
 "TWA Flight Center": {
 "f": "img/story/twa-flight-center.jpg",
 "by": "Roland Arhelger",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ehemaliges_TWA-Terminal_am_John_F._Kennedy_International_Airport_in_New_York.JPG"
+},
+"Taco": {
+"f": "img/story/taco.jpg",
+"by": "Larry Miller",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+},
+"Tapas": {
+"f": "img/story/tapas.jpg",
+"by": "Elemaki",
+"lic": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:TapasenBarcelona.JPG"
+},
+"Teatro Real": {
+"f": "img/story/teatro-real.jpg",
+"by": "Fernando",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Teatro_Real_de_Madrid_2025.jpg"
 },
 "The School of Athens": {
 "f": "img/story/the-school-of-athens.jpg",
