@@ -167,6 +167,23 @@ window.STORIES = (window.STORIES || []).concat([
   d: "From humble Manchester beginnings to the Reichstag dome.", wi: "Reichstag building",
   url: "https://www.dezeen.com/2025/05/29/norman-foster-most-successful-architect/" },
 
+// ---------- Broadway with Michael: theater history and old musicals (added 2026-12-25) ----------
+{ id: "b-riggs", s: "broadway", src: "Smithsonian", by: "Jennie Rothenberg Gritz", date: "2023-03-30", t: "Behind 'Oklahoma!' Lies the Remarkable Story of a Gay Cherokee Playwright",
+  d: "The playwright whose work became Oklahoma! has a story of his own.", wi: "Lynn Riggs",
+  url: "https://www.smithsonianmag.com/history/behind-oklahoma-lies-remarkable-story-gay-cherokee-playwright-lynn-riggs-180981895/" },
+{ id: "b-flops", s: "broadway", src: "Smithsonian", by: "Jesse Rhodes", date: "2011-05-10", t: "Broadway’s Top Ten Musical Flops",
+  d: "Ten big musicals that closed fast, and why they still fascinate.", wi: "Shubert Alley",
+  url: "https://www.smithsonianmag.com/arts-culture/broadways-top-ten-musical-flops-169390390/" },
+{ id: "b-leonowens", s: "broadway", src: "Smithsonian", by: "Meilan Solly", date: "2026-03-27", t: "'The King and I' Spotlights an English Governess Who Modernized Siamese Society. The Real Anna Leonowens Exaggerated Her Influence and Lied About Her Origins",
+  d: "The real woman behind The King and I told a tidier story than the truth.", wi: "Anna Leonowens",
+  url: "https://www.smithsonianmag.com/smithsonian-institution/the-king-and-i-spotlights-an-english-governess-who-modernized-siamese-society-the-real-anna-leonowens-exaggerated-her-influence-and-lied-about-her-origins-180988394/" },
+{ id: "b-american-paris", s: "broadway", src: "JSTOR Daily", by: "Kelli Marshall", date: "2015-05-19", t: "An American in Paris: Onstage and Onscreen",
+  d: "How a Gershwin tone poem became a movie classic and then a stage musical.", wi: "George Gershwin",
+  url: "https://daily.jstor.org/american-paris-onstage-onscreen/" },
+{ id: "b-shuffle-along", s: "broadway", src: "JSTOR Daily", by: "Ashawnta Jackson", date: "2020-07-25", t: "When the Truman Campaign Used a Song from an All-Black Show",
+  d: "A hit from the 1921 musical Shuffle Along found a second life in a presidential race.", wi: "Eubie Blake",
+  url: "https://daily.jstor.org/when-the-truman-campaign-used-a-song-from-an-all-black-show/" },
+
 // ---------- Broadway (news) ----------
 { id: "b-interalia", s: "broadway", src: "Playbill", by: "Margaret Hall", date: "2026-12-02", t: "Step Inside Inter Alia's Starry Broadway Opening With Hugh Dancy, Jennifer Nettles, More",
   d: "Rosamund Pike’s Broadway debut opened at the Music Box.", wi: "Music Box Theatre",

@@ -17,7 +17,7 @@ Append about 20 real articles, published or still relevant this week. Keep exist
 - inventions (Joey's: history of inventions and inventors, and technology: Smithsonian)
 - design (PRINT, It's Nice That, Smithsonian)
 - architecture (Smithsonian, Atlas Obscura)
-- broadway (3-4 current items, Playbill)
+- broadway (Michael hosts it: 3-4 current items from Playbill; now and then a theater history or classic musical story from Smithsonian or JSTOR Daily)
 - screen (at most 1, film/TV history)
 - sci (3 items: ScienceDaily, Quanta, NASA)
 - good (7 recent good news articles: Good News Network, Good Good Good, Reasons to be Cheerful. Give each a "day" field, one per day for the 7 days starting the day after this run, YYYY-MM-DD; it decides which is featured first each day)
