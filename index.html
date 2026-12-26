@@ -400,6 +400,7 @@ body.covermode #deck{top:0;bottom:0}
 .mt.pic .qt em{font-size:clamp(15px,8cqh,22px)!important;line-height:1.15;-webkit-line-clamp:1}
 .mt.pic .cnt{top:10px;bottom:auto}
 .mt.quote.pic.mah .qt em,.mt.quote.pic.mah .qt i{display:none}
+@container (max-height:210px){.mt.pic .otd{display:none}.mt.pic>.qt,.mt.pic>.tt{padding:6px 10px;gap:3px}.mt.quote.pic.es .qt b{font-size:18px!important}}
 </style>
 </head>
 <body>
@@ -729,9 +730,9 @@ function homeTiles(){
   const song = songOfDay();
   if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();
-  if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase of the Day</small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
+  if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase<span class="otd"> of the Day</span></small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
   const mj = mahjong();
-  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah' + (hostPic("mahjong") ? " pic" : "") + '" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip of the Day</small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
+  if (mj) tiles.push({ w: 1, html: '<button class="mt quote mah' + (hostPic("mahjong") ? " pic" : "") + '" data-act="mahjong">' + hostPic("mahjong") + '<div class="qt"><small>Mahjong Tip<span class="otd"> of the Day</span></small><b>' + esc(mj.t) + '</b></div>' + hostAv("mahjong") + '</button>' });
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
