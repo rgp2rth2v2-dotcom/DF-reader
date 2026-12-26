@@ -1,6 +1,17 @@
 # Dean's feedback on DeanFlip (newest first)
 The weekly update reads this file and follows it. Claude adds to it whenever Dean sends feedback.
 
+## 2026-12-26
+General note, in Dean's words: "In the men's fashion section I want less articles about history. More about what is currently in style this season for men in their 50s"
+For the weekly picks: new fashion items should be about what is in style now (this season's clothes, how to wear them, good for men in their 50s), not fashion history. The usual publishers mostly run fashion history, so look at current men's style publications too: free articles only, checked as weekly.md says; if one may not open in Reader View, add its id to WEB_ONLY.
+
+Ratings:
+- [Loved it] Broadway's Top Ten Musical Flops (Smithsonian, Broadway, id b-flops). Tags: More like this
+- [Loved it] Remembering When 'The New York Times' Explained Pizza (Atlas Obscura, Teachers & New York, id nyc-pizza)
+- [Loved it] A Brief History of Men Showing Leg (JSTOR Daily, Men's Fashion, id fashion-leg). Tags: Learned something
+- [Fine] Reviving L.A.'s Burned Landscapes, One Seed Bomb at a Time (Reasons to be Cheerful, Human Interest, id h-seedbomb). Note: "Nice story"
+- [Fine] Today's Cooking Oil Could Become Tomorrow's Soap (Reasons to be Cheerful, Good News, id cooking-oil-to-soap)
+
 ## 2026-12-25
 - Keep Dean inside the app. Articles open in DeanFlip's Reader View, and some publishers block it. Strongly prefer publishers that work: Smithsonian, Good News Network, Playbill, ScienceDaily, Good Good Good, Aeon essays, Psyche, National Geographic, Reasons to be Cheerful, PRINT, JSTOR Daily, HistoryNet, Philosophy Now, Atlas Obscura, It's Nice That, Quanta. NPR usually works.
 - Avoid publishers that block it: Dezeen, Positive News, Fast Company, BroadwayWorld. For architecture use Smithsonian or Atlas Obscura; for Broadway use Playbill. Also avoid video pages, photo galleries and pages with only a teaser.
