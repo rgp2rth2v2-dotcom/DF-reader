@@ -65,6 +65,12 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg"
 },
+"Aran jumper": {
+"f": "img/story/aran-jumper.jpg",
+"by": "Lisa Dusseault from USA",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Aran_cardigan.jpg"
+},
 "Architecture": {
 "f": "img/story/architecture.jpg",
 "by": "Bruce Stokes on Flickr",
@@ -982,12 +988,6 @@
 "by": "Kaptain Kobold",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Orrery_small.jpg"
-},
-"Overcoat": {
-"f": "img/story/overcoat.jpg",
-"by": "Unknown author Unknown author",
-"lic": "Public domain",
-"url": "https://commons.wikimedia.org/wiki/File:Mens_Coats_1872_Fashion_Plate.jpg"
 },
 "Oyster": {
 "f": "img/story/oyster.jpg",
