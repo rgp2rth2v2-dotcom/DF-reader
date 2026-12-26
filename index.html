@@ -644,7 +644,9 @@ let esBack = 0;
 const daily = a => { const d = dayNum - Date.UTC(2026, 11, 25) / 864e5; return a && a.length ? a[((d % a.length) + a.length) % a.length] : ""; }; // first photo on Dec 25, 2026, then one a day in turn
 const hostOf = key => (window.PEOPLE || []).find(p => p.host === key) || null;
 const withHost = key => ""; // Dean, 2026-12-25: no "with [name]" anywhere; the photo says who it is
-const hostPic = key => { const p = hostOf(key), f = p && daily(p.photos); return f ? '<div class="ph me"><img alt="" class="main" src="' + esc(f) + '" onerror="this.remove()"></div>' : ""; };
+// object-position that keeps the face in view: face height in the photo (data/people.js PHOTO_FACE) mapped to 0-100%
+const facePos = f => { const y = (window.PHOTO_FACE || {})[f]; return y == null ? "" : ' style="object-position:50% ' + Math.max(0, Math.min(100, Math.round((y - 20) / 0.58))) + '%"'; };
+const hostPic = key => { const p = hostOf(key), f = p && daily(p.photos); return f ? '<div class="ph me"><img alt="" class="main" src="' + esc(f) + '"' + facePos(f) + ' onerror="this.remove()"></div>' : ""; };
 const hostAv = key => { const p = hostOf(key); return p && !p.photos.length ? '<span class="pav" aria-hidden="true">' + esc(p.name[0]) + '</span>' : ""; };
 const MAHJONG = window.MAHJONG || [];
 let mjAt = 0;
