@@ -307,3 +307,20 @@ window.STORIES = window.STORIES.concat([
 { id: "history-bmfire", s: "history", src: "Smithsonian", by: "Elana Hain", t: "Burning Man: Through the Fire", d: "Thousands of handwritten notes make one last trip to the desert.", wi: "Black Rock Desert", url: "https://www.smithsonianmag.com/blogs/smithsonian-american-art-museum/2019/10/02/burning-man-through-fire/" },
 { id: "history-bmgreen", s: "history", src: "National Geographic", t: "The Greening of Burning Man", d: "A desert party of thousands tries to leave the place spotless.", wi: "Black Rock City", url: "https://www.nationalgeographic.com/travel/article/the_greening_of_burning_man" }
 ]);
+// being checked, not shown in the app:
+// "https://www.apetogentleman.com/mens-winter-fashion/"
+// "https://www.apetogentleman.com/trending-winter-trend-men/"
+// "https://www.apetogentleman.com/best-fall-winter-clothing-men/"
+// "https://www.apetogentleman.com/mens-jacket-trends-fall-winter/"
+// "https://www.apetogentleman.com/mens-fashion-autumn-colours/"
+// "https://www.permanentstyle.com/2025/10/dressing-for-autumn-inspiration-from-older-men.html"
+// "https://www.permanentstyle.com/2026/10/autumn-winter-highlights-en-passant-cutler-p-johnson.html"
+// "https://www.permanentstyle.com/2026/05/how-to-dress-like-luciano-barbera.html"
+// "https://www.realmenrealstyle.com/mens-fall-2026-trend-forecast/"
+// "https://www.realmenrealstyle.com/winter-layering-for-men/"
+// "https://www.realmenrealstyle.com/best-winter-shoes-men/"
+// "https://www.aarp.org/entertainment/beauty-style/new-fall-classics-men-50-plus/"
+// "https://www.aarp.org/entertainment/beauty-style/style-secrets-mens-fashion-influencers/"
+// "https://www.themodestman.com/outdated-looks-to-retire-2026/"
+// "https://www.themodestman.com/clothing-fits-for-mature-body/"
+// "https://www.mrporter.com/en-gb/journal/fashion/mens-wardrobe-essentials-24856164"
