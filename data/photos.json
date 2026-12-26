@@ -119,12 +119,6 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Odo_bayeux_tapestry.png"
 },
-"Beau Brummell": {
-"f": "img/story/beau-brummell.jpg",
-"by": "",
-"lic": "Public domain",
-"url": "https://commons.wikimedia.org/wiki/File:BrummellEngrvFrmMiniature.jpg"
-},
 "Bhutan": {
 "f": "img/story/bhutan.jpg",
 "by": "See File history below for details.",
@@ -305,6 +299,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:RobertFuddBewusstsein17Jh.png"
 },
+"Corduroy": {
+"f": "img/story/corduroy.jpg",
+"by": "Ludek",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mansestr.jpg"
+},
 "Culebra, Puerto Rico": {
 "f": "img/story/culebra-puerto-rico.jpg",
 "by": "Bryan Vincent",
@@ -334,12 +334,6 @@
 "by": "Commonists",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_-_right_view_2.jpg"
-},
-"David Bowie": {
-"f": "img/story/david-bowie.jpg",
-"by": "Adam Bielawski",
-"lic": "CC BY-SA 3.0",
-"url": "https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg"
 },
 "Deep sea": {
 "f": "img/story/deep-sea.jpg",
@@ -442,6 +436,12 @@
 "by": "no rights reserved",
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Fatuhiva_Monarch_imported_from_iNaturalist_photo_395655088_on_22_August_2024.jpg"
+},
+"Flat cap": {
+"f": "img/story/flat-cap.jpg",
+"by": "Talking Turkey",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Jason_at_golf.jpg"
 },
 "Flax": {
 "f": "img/story/flax.jpg",
@@ -983,6 +983,12 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Orrery_small.jpg"
 },
+"Overcoat": {
+"f": "img/story/overcoat.jpg",
+"by": "Unknown author Unknown author",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mens_Coats_1872_Fashion_Plate.jpg"
+},
 "Oyster": {
 "f": "img/story/oyster.jpg",
 "by": "David Monniaux",
@@ -1241,6 +1247,12 @@
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Savile_Row_from_Burlington_Gardens.jpg"
 },
+"Scarf": {
+"f": "img/story/scarf.jpg",
+"by": "https://www.kaschmirprodukte.de",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:100%25_Kaschmir_Wolle_vonk_kaschmirprodukte.de.jpg"
+},
 "Scotoplanes": {
 "f": "img/story/scotoplanes.jpg",
 "by": "Lindberg",
@@ -1295,11 +1307,11 @@
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sistine_Chapel_ceiling_02_(brightened).jpg"
 },
-"Sneakers": {
-"f": "img/story/sneakers.jpg",
-"by": "HI 622",
-"lic": "CC BY-SA 4.0",
-"url": "https://commons.wikimedia.org/wiki/File:Air_Jordan_1_Banned.jpg"
+"Slip-on shoe": {
+"f": "img/story/slip-on-shoe.jpg",
+"by": "Goodreg3",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Loafers_being_worn.jpg"
 },
 "Snow globe": {
 "f": "img/story/snow-globe.jpg",
@@ -1348,12 +1360,6 @@
 "by": "John Everett Millais",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:John_Everett_Millais_(1829-1896)_-_The_Boyhood_of_Raleigh_-_N01691_-_National_Gallery.jpg"
-},
-"Suit": {
-"f": "img/story/suit.jpg",
-"by": "Cliff Donaldson from Belfast, Northern Ireland",
-"lic": "CC BY-SA 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Matt_Smith_on_%22Christopher_And_His_Kind%22_set.jpg"
 },
 "Sulphur-crested cockatoo": {
 "f": "img/story/sulphur-crested-cockatoo.jpg",
@@ -1505,6 +1511,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg"
 },
+"Waxed jacket": {
+"f": "img/story/waxed-jacket.jpg",
+"by": "Timken Bearing",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Lewis_Leathers_Aviakit_Wax_Cotton_Jacket.jpg"
+},
 "William Faulkner": {
 "f": "img/story/william-faulkner.jpg",
 "by": "Carl Van Vechten",
@@ -1552,11 +1564,5 @@
 "by": "Lu Zhi",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg"
-},
-"Zoot suit": {
-"f": "img/story/zoot-suit.jpg",
-"by": "Maria Mariscal",
-"lic": "CC BY 2.0",
-"url": "https://commons.wikimedia.org/wiki/File:Pachuco.jpg"
 }
 }
