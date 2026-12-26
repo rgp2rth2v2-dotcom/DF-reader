@@ -3,7 +3,7 @@ The weekly update reads this file and follows it. Claude adds to it whenever Dea
 
 ## 2026-12-26
 General note, in Dean's words: "In the men's fashion section I want less articles about history. More about what is currently in style this season for men in their 50s"
-For the weekly picks: new fashion items should be about what is in style now (this season's clothes, how to wear them, good for men in their 50s), not fashion history. The usual publishers mostly run fashion history, so look at current men's style publications too: free articles only, checked as weekly.md says; if one may not open in Reader View, add its id to WEB_ONLY.
+For the weekly picks: new fashion items should be about what is in style now (this season's clothes, how to wear them, good for men in their 50s), not fashion history. The usual publishers mostly run fashion history, so look at current men's style publications too: free articles only, checked as weekly.md says; if one may not open in Reader View, add its id to WEB_ONLY. Tested 2026-12-26: Ape to Gentleman, Real Men Real Style, AARP (Beauty & Style), Permanent Style and The Modest Man open in Reader View; Mr Porter does not. Pick guides and advice, not plain shopping lists. Dean had five history articles swapped for current ones that day; put new fashion items ahead of the history ones.
 
 Ratings:
 - [Loved it] Broadway's Top Ten Musical Flops (Smithsonian, Broadway, id b-flops). Tags: More like this

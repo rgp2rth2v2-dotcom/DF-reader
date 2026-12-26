@@ -270,13 +270,14 @@ window.STORIES = window.STORIES.concat([
 { id: "lit-frankenstein", s: "lit", src: "Smithsonian", by: "Kat Eschner", t: "What Frankenstein Can Still Teach Us 200 Years Later", d: "A two-hundred-year-old monster still has something to say about bright ideas.", wi: "Mary Shelley", url: "https://www.smithsonianmag.com/arts-culture/reading-original-frankenstein-200-years-180968473/" },
 { id: "lit-gatsby", s: "lit", src: "Smithsonian", by: "Sarah Laskow", t: "Will the Real Great Gatsby Please Stand Up?", d: "How much of Gatsby did Fitzgerald borrow from the people around him?", wi: "F. Scott Fitzgerald", url: "https://www.smithsonianmag.com/arts-culture/will-the-real-great-gatsby-please-stand-up-53360554/" },
 { id: "lit-austenhistory", s: "lit", src: "JSTOR Daily", by: "Emily Zarevich", t: "Jane Austen’s Mock History Book", d: "Before the novels, a cheeky history of England by a proudly unreliable author.", wi: "Jane Austen", url: "https://daily.jstor.org/jane-austens-mock-history-book/" },
-{ id: "fashion-300", s: "fashion", src: "Smithsonian", by: "Carren Jao", t: "Take A Trip Through 300 Years of Men's Fashion", d: "From military coats to punk jackets, menswear was never as dull as people say.", wi: "Suit", url: "https://www.smithsonianmag.com/arts-culture/take-trip-through-300-years-mens-fashion-180958430/" },
+{ id: "fashion-winter26", s: "fashion", src: "Ape to Gentleman", by: "Paddy Maddison", t: "The Definitive Men’s Winter Fashion Guide For 2026", d: "Big wool coats, raw denim and which of this season's trends deserve a place in your closet.", wi: "Overcoat", url: "https://www.apetogentleman.com/mens-winter-fashion/" },
+{ id: "fashion-over50", s: "fashion", src: "AARP", by: "Vincent Boucher", t: "Smart Style Secrets From 3 Male Fashion Influencers Over 50", d: "Three sharp dressers past 50 share their go-to pieces, from white jeans to good loafers.", wi: "Slip-on shoe", url: "https://www.aarp.org/entertainment/beauty-style/style-secrets-mens-fashion-influencers/" },
+{ id: "fashion-coats26", s: "fashion", src: "Ape to Gentleman", by: "Paddy Maddison", t: "10 Men’s Jacket & Coat Trends To Know For Fall/Winter 2026", d: "Waxed cotton, shearling, long wool: what to look for in this season's outerwear.", wi: "Waxed jacket", url: "https://www.apetogentleman.com/mens-jacket-trends-fall-winter/" },
+{ id: "fashion-forecast26", s: "fashion", src: "Real Men Real Style", by: "Antonio Centeno", t: "Men’s Fall 2026 Trend Forecast: 7 Predictions You Need to Know Now", d: "Looser tailoring, chunky knits, and brown taking over from navy.", wi: "Corduroy", url: "https://www.realmenrealstyle.com/mens-fall-2026-trend-forecast/" },
+{ id: "fashion-oldermen", s: "fashion", src: "Permanent Style", by: "Erik Östling", t: "Dressing for autumn: Inspiration from older men", d: "Lessons in layers, corduroy and scarves from the best-dressed older men on the street.", wi: "Flat cap", url: "https://www.permanentstyle.com/2025/10/dressing-for-autumn-inspiration-from-older-men.html" },
+{ id: "fashion-layers", s: "fashion", src: "Real Men Real Style", by: "Antonio Centeno", t: "Winter Layering for Men: How to Dress Well in Cold Climates", d: "How to stay warm in three layers and still look sharp when the coat comes off.", wi: "Scarf", url: "https://www.realmenrealstyle.com/winter-layering-for-men/" },
 { id: "fashion-trench", s: "fashion", src: "Smithsonian", by: "Linda Rodriguez McRobbie", t: "The Classy Rise of the Trench Coat", d: "How a practical wartime coat became a movie star.", wi: "Trench coat", url: "https://www.smithsonianmag.com/history/trench-coat-made-its-mark-world-war-i-180955397/" },
-{ id: "fashion-zoot", s: "fashion", src: "Smithsonian", by: "Alice Gregory", t: "A Brief History of the Zoot Suit", d: "Big shoulders, bigger personality: the jazziest suit ever cut.", wi: "Zoot suit", url: "https://www.smithsonianmag.com/arts-culture/brief-history-zoot-suit-180958507/" },
-{ id: "fashion-sneakers", s: "fashion", src: "Smithsonian", by: "Kate Keller", t: "A Brief History of America’s Obsession With Sneakers", d: "It starts on the track, and at the breakfast table.", wi: "Sneakers", url: "https://www.smithsonianmag.com/innovation/brief-history-americas-obsession-sneakers-180969116/" },
 { id: "fashion-leg", s: "fashion", src: "JSTOR Daily", by: "Livia Gershon", t: "A Brief History of Men Showing Leg", d: "For a good long while, a handsome calf was the thing to show off.", wi: "Breeches", url: "https://daily.jstor.org/a-brief-history-of-men-showing-leg/" },
-{ id: "fashion-bowie", s: "fashion", src: "JSTOR Daily", by: "Tara Isabella Burton", t: "Bowie, Wilde, and the Fin de Siècle Dandies", d: "Ziggy Stardust had some very well-dressed ancestors.", wi: "David Bowie", url: "https://daily.jstor.org/bowie-fin-de-siecle-dandies/" },
-{ id: "fashion-dandy", s: "fashion", src: "Aeon", by: "Tara Isabella Burton", t: "Why the dandy is a subversive work of public art", d: "Dressing beautifully as an act of quiet rebellion.", wi: "Beau Brummell", url: "https://aeon.co/ideas/why-the-dandy-is-a-subversive-work-of-public-art" },
 { id: "fashion-jeans", s: "fashion", src: "Smithsonian", by: "Erika Mailman", t: "Cache of 19th-Century Blue Jeans Discovered in Abandoned Arizona Mineshaft", d: "Seven pairs of very old pants tell the story of a mining town.", wi: "Jeans", url: "https://www.smithsonianmag.com/history/cache-of-19th-century-blue-jeans-discovered-in-abandoned-arizona-mineshaft-180981014/" },
 { id: "south-geesbend", s: "south", src: "Smithsonian", by: "Nora McGreevy", t: "Thanks to Etsy, You Can Now Purchase a Gee's Bend Quilt Online for the First Time", d: "Alabama's celebrated quilters open up shop online.", wi: "Quilts of Gee's Bend", url: "https://www.smithsonianmag.com/smart-news/first-time-you-can-purchase-gees-bend-quilt-online-180976911/" },
 { id: "south-chefs", s: "south", src: "Smithsonian", by: "Kelley Fanto Deetz", t: "How Enslaved Chefs Helped Shape American Cuisine", d: "The Black cooks behind the South's famous hospitality, finally getting their due.", wi: "Soul food", url: "https://www.smithsonianmag.com/history/how-enslaved-chefs-helped-shape-american-cuisine-180969697/" },
@@ -307,20 +308,3 @@ window.STORIES = window.STORIES.concat([
 { id: "history-bmfire", s: "history", src: "Smithsonian", by: "Elana Hain", t: "Burning Man: Through the Fire", d: "Thousands of handwritten notes make one last trip to the desert.", wi: "Black Rock Desert", url: "https://www.smithsonianmag.com/blogs/smithsonian-american-art-museum/2019/10/02/burning-man-through-fire/" },
 { id: "history-bmgreen", s: "history", src: "National Geographic", t: "The Greening of Burning Man", d: "A desert party of thousands tries to leave the place spotless.", wi: "Black Rock City", url: "https://www.nationalgeographic.com/travel/article/the_greening_of_burning_man" }
 ]);
-// being checked, not shown in the app:
-// "https://www.apetogentleman.com/mens-winter-fashion/"
-// "https://www.apetogentleman.com/trending-winter-trend-men/"
-// "https://www.apetogentleman.com/best-fall-winter-clothing-men/"
-// "https://www.apetogentleman.com/mens-jacket-trends-fall-winter/"
-// "https://www.apetogentleman.com/mens-fashion-autumn-colours/"
-// "https://www.permanentstyle.com/2025/10/dressing-for-autumn-inspiration-from-older-men.html"
-// "https://www.permanentstyle.com/2026/10/autumn-winter-highlights-en-passant-cutler-p-johnson.html"
-// "https://www.permanentstyle.com/2026/05/how-to-dress-like-luciano-barbera.html"
-// "https://www.realmenrealstyle.com/mens-fall-2026-trend-forecast/"
-// "https://www.realmenrealstyle.com/winter-layering-for-men/"
-// "https://www.realmenrealstyle.com/best-winter-shoes-men/"
-// "https://www.aarp.org/entertainment/beauty-style/new-fall-classics-men-50-plus/"
-// "https://www.aarp.org/entertainment/beauty-style/style-secrets-mens-fashion-influencers/"
-// "https://www.themodestman.com/outdated-looks-to-retire-2026/"
-// "https://www.themodestman.com/clothing-fits-for-mature-body/"
-// "https://www.mrporter.com/en-gb/journal/fashion/mens-wardrobe-essentials-24856164"
