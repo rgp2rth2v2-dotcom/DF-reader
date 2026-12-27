@@ -47,6 +47,12 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Theatre_-_Chicago_(48296059772).jpg"
 },
+"American Sign Language": {
+"f": "img/story/american-sign-language.jpg",
+"by": "Myself, along with the editors of File:ASL map (world).png and the original blank map.",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:ASL_map_(world).svg"
+},
 "American flamingo": {
 "f": "img/story/american-flamingo.jpg",
 "by": "JeffreyGammon",
@@ -100,6 +106,12 @@
 "by": "Lia Chang",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Baayork_Lee_2014_Photo_by_Lia_Chang_(cropped).jpg"
+},
+"Baboon": {
+"f": "img/story/baboon.jpg",
+"by": "Muhammad Mahdi Karim",
+"lic": "GFDL 1.2",
+"url": "https://commons.wikimedia.org/wiki/File:Olive_baboon_Ngorongoro.jpg"
 },
 "Bali myna": {
 "f": "img/story/bali-myna.jpg",
@@ -233,12 +245,6 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Campbell%27s_Soup_Cans_by_Andy_Warhol.jpg"
 },
-"Caracol": {
-"f": "img/story/caracol.jpg",
-"by": "Pgbk87",
-"lic": "CC BY-SA 3.0",
-"url": "https://commons.wikimedia.org/wiki/File:Panorama_atop_Caracol.png"
-},
 "Carnival": {
 "f": "img/story/carnival.jpg",
 "by": "",
@@ -269,11 +275,23 @@
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Chionea_lutescens,_male,_Pyh%C3%A4ranta,_Finland_(cropped).jpg"
 },
+"Christmas": {
+"f": "img/story/christmas.jpg",
+"by": "File:NativityChristmasLights.jpg : derivative work: Crumpled Fire",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:NativityChristmasLights2.jpg"
+},
 "Churro": {
 "f": "img/story/churro.jpg",
 "by": "Joy",
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+},
+"Classroom": {
+"f": "img/story/classroom.jpg",
+"by": "Liz",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Elementary_classroom_in_Alaska.jpg"
 },
 "Claude Garamond": {
 "f": "img/story/claude-garamond.jpg",
@@ -310,6 +328,12 @@
 "by": "Ludek",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Mansestr.jpg"
+},
+"Cretaceous": {
+"f": "img/story/cretaceous.jpg",
+"by": "Scotese, Christopher R.; Vérard, Christian; Burgener, Landon; Elling, Reece P.; Kocsis, Ádám T.",
+"lic": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mollweide_Paleographic_Map_of_Earth,_105_Ma_(Albian_Age).png"
 },
 "Culebra, Puerto Rico": {
 "f": "img/story/culebra-puerto-rico.jpg",
@@ -377,6 +401,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Wetland_restoration_in_Australia.jpg"
 },
+"Eight-ball": {
+"f": "img/story/eight-ball.jpg",
+"by": "",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Eight_Ball_Rack_2005_SeanMcClean.jpg"
+},
 "Electric battery": {
 "f": "img/story/electric-battery.jpg",
 "by": "en:User:Brianiac",
@@ -443,6 +473,12 @@
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Fatuhiva_Monarch_imported_from_iNaturalist_photo_395655088_on_22_August_2024.jpg"
 },
+"Firefighting": {
+"f": "img/story/firefighting.jpg",
+"by": "Sylvain Pedneault",
+"lic": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fire_inside_an_abandoned_convent_in_Massueville,_Quebec,_Canada.jpg"
+},
 "Flat cap": {
 "f": "img/story/flat-cap.jpg",
 "by": "Talking Turkey",
@@ -484,6 +520,12 @@
 "by": "Sherbyte",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Futura_Specimen.svg"
+},
+"Galileo Galilei": {
+"f": "img/story/galileo-galilei.jpg",
+"by": "Justus Sustermans",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"
 },
 "Galileo's telescopes": {
 "f": "img/story/galileo-s-telescopes.jpg",
@@ -545,6 +587,12 @@
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
 },
+"Guam kingfisher": {
+"f": "img/story/guam-kingfisher.jpg",
+"by": "MostlyDross",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Micronesian_Kingfisher_1644.jpg"
+},
 "Hachikō": {
 "f": "img/story/hachiko.jpg",
 "by": "Unknown author Unknown author",
@@ -574,6 +622,12 @@
 "by": "Wikipediuh",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:Hammock11.jpg"
+},
+"Harrogate": {
+"f": "img/story/harrogate.jpg",
+"by": "MartinVMtl",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Harrogate_War_Memorial_-_Cenotaph.jpg"
 },
 "Hearst Castle": {
 "f": "img/story/hearst-castle.jpg",
@@ -989,6 +1043,12 @@
 "lic": "CC BY 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Orrery_small.jpg"
 },
+"Overcoat": {
+"f": "img/story/overcoat.jpg",
+"by": "Unknown author Unknown author",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mens_Coats_1872_Fashion_Plate.jpg"
+},
 "Oyster": {
 "f": "img/story/oyster.jpg",
 "by": "David Monniaux",
@@ -1043,6 +1103,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Pennsylvania_Station_aerial_view,_1910s.jpg"
 },
+"Phaedra (mythology)": {
+"f": "img/story/phaedra-mythology.jpg",
+"by": "ArchaiOptix",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Wall_painting_-_Phaidra_and_her_nurse_-_Pompeii_-_London_BM_GR_1856-0625-5_-_02.jpg"
+},
 "Phoenix, Arizona": {
 "f": "img/story/phoenix-arizona.jpg",
 "by": "DPPed",
@@ -1066,6 +1132,12 @@
 "by": "Evölah",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Picu_Urriellu.jpg"
+},
+"Picture frame": {
+"f": "img/story/picture-frame.jpg",
+"by": "Tim Evanson from Cleveland Heights, Ohio, USA",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Carved_frame_01_(27133614537).jpg"
 },
 "Piñata": {
 "f": "img/story/pinata.jpg",
@@ -1096,6 +1168,12 @@
 "by": "Scott Bauer, USDA ARS",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
+},
+"Potluck": {
+"f": "img/story/potluck.jpg",
+"by": "Mack Male from Edmonton, AB, Canada",
+"lic": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Eat_Alberta_Potluck_(7072671637).jpg"
 },
 "Pride and Prejudice": {
 "f": "img/story/pride-and-prejudice.jpg",
@@ -1265,6 +1343,12 @@
 "lic": "CC BY-SA 2.0",
 "url": "https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg"
 },
+"Seahorse": {
+"f": "img/story/seahorse.jpg",
+"by": "Hans Hillewaert",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg"
+},
 "Seneca the Younger": {
 "f": "img/story/seneca-the-younger.jpg",
 "by": "Calidius",
@@ -1342,6 +1426,12 @@
 "by": "Scott Bauer, USDA ARS",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Motherhood_and_apple_pie.jpg"
+},
+"Soundscape ecology": {
+"f": "img/story/soundscape-ecology.jpg",
+"by": "National Park Service",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Mount_Rainier_soundscape.jpg"
 },
 "Special effect": {
 "f": "img/story/special-effect.jpg",
@@ -1510,6 +1600,12 @@
 "by": "Claude Monet",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg"
+},
+"Water quality": {
+"f": "img/story/water-quality.jpg",
+"by": "U.S. Environmental Protection Agency, Chicago, IL",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Rosette_sampler_EPA.gif"
 },
 "Waxed jacket": {
 "f": "img/story/waxed-jacket.jpg",
