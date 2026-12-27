@@ -413,17 +413,6 @@
   "url": "https://www.smithsonianmag.com/smart-news/rumors-of-tunnels-under-hagia-sophia-circulated-for-centuries-archaeologists-are-uncovering-a-sprawling-subterranean-network-180990021/"
  },
  {
-  "id": "caracol-maya-metropolis",
-  "s": "history",
-  "src": "Smithsonian",
-  "by": "Ellen Ruppel Shell",
-  "date": "2026-10-26",
-  "t": "Archaeologists at This Ancient Maya Metropolis in the Forest of Belize Are Debunking Long-Held Myths About the Mesoamerican Civilization",
-  "d": "Decades of digging at Caracol reveal a huge, well-planned Maya city that once humbled mighty Tikal.",
-  "wi": "Caracol",
-  "url": "https://www.smithsonianmag.com/history/archaeologists-ancient-maya-metropolist-forest-belize-debunking-long-held-myth-about-mesoamerican-civilization-180989648/"
- },
- {
   "id": "la-wildlife-crossing-opens",
   "s": "nature",
   "src": "National Geographic",
@@ -894,5 +883,229 @@
   "url": "https://www.positive.news/society/good-news-stories-from-week-51-of-2026/",
   "s": "good",
   "day": "2026-12-26"
+ },
+ {
+  "id": "g-pool-lottery-champ",
+  "s": "good",
+  "src": "Good News Network",
+  "date": "2026-12-26",
+  "t": "He Bought a Pool Table After Winning the Lottery—Now He’s a World Champion",
+  "d": "A lottery windfall turned into a new hobby, and the hobby turned into a world title.",
+  "wi": "Eight-ball",
+  "url": "https://goodnewsnetwork.org/he-bought-a-pool-table-after-winning-the-lottery-now-hes-a-world-champion",
+  "day": "2026-12-27"
+ },
+ {
+  "id": "g-naples-seahorses",
+  "s": "good",
+  "src": "Reasons to be Cheerful",
+  "by": "Manuela Callari",
+  "date": "2026-12-03",
+  "t": "How Seahorses Came Home to the Gulf of Naples",
+  "d": "Replanted seagrass meadows gave a vanished seahorse a reason to return to Italian waters.",
+  "wi": "Seahorse",
+  "url": "https://reasonstobecheerful.world/how-seahorses-came-home-to-the-gulf-of-naples/",
+  "day": "2026-12-28"
+ },
+ {
+  "id": "g-inmates-fire-rescue",
+  "s": "good",
+  "src": "Good News Network",
+  "by": "Daniel Kuhn",
+  "date": "2026-12-24",
+  "t": "Three Inmates Rush Into Burning Home to Rescue 2 Children and Their Grandmother",
+  "d": "A Kentucky work crew ran toward a house fire and pulled a family to safety.",
+  "wi": "Firefighting",
+  "url": "https://goodnewsnetwork.org/kentucky-inmates-rescue-children-grandmother-burning-home",
+  "day": "2026-12-29"
+ },
+ {
+  "id": "g-nature-soundscapes",
+  "s": "good",
+  "src": "Reasons to be Cheerful",
+  "by": "Michaela Haas",
+  "date": "2026-12-17",
+  "t": "Nature Has Been Talking All Along. We’re Finally Learning to Listen.",
+  "d": "Sensors on trees and in soil are revealing the hidden sounds of healthy ecosystems.",
+  "wi": "Soundscape ecology",
+  "url": "https://reasonstobecheerful.world/finally-learning-to-listen-to-nature-soundscapes/",
+  "day": "2026-12-30"
+ },
+ {
+  "id": "g-signing-santa",
+  "s": "good",
+  "src": "Good Good Good",
+  "by": "Meghan Cook",
+  "date": "2026-12-23",
+  "t": "When Deaf children meet Santa Claus, they typically get a smile and a thumbs-up. This Santa signed back",
+  "d": "In Maryland, a Santa fluent in sign language gives Deaf kids a real conversation.",
+  "wi": "American Sign Language",
+  "url": "https://www.goodgoodgood.co/articles/deaf-santa-claus-frederick-maryland",
+  "day": "2026-12-31"
+ },
+ {
+  "id": "g-food-in-classrooms",
+  "s": "good",
+  "src": "Reasons to be Cheerful",
+  "by": "Elizabeth Hewitt",
+  "date": "2026-12-14",
+  "t": "Why Teachers Are Bringing Food Into Classrooms",
+  "d": "From math to history, cooking and tasting help lessons stick with students.",
+  "wi": "Classroom",
+  "url": "https://reasonstobecheerful.world/why-teachers-are-bringing-food-into-classrooms/",
+  "day": "2027-01-01"
+ },
+ {
+  "id": "g-longest-table-potluck",
+  "s": "good",
+  "src": "Good Good Good",
+  "by": "Meghan Cook",
+  "date": "2026-12-21",
+  "t": "A potluck brought 500 New Yorkers together around one table. Now more than 80,000 neighbors have taken part",
+  "d": "One woman's offer to host a shared meal grew into a movement in dozens of cities.",
+  "wi": "Potluck",
+  "url": "https://goodgoodgood.co/articles/the-longest-table-community-potluck-nonprofit",
+  "day": "2027-01-02"
+ },
+ {
+  "id": "sci-fossil-flower-rock",
+  "s": "sci",
+  "src": "ScienceDaily",
+  "date": "2026-12-25",
+  "t": "Scientists accidentally discover a 100-million-year-old flower hidden inside a rock",
+  "d": "A museum specimen turned out to hold a tiny flower from the age of dinosaurs.",
+  "wi": "Cretaceous",
+  "url": "https://www.sciencedaily.com/releases/2026/12/261216074035.htm"
+ },
+ {
+  "id": "sci-baboons-hard-tasks",
+  "s": "sci",
+  "src": "ScienceDaily",
+  "date": "2026-12-24",
+  "t": "Scientists discover a surprisingly human trait in baboons",
+  "d": "Given the choice, two baboons picked the harder puzzle over an easy snack.",
+  "wi": "Baboon",
+  "url": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm"
+ },
+ {
+  "id": "b-galileo-extension",
+  "s": "broadway",
+  "src": "Playbill",
+  "by": "Margaret Hall",
+  "date": "2026-12-22",
+  "t": "Galileo Delays Broadway Closing With 2-Week Extension, Free Educator Tickets",
+  "d": "The new musical stays two more weeks and opens seats to teachers for free.",
+  "wi": "Galileo Galilei",
+  "url": "https://playbill.com/article/galileo-delays-broadway-closing-with-2-week-extension-free-educator-tickets"
+ },
+ {
+  "id": "b-faydra-extends",
+  "s": "broadway",
+  "src": "Playbill",
+  "by": "Logan Culwell-Block",
+  "date": "2026-12-21",
+  "t": "Julianne Moore-Led Faydra Extends Off-Broadway",
+  "d": "Sarah Ruhl's retelling of an ancient myth gets more performances.",
+  "wi": "Phaedra (mythology)",
+  "url": "https://playbill.com/article/julianne-moore-led-faydra-extends-off-broadway"
+ },
+ {
+  "id": "p-six-second-hug",
+  "s": "philosophy",
+  "src": "Aeon",
+  "by": "Julian Baggini",
+  "date": "2026-02-24",
+  "t": "The six-second hug",
+  "d": "Why treating every good thing as a tool for something else can drain the joy out of it.",
+  "wi": "Hug",
+  "url": "https://aeon.co/essays/instrumentalisation-is-making-everything-a-means-to-an-end"
+ },
+ {
+  "id": "n-sihek-palmyra",
+  "s": "nature",
+  "src": "National Geographic",
+  "by": "Elizabeth Landau",
+  "date": "2026-12-22",
+  "t": "Sihek Birds, Extinct in the Wild, Find a New Home in the Pacific",
+  "d": "Captive-bred kingfishers from Guam get a second chance on a snake-free atoll.",
+  "wi": "Guam kingfisher",
+  "url": "https://www.nationalgeographic.com/animals/article/sihek-palmyra-atoll-guam-kingfisher-release"
+ },
+ {
+  "id": "inv-urbansentinel-water",
+  "s": "inventions",
+  "src": "Smithsonian",
+  "by": "Ramsha Waseem",
+  "date": "2026-12-16",
+  "t": "This 19-Year-Old Invented an A.I.-Based System to Detect and Trace Urban Water Contamination",
+  "d": "A teenage inventor built a tool that spots city water problems and tracks their source.",
+  "wi": "Water quality",
+  "url": "https://www.smithsonianmag.com/innovation/this-19-year-old-invented-an-ai-based-system-to-detect-and-trace-urban-water-contamination-180990014/"
+ },
+ {
+  "id": "d-empty-frames",
+  "s": "design",
+  "src": "Smithsonian",
+  "by": "Brigit Katz",
+  "date": "2026-11-17",
+  "t": "Why Are All 37 of the Picture Frames in This Exhibition Empty? The Frames Themselves Are the Stars of the Show",
+  "d": "A Toronto show treats ornate historic frames as works of craft in their own right.",
+  "wi": "Picture frame",
+  "url": "https://www.smithsonianmag.com/history/why-are-all-37-of-the-picture-frames-in-this-exhibition-empty-the-frames-themselves-are-the-stars-of-the-show-180989860/"
+ },
+ {
+  "id": "a-american-schools",
+  "s": "architecture",
+  "src": "JSTOR Daily",
+  "by": "Alex Houston",
+  "date": "2026-12-02",
+  "t": "Why American Schools Always Look Like Something Else",
+  "d": "School buildings have borrowed their looks from churches, factories and office parks.",
+  "wi": "Schoolhouse",
+  "url": "https://daily.jstor.org/why-american-schools-always-look-like-something-else/"
+ },
+ {
+  "id": "fashion-winter-capsule",
+  "s": "fashion",
+  "src": "Real Men Real Style",
+  "by": "Antonio Centeno",
+  "date": "2026-11-25",
+  "t": "How to Build a 10-Piece Winter Capsule Wardrobe for Men",
+  "d": "Ten classic cold-weather pieces that mix and match, with tips on fit and care.",
+  "wi": "Overcoat",
+  "url": "https://www.realmenrealstyle.com/build-winter-capsule-wardrobe/"
+ },
+ {
+  "id": "fashion-winter-mistakes",
+  "s": "fashion",
+  "src": "Ape to Gentleman",
+  "by": "Paddy Maddison",
+  "date": "2026-11-10",
+  "t": "9 Winter Style Mistakes Men Keep Making",
+  "d": "Practical fixes for common cold-weather slip-ups, from coats to boots to layering.",
+  "wi": "Scarf",
+  "url": "https://www.apetogentleman.com/mens-winter-style-mistakes-common/"
+ },
+ {
+  "id": "lit-complicated-christmas",
+  "s": "lit",
+  "src": "JSTOR Daily",
+  "by": "Anna Mebel",
+  "date": "2026-12-10",
+  "t": "Six Short Stories for a Complicated Christmas",
+  "d": "A guide to six classic holiday stories about families, with links to read them free.",
+  "wi": "Christmas",
+  "url": "https://daily.jstor.org/six-short-stories-for-a-complicated-christmas/"
+ },
+ {
+  "id": "w-christie-11-days",
+  "s": "writing",
+  "src": "Smithsonian",
+  "by": "Joel Sams",
+  "date": "2026-12-03",
+  "t": "Agatha Christie Disappeared for 11 Days in December 1926. What Really Happened When the Beloved Novelist Went Missing?",
+  "d": "A century on, the mystery novelist's own real-life vanishing still puzzles readers.",
+  "wi": "Harrogate",
+  "url": "https://www.smithsonianmag.com/history/agatha-christie-disappeared-for-11-days-in-december-1926-what-really-happened-when-the-beloved-novelist-went-missing-180989926/"
  }
 ]
