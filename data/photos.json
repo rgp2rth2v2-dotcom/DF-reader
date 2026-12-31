@@ -545,11 +545,23 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_George_Gershwin_LCCN2004662906.jpg"
 },
+"Gingerbread man": {
+"f": "img/story/gingerbread-man.jpg",
+"by": "Gaetan Lee",
+"lic": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gingerbread_men.jpg"
+},
 "Girl with a Pearl Earring": {
 "f": "img/story/girl-with-a-pearl-earring.jpg",
 "by": "Johannes Vermeer",
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg"
+},
+"Goldendoodle": {
+"f": "img/story/goldendoodle.jpg",
+"by": "Gullpavon",
+"lic": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Golden_Doodle_Standing_(HD).jpg"
 },
 "Grand Central Terminal": {
 "f": "img/story/grand-central-terminal.jpg",
@@ -586,6 +598,12 @@
 "by": "Pterantula (Terry Goss) at en.wikipedia",
 "lic": "CC BY 2.5",
 "url": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
+},
+"Greeting card": {
+"f": "img/story/greeting-card.jpg",
+"by": "Raysonho @ Open Grid Scheduler / Grid Engine",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:GreetingCards3.jpg"
 },
 "Guam kingfisher": {
 "f": "img/story/guam-kingfisher.jpg",
@@ -1445,6 +1463,12 @@
 "lic": "CC0",
 "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
 },
+"Stethoscope": {
+"f": "img/story/stethoscope.jpg",
+"by": "this version: Sonarpulse . origenal: Huji",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png"
+},
 "Storytelling": {
 "f": "img/story/storytelling.jpg",
 "by": "John Everett Millais",
@@ -1553,6 +1577,12 @@
 "lic": "Public domain",
 "url": "https://commons.wikimedia.org/wiki/File:WWITrenchcoat.jpeg"
 },
+"Trick-or-treating": {
+"f": "img/story/trick-or-treating.jpg",
+"by": "Don Scarborough",
+"lic": "CC BY-SA 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Trick_or_Treater.jpg"
+},
 "Trinity College Library": {
 "f": "img/story/trinity-college-library.jpg",
 "by": "Diliff",
@@ -1564,6 +1594,12 @@
 "by": "GodeNehler",
 "lic": "CC BY-SA 4.0",
 "url": "https://commons.wikimedia.org/wiki/File:MEK_II-371.jpg"
+},
+"Valet parking": {
+"f": "img/story/valet-parking.jpg",
+"by": "Crystallina",
+"lic": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Valetparking.jpg"
 },
 "Vending machine": {
 "f": "img/story/vending-machine.jpg",
@@ -1612,6 +1648,12 @@
 "by": "Timken Bearing",
 "lic": "CC BY-SA 3.0",
 "url": "https://commons.wikimedia.org/wiki/File:Lewis_Leathers_Aviakit_Wax_Cotton_Jacket.jpg"
+},
+"Wedding ring": {
+"f": "img/story/wedding-ring.jpg",
+"by": "A Minty Penguin",
+"lic": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Traditional_Wedding_Ring.jpg"
 },
 "William Faulkner": {
 "f": "img/story/william-faulkner.jpg",
