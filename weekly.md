@@ -10,7 +10,7 @@ Keep it light: about 20 articles, then stop. Edit only the files named here. Una
 
 ## 1. Articles (daily.json)
 Append about 20 real articles, published or still relevant this week. Keep existing entries; drop entries older than 60 days. Sections:
-- human (uplifting stories about people; mix late bloomers, communities, unlikely friendships, people building or restoring things, not just kindness of strangers)
+- human (in the spirit of "On the Road with Steve Hartman": one or two ordinary people and a deeply moving, true moment between them; see feedback.md 2026-12-31. Start with Hartman's newest written stories at https://www.cbsnews.com/team/steve-hartman/, then similar ones elsewhere. Vary the situations: love late in life, gratitude, a teacher, a neighbor, family, a dog. No programs, trends or project stories)
 - philosophy (accessible essays: Aeon, Psyche, Philosophy Now)
 - history (short surprising history: Smithsonian, Atlas Obscura, JSTOR Daily, HistoryNet). Charles hosts it, so a Burning Man story now and then is welcome
 - nature (National Geographic, Smithsonian)
@@ -45,6 +45,12 @@ Verify every entry: WebSearch for candidates, WebFetch each URL to confirm it is
 - Check the video plays embedded: python3 tools/check_video.py VIDEO_ID must print OK. If YouTube can't be reached from the session, WebFetch https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID instead: it must return the title and the artist's channel (an error means it can't be embedded). If neither works, add no song and say so.
 - Add at the top of the list: { id: "unique-slug", v: "11-character YouTube id", t: "Song", a: "Artist", rel: "YYYY-MM-DD video release" }. Never repeat a song or an id. Keep at most 40; drop the oldest. If nothing good came out, add nothing.
 - Check the file: node -e 'window={};require("./data/songs.js");console.log(window.SONGS.length)'
+
+## 3. On the Road clip (data/ontheroad.js)
+- The front page tile plays the first entry. New segments air Fridays on the CBS Evening News. Find the newest single segment (On the Road at cbsnews.com, or a web search for its title plus YouTube), not a compilation, preview or year-end look back.
+- Use only the official CBS Evening News, CBS News or CBS Sunday Morning YouTube channels. Check it with python3 tools/check_video.py VIDEO_ID, or the oembed WebFetch in step 2.
+- Add it at the top: { id: "unique-slug", v: "11-character YouTube id", t: "exact title", rel: "YYYY-MM-DD air date" }. Keep at most 10. If there is nothing newer or it can't be verified, leave the file alone and say so.
+- Check: node -e 'window={};require("./data/ontheroad.js");console.log(window.ON_THE_ROAD[0].t)'
 
 ## Finish
 Check daily.json with python3 -m json.tool. Commit with message "Weekly DeanFlip links" and push to main.

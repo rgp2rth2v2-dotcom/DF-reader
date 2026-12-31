@@ -116,6 +116,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt.song .qt{background:linear-gradient(180deg,rgba(40,10,70,0) 0%,rgba(40,10,70,0) 30%,rgba(40,10,70,.88) 58%,rgba(40,10,70,.97) 100%)}
 .mt.song .qt b{font:700 clamp(20px,2.4vw,27px)/1.15 var(--sans);-webkit-line-clamp:2}.mt.song .qt small,.mt.es .qt small{font-size:13px;opacity:1}
 .mt.song .qt em{font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.mt.road .qt b{font-size:clamp(17px,1.9vw,22px);-webkit-line-clamp:3}
+.mt.road{background:#1d3a5f}.mt.road .qt{background:linear-gradient(180deg,rgba(12,30,54,0) 30%,rgba(12,30,54,.88) 58%,rgba(12,30,54,.97) 100%)}
 .mt.song .pl{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff}
 .mt.quote{container-type:size}.mt.es .glyph{display:none}
 @container (max-height:195px){.mt .qt{gap:5px;padding:14px}.mt.quote:not(.song):not(.es) .qt b{font-size:16px;line-height:1.25;-webkit-line-clamp:4}}
@@ -421,6 +423,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/links.js"></script>
 <script src="data/quotes.js"></script>
 <script src="data/songs.js"></script>
+<script src="data/ontheroad.js"></script>
 <script src="data/spanish.js"></script>
 <script src="data/art.js"></script>
 <script src="data/people.js"></script>
@@ -715,6 +718,9 @@ function songOfDay(){
   return pick;
 }
 
+// ---------- On the Road with Steve Hartman (data/ontheroad.js, newest first) ----------
+const onTheRoad = () => (window.ON_THE_ROAD || []).filter(x => x && /^[\w-]{11}$/.test(x.v || ""))[0] || null;
+
 // ---------- home (magazine grid) ----------
 function homeTiles(){
   const t = todays();
@@ -731,6 +737,8 @@ function homeTiles(){
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   const song = songOfDay();
   if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
+  const otr = onTheRoad();
+  if (otr) tiles.push({ w: 1, html: '<button class="mt quote song road" data-act="road">' + thumb(otr.v) + '<div class="qt"><small>On the Road</small><b>' + esc(otr.t) + '</b><em>Steve Hartman</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();
   if (es) tiles.push({ w: 1, html: '<button class="mt quote es' + (hostPic("spanish") ? " pic" : "") + '" data-act="spanish">' + (hostPic("spanish") || photo(es, "human")) + '<div class="qt"><small>Spanish Phrase<span class="otd"> of the Day</span></small><b>' + esc(es.p) + '</b><em>' + esc(es.m) + '</em></div></button>' });
   const mj = mahjong();
@@ -1001,6 +1009,7 @@ function act(a){
   if (a === "menu") openMenu();
   else if (a === "play") openVid(dog());
   else if (a === "song") openVid(songOfDay());
+  else if (a === "road") { const r = onTheRoad(); if (r) openVid({ v: r.v, t: r.t, a: "On the Road with Steve Hartman, CBS News" }); }
   else if (a === "spanish") openSpanish();
   else if (a === "mahjong") openMahjong();
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
