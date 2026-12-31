@@ -403,6 +403,11 @@ body.covermode #deck{top:0;bottom:0}
 .mt.pic .cnt{top:10px;bottom:auto}
 .mt.quote.pic.mah .qt em,.mt.quote.pic.mah .qt i{display:none}.mt.quote.pic.mah .qt{justify-content:center}
 @container (max-height:210px){.mt.pic .otd{display:none}.mt.pic>.qt,.mt.pic>.tt{padding:6px 10px;gap:3px}.mt.quote.pic.es .qt b{font-size:18px!important}}
+.mt.quote.pic.song .qt>*{flex:none;margin:0}
+.mt.quote.song .qt i.rel{display:block;font:600 clamp(14px,7.4cqh,19px)/1.15 var(--sans);opacity:1;white-space:nowrap}
+@container (max-height:320px){.mt.quote.pic.song .qt b{font-size:clamp(19px,8.6cqh,26px)!important}}
+@container (max-height:230px){.mt.quote.pic.song>.qt{padding:4px 10px;gap:2px}.mt.quote.pic.song .qt b{font-size:19px!important;-webkit-line-clamp:1}}
+@container (max-height:165px){.mt.quote.pic.song>.ph.me{flex-basis:38%}}
 </style>
 </head>
 <body>
@@ -708,6 +713,11 @@ function fitNotes(){
 // ---------- song of the day ----------
 // Each day gets the newest video this device hasn't shown yet; once all have been shown, the one seen longest ago returns.
 const SONGS = (window.SONGS || []).filter(x => x && /^[\w-]{11}$/.test(x.v || ""));
+// "Released Aug 7, 2026": when the song itself came out (not the video), so Dean can tell new from old
+function songOut(x){
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x.out || "");
+  return m ? '<i class="rel">Released ' + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[2] - 1] + " " + +m[3] + ", " + m[1] + '</i>' : "";
+}
 function songOfDay(){
   if (!SONGS.length) return null;
   const plays = store.get("songs", {}), today = SONGS.find(x => x.id === plays[TODAY_ISO]);
@@ -736,7 +746,7 @@ function homeTiles(){
   const qd = QUOTES.length ? QUOTES[((dayNum % QUOTES.length) + QUOTES.length) % QUOTES.length] : null;
   if (qd) tiles.push({ w: 1, html: '<button class="mt quote" data-act="quote"><div class="qt"><small>Quote of the Day</small><b>“' + esc(qd.q.replace(/^“|”$/g, "")) + '”</b><em>' + esc(qd.a) + '</em><i>' + esc(qd.b) + '</i></div></button>' });
   const song = songOfDay();
-  if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em></div><span class="pl">' + I.play + '</span></button>' });
+  if (song) tiles.push({ w: 1, html: '<button class="mt quote song' + (hostPic("song") ? " pic" : "") + '" data-act="song">' + (hostPic("song") || thumb(song.v)) + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em>' + songOut(song) + '</div><span class="pl">' + I.play + '</span></button>' });
   const otr = onTheRoad();
   if (otr) tiles.push({ w: 1, html: '<button class="mt quote song road" data-act="road">' + thumb(otr.v) + '<div class="qt"><small>On the Road</small><b>' + esc(otr.t) + '</b><em>Steve Hartman</em></div><span class="pl">' + I.play + '</span></button>' });
   const es = spanish();

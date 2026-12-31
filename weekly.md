@@ -43,7 +43,8 @@ Verify every entry: WebSearch for candidates, WebFetch each URL to confirm it is
 - Pop only. No EDM or dance-club tracks; avoid hip hop, rap and R&B, including pop songs with a rap feature. Clean, watchable videos; no graphic content.
 - Official music videos on the artist's own (or label's) channel only. No lyric videos, live clips, visualizers, fan uploads or AI-made videos. YouTube only, no Apple Music.
 - Check the video plays embedded: python3 tools/check_video.py VIDEO_ID must print OK. If YouTube can't be reached from the session, WebFetch https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=VIDEO_ID instead: it must return the title and the artist's channel (an error means it can't be embedded). If neither works, add no song and say so.
-- Add at the top of the list: { id: "unique-slug", v: "11-character YouTube id", t: "Song", a: "Artist", rel: "YYYY-MM-DD video release" }. Never repeat a song or an id. Keep at most 40; drop the oldest. If nothing good came out, add nothing.
+- Add at the top of the list: { id: "unique-slug", v: "11-character YouTube id", t: "Song", a: "Artist", rel: "YYYY-MM-DD video release", out: "YYYY-MM-DD song release" }. Never repeat a song or an id. Keep at most 40; drop the oldest. If nothing good came out, add nothing.
+- out is required: the tile shows it so Dean can tell new songs from old. It is the day the song itself first came out (single or album, whichever was first; for a remix, that version's date), often well before the video. Look it up; never copy rel or guess.
 - Check the file: node -e 'window={};require("./data/songs.js");console.log(window.SONGS.length)'
 
 ## 3. On the Road clip (data/ontheroad.js)
