@@ -2,6 +2,11 @@
 The weekly update reads this file and follows it. Claude adds to it whenever Dean sends feedback.
 
 ## 2026-12-31
+Dean asked for the same rating change as JoeyFlip: no rating pop-ups, ever. He rates with two thumbs beside the article while he reads: one up is Liked, two up is Loved, one down is Disliked, two down is Hated.
+For the picks: when Dean sends ratings, favor topics and sources he loved, then the ones he liked; use fewer like the ones he disliked or hated. Not rated means nothing, never count it against a topic or source. Don't drop a section, topic or source over one hated article. The app already uses the ratings gently by itself, and hated articles stay in History and Read Later, so don't delete them.
+Also asked for the song's release date on the Song of the Day tile, to tell new songs from old (field out in data/songs.js).
+
+## 2026-12-31
 In Dean's words: "the human interest stories need to be more like 'On the Road with Steve Hartman'. Every time I watch one of those I cry because of how beautiful the humanity is."
 For the weekly picks: every new Human Interest story should be about one or two real, ordinary people and a moment of love, gratitude, loyalty, forgiveness or quiet decency between them, with a turn that lands emotionally and leaves him hopeful. Not programs, trends, restoration projects, policy or community initiatives; those belong in other sections. Tears are good, bleakness is not. Hartman's own written stories on CBS News are the model.
 Also asked for the latest On the Road clip: it has its own front page tile (data/ontheroad.js).
