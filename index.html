@@ -1213,6 +1213,7 @@ function openReaderView(s){
   rvGet(s.url).then(j => {
     if (!rvOpen || rvOpen.s !== s) return; // he already moved on
     if (j.ok) {
+      if (siteOf(s) === "cbsnews.com") j.content = cleanCbs(j.content);
       const hasPic = /<img/i.test(j.content.slice(0, 1500));
       $("#article").innerHTML = (hasPic ? "" : '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>') +
         head + '<div class="rv">' + j.content + '</div>' + rvOriginal(s) + relHtml;
@@ -1240,6 +1241,16 @@ $("#rseg").addEventListener("click", e => {
 // ---------- reader ----------
 let current = null;
 function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
+// CBS News puts a reporter bio, date and "Add CBS News on Google" above each story, and tags below it: start straight at the story
+function cleanCbs(html){
+  const t = document.createElement("template"); t.innerHTML = html;
+  const ps = [...t.content.querySelectorAll("p")]; let cut = -1;
+  ps.slice(0, 12).forEach((p, i) => { if (/^Add CBS News on Google$|\/\s*CBS News$/.test(p.textContent.trim())) cut = i; });
+  ps.slice(0, cut + 1).forEach(p => p.remove());
+  t.content.querySelectorAll('a[href*="cbsnews.com/team/"]').forEach(x => { if (!x.closest("p")) x.remove(); });
+  ps.forEach(p => { if (p.textContent.trim() === "In:") { const u = p.nextElementSibling; if (u && u.tagName === "UL") u.remove(); p.remove(); } });
+  return t.innerHTML.trim();
+}
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
   if (s.url && !s.wiki && !s.p.length) { openReaderView(s); return; }
